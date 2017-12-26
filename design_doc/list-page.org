@@ -67,41 +67,36 @@ has been loaded so far and which item is the last selected item.
 
 #+CAPTION: Architecure for List Page
 #+NAME: fig:list-page-arch
-#+ATTR_LATEX: :width 0.6\textwidth
+#+ATTR_LATEX: :width 0.5\textwidth
 #+RESULTS:
 [[file:images/list-page-arch.png]]
 
+
+The above three-layer design has the following advantages: 
+  - Re-usability 
+  - Extensibility 
+
+These advantages will be elaborated in the rest of the article. Next,
+we describe the interfaces among the three layers. 
+
 ** Interfaces between View/Mediator
 
-*** Event bindings
+- Event bindings
+  - OnRefresh
+  - OnInfinite
 
-**** OnRefresh
-
-**** OnInfinite
-
-*** Data bindings
-
-**** asyncPush
-
-**** syncPush
-
-**** asyncPop
-
-**** syncPop
-
-**** asyncPrepend
-
-**** syncPrepend
-
-**** hasMoreData
-
-*** Widget bindings
-
-**** $loader
-
-**** $refresher 
-
-**** $moreLoader 
+- Data bindings
+  - asyncPush
+  - syncPush
+  - asyncPop
+  - syncPop
+  - asyncPrepend
+  - syncPrepend
+  - hasMoreData
+- Widget bindings
+  - $loader
+  - $refresher 
+  - $moreLoader 
 
 ** Interfaces between Mediator/Provider 
 
@@ -137,6 +132,8 @@ has been loaded so far and which item is the last selected item.
 \label{fig:idataprovider}
 \end{figure}
 
+* Implementation
+
 #+BEGIN_SRC dot :file images/list-page-work-flow.png :exports results
   digraph G {
      node [shape="box"];
@@ -165,6 +162,7 @@ has been loaded so far and which item is the last selected item.
 #+END_SRC
 
 #+CAPTION: Control Flow of the List Page
+#+ATTR_LATEX: :width 0.4\textwidth
 #+RESULTS:
 [[file:images/list-page-work-flow.png]]
 
@@ -192,6 +190,48 @@ has been loaded so far and which item is the last selected item.
 #+END_SRC
 
 #+CAPTION: Life Cycle of the List Meidator
+#+ATTR_LATEX: :width 0.25\textwidth
 #+RESULTS:
 [[file:images/list-mediator-cycle.png]]
+
+
+* Advance use cases
+
+** Sliding expire cache
+
+ 
+
+** Global provider 
+
+#+BEGIN_SRC dot :file images/list-page-with-global-provider.png :exports results
+  graph G {
+    node [shape=parallelogram];
+
+    n1 [label="View Level"];
+    
+    n2 [label="Mediator Level"];
+
+    n3 [label="Network Data Provider"];
+
+    n4 [label="View Data Provider"];
+
+    n5 [label="Global Data Provider"];
+
+    n1 -- n2;
+    n2 -- n4;
+    n2 -- n3;
+    n2 -- n5;
+    n3 -- n5;
+    n4 -- n5; 
+  }
+
+#+END_SRC
+
+#+CAPTION: Gloabl Provider
+#+NAME: fig:list-page-with-global-provider
+#+ATTR_LATEX: :width 0.9\textwidth
+#+RESULTS:
+[[file:images/list-page-with-global-provider.png]]
+
+** Ngx Store
 
