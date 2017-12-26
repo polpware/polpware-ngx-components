@@ -30,7 +30,110 @@ such features as /pull-to-refresh/ and /infinite-loading/. The
 /pull-to-refresh/ feature allows users to refresh the page content,
 usually triggered by the event when users are pulling down the page;
 the /infinite-loading/ allows users to reveal more and more items when
-they are scrolling down the page. 
+they are scrolling down the page. This article describes the design
+for the list page.
+
+* Architecture 
+
+The list page is composed 
+
+#+BEGIN_SRC dot :file images/list-page-arch.png :exports results
+  graph G {
+    node [shape=parallelogram];
+
+    n1 [label="List Page View"];
+    
+    n2 [label="List mediator"];
+
+    n3 [label="Data Provider"];
+
+    n1 -- n2 [label="Event/Data/Widget binding"];
+
+    n2 -- n3;
+  }
+
+#+END_SRC
+
+#+CAPTION: Architecure for List Page
+#+NAME: fig:lisage-page-arch
+#+RESULTS:
+[[file:images/list-page-arch.png]]
+
+** Interfaces between View/Mediator
+
+*** Event bindings
+
+**** OnRefresh
+
+**** OnInfinite
+
+*** Data bindings
+
+**** asyncPush
+
+**** syncPush
+
+**** asyncPop
+
+**** syncPop
+
+**** asyncPrepend
+
+**** syncPrepend
+
+**** hasMoreData
+
+*** Widget bindings
+
+**** $loader
+
+**** $refresher 
+
+**** $moreLoader 
+
+** Interfaces between Mediator/Provider 
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\umlinterface{IModelLike} {
+  id: string || number \\ 
+  attributes: object
+  off?(evt: string, callback?: any) \\
+  on?(evt: string, callback?: any)
+}{}
+
+\umlinterface{IDataProvider<T extends IModelLike>} {
+  get models?(): Array<IModelLike> \\
+  forEach(callback: (elem: IModelLike>) => any): void \\
+  reset(): void \\
+  getFirstPage({ data?: any }): PromiseLike<any> \\
+  hasNextPage(): boolean \\
+  getNextPage({ data?: any }): PromiseLike<any> \\
+  off?(evt: string, callback?: any) \\
+  on?(evt: string, callback?: any) 
+}{
+}
+
+\end{tikzpicture}
+\caption{IModelLike}
+\label{fig:imodellike}
+\end{figure}
+
+#+BEGIN_SRC Javascript
+
+
+interface IModelLike {
+  id: string || number;
+  attributes: object;
+
+}
+
+interface IDataProvider<T extends IModelLike> {
+}
+
+#+END_SRC
+
 
 #+BEGIN_SRC dot :file images/list-page-work-flow.png :exports results
   digraph G {
