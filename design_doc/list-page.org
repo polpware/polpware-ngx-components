@@ -35,27 +35,39 @@ for the list page.
 
 * Architecture 
 
-The list page is composed 
+Conceptually, the list page is composed of three layers, illustrated
+in Fig \ref{fig:list-page-arch}. The first level is the view
+level. The view level defines the user interface of the page,
+including progress indicators, refreshing indicator, and more; it also
+directly interacts with users, producing appropriate events to be
+propagated further. The third level is the data provider level. It
+retrieves data from remote servers or local storage. The second level
+is the mediator level. The mediator level glues the view level and the
+data provider level. Moreover, it tracks the state of the view level
+and the data provider level. For example, it memorizes how much data
+has been loaded so far and which item is the last selected item.
+
 
 #+BEGIN_SRC dot :file images/list-page-arch.png :exports results
   graph G {
     node [shape=parallelogram];
 
-    n1 [label="List Page View"];
+    n1 [label="View Level"];
     
-    n2 [label="List mediator"];
+    n2 [label="Mediator Level"];
 
-    n3 [label="Data Provider"];
+    n3 [label="Data Provider Level"];
 
     n1 -- n2 [label="Event/Data/Widget binding"];
 
-    n2 -- n3;
+    n2 -- n3 [label="Invocation"];
   }
 
 #+END_SRC
 
 #+CAPTION: Architecure for List Page
-#+NAME: fig:lisage-page-arch
+#+NAME: fig:list-page-arch
+#+ATTR_LATEX: :width 0.6\textwidth
 #+RESULTS:
 [[file:images/list-page-arch.png]]
 
