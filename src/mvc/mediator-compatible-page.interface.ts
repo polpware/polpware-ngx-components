@@ -10,6 +10,9 @@ export interface IMediatorCompatiblePage {
     showMoreLoading(): void;
     hideMoreLoading(): void;
 
+    showRefreshingIndicator(): void;
+    hideRefreshingIndicator(): void;
+
     onNewItemsReady(items: any[]): any[];
     onItemsReady(): void;
 }
