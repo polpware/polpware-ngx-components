@@ -1,0 +1,214 @@
+import { Http, URLSearchParams, Response } from '@angular/http';
+
+import { Observable } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+
+import { liftIntoReject } from 'principleware-fe-utilities/dist';
+
+import { toPromise } from '../utils/ObservableExtensions';
+
+import {
+    GlobalEventsService
+} from './global-events.service';
+
+import {
+    ISpinnerService
+} from './spinner.interface';
+
+
+export interface IBaseEntity {
+    id: string;
+}
+
+export abstract class ObservableCurdService<T extends IBaseEntity> {
+
+    protected subject: BehaviorSubject<Array<T>>;
+
+    constructor(protected http: Http,
+        protected eventsService: GlobalEventsService,
+        protected spinner: ISpinnerService,
+        protected apiUrl: string) {
+
+        this.subject = new BehaviorSubject([]);
+    }
+
+    get listUrl(): string {
+        return this.apiUrl + 'List';
+    }
+
+    get deleteUrl(): string {
+        return this.apiUrl + 'Delete';
+    }
+
+    get createUrl(): string {
+        return this.apiUrl + 'Create';
+    }
+
+    get updateUrl(): string {
+        return this.apiUrl + 'Update';
+    }
+
+    protected handleError(error: any) {
+        this.eventsService.broadcast('http-error', error);
+    }
+
+    protected listRequest(): Observable<Response> {
+        const body = new URLSearchParams();
+        return this.http.post(this.listUrl, body, {
+            withCredentials: true
+        });
+    }
+
+    // Do not send any requst on true
+    protected abstract getListGuard(): boolean;
+
+    protected abstract notifyList(data: Array<T>): void;
+
+    getListPromise(): PromiseLike<any> {
+        // In most cases, we do not need to send out a request 
+        // if we already have some data. 
+        if (this.getListGuard()) {
+            return liftIntoReject('not allowed');
+        }
+
+        this.spinner.show();
+        return toPromise(this.listRequest())
+            .then((x) => {
+                this.spinner.hide();
+
+                let data = [];
+                if (x.ok) {
+                    data = x.json();
+                }
+                this.notifyList(data);
+
+                return data;
+            }, (error) => {
+                this.spinner.hide();
+
+                this.handleError(error);
+
+                return error;
+            });
+    }
+
+    public onDataChange(): Observable<Array<T>> {
+        return this.subject.asObservable();
+    }
+
+    abstract getById(id: string): T;
+
+
+    protected abstract deleteByIdGuard(id: string): boolean;
+
+    protected deleteByIdRequest(id: string): Observable<Response> {
+        const body = new URLSearchParams();
+        body.set('id', id);
+        return this.http.post(this.deleteUrl, body, {
+            withCredentials: true
+        });
+    }
+
+    protected abstract notifyDelete(id: string): void;
+
+    deleteById(id: string): PromiseLike<any> {
+
+        if (this.deleteByIdGuard(id)) {
+            return liftIntoReject('not allowed');
+        }
+
+        this.spinner.show();
+        return toPromise(this.deleteByIdRequest(id))
+            .then((x) => {
+                this.spinner.hide();
+
+                if (x.ok) {
+                    this.notifyDelete(id);
+                }
+
+                return id;
+            }, (error) => {
+                this.spinner.hide();
+
+                this.handleError(error);
+
+                return error;
+            });
+    }
+
+
+    protected createRequest(record: T): Observable<Response> {
+        const body = new URLSearchParams();
+        const tyRecord = record as Object;
+        for (const prop in tyRecord) {
+            if (record.hasOwnProperty(prop)) {
+                body.set(prop, tyRecord[prop]);
+            }
+        }
+        return this.http.post(this.createUrl, body, {
+            withCredentials: true
+        });
+    }
+
+    protected abstract notifyCreate(record: T);
+
+    create(record: T): PromiseLike<any> {
+        this.spinner.show();
+        return toPromise(this.createRequest(record))
+            .then((x) => {
+                this.spinner.hide();
+
+                if (x.ok) {
+                    // Side effects
+                    record.id = x.json();
+                    this.notifyCreate(record);
+                }
+
+                return record;
+            }, (error) => {
+                this.spinner.hide();
+
+                this.handleError(error);
+
+                return error;
+            });
+    }
+
+    protected updateRequest(record: T): Observable<Response> {
+        const body = new URLSearchParams();
+        const tyRecord = record as Object;
+        for (const prop in tyRecord) {
+            if (record.hasOwnProperty(prop)) {
+                body.set(prop, tyRecord[prop]);
+            }
+        }
+        return this.http.post(this.apiUrl + 'Update', body, {
+            withCredentials: true
+        })
+    }
+
+    protected abstract notifyUpdate(record: T);
+
+    update(record: T): PromiseLike<any> {
+        this.spinner.show();
+        return toPromise(this.updateRequest(record))
+            .then((x) => {
+                if (x.ok) {
+                    this.spinner.hide();
+
+                    // Side effects
+                    this.notifyUpdate(record);
+
+                    return record;
+                }
+            }, (error) => {
+                this.spinner.hide();
+
+                // TODO: error handling
+                this.handleError(error);
+
+                return error;
+            });
+    }
+
+}
