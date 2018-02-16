@@ -182,7 +182,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
                 body.set(prop, tyRecord[prop]);
             }
         }
-        return this.http.post(this.apiUrl + 'Update', body, {
+        return this.http.post(this.updateUrl, body, {
             withCredentials: true
         })
     }
