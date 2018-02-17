@@ -10,12 +10,12 @@ import { toPromise } from '../utils/ObservableExtensions';
 
 import {
     GlobalEventsService
-} from './global-events.service';
+} from '../services/global-events.service';
 
 import {
     ISpinnerService,
     NullSpinner
-} from './spinner.interface';
+} from '../ui/spinner/spinner.interface';
 
 
 export interface IBaseEntity {

@@ -2,7 +2,7 @@ import { SpinnerComponent } from 'ng2-component-spinner';
 
 import {
     ISpinnerService
-} from '../../submodules/principleware-ngx-components/src/services/spinner.interface';
+} from './spinner.interface';
 
 
 export class SpinnerService implements ISpinnerService {

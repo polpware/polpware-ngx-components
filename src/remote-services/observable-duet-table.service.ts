@@ -6,7 +6,7 @@ import { lift } from 'principleware-fe-utilities/dist';
 
 import {
     ISpinnerService
-} from './spinner.interface';
+} from '../ui/spinner/spinner.interface';
 
 import {
     ObservableCurdService,
