@@ -1,3 +1,4 @@
+import { Injector } from '@angular/core';
 import { Http, URLSearchParams, Response } from '@angular/http';
 
 import { Observable } from 'rxjs/Observable';
@@ -24,12 +25,17 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected subject: BehaviorSubject<Array<T>>;
 
-    constructor(protected http: Http,
-        protected eventsService: GlobalEventsService,
+    protected http: Http;
+    protected eventsService: GlobalEventsService;
+
+    constructor(injector: Injector,
         protected spinner: ISpinnerService,
         protected apiUrl: string) {
 
         this.subject = new BehaviorSubject([]);
+
+        this.http = injector.get(Http);
+        this.eventsService = injector.get(GlobalEventsService);
     }
 
     get listUrl(): string {
