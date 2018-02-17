@@ -13,7 +13,8 @@ import {
 } from './global-events.service';
 
 import {
-    ISpinnerService
+    ISpinnerService,
+    NullSpinner
 } from './spinner.interface';
 
 
@@ -27,15 +28,17 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected http: Http;
     protected eventsService: GlobalEventsService;
+    protected spinner: ISpinnerService;
 
     constructor(injector: Injector,
-        protected spinner: ISpinnerService,
         protected apiUrl: string) {
 
         this.subject = new BehaviorSubject([]);
 
         this.http = injector.get(Http);
         this.eventsService = injector.get(GlobalEventsService);
+
+        this.spinner = new NullSpinner();
     }
 
     get listUrl(): string {
@@ -52,6 +55,10 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     get updateUrl(): string {
         return this.apiUrl + 'Update';
+    }
+
+    updateSpinner(s: ISpinnerService) {
+        this.spinner = s;
     }
 
     protected handleError(error: any) {

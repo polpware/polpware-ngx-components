@@ -3,11 +3,11 @@ import { Injector } from '@angular/core';
 import { IRelationalTable } from 'principleware-fe-data/src/relational/table';
 
 import {
-    ISpinnerService
-} from './spinner.interface';
-
-import {
     ObservableCurdService,
+    IBaseEntity
+} from './observable-crud.service';
+
+export {
     IBaseEntity
 } from './observable-crud.service';
 
@@ -18,9 +18,8 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     protected secondaryTable: IRelationalTable;
 
     constructor(injector: Injector,
-        spinner: ISpinnerService,
         apiUrl: string) {
-        super(injector, spinner, apiUrl);
+        super(injector, apiUrl);
     }
 
     private buildPublishData() {
