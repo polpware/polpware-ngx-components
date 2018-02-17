@@ -28,7 +28,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected http: Http;
     protected eventsService: GlobalEventsService;
-    protected spinner: ISpinnerService;
+    private _spinner: ISpinnerService;
 
     constructor(injector: Injector,
         protected apiUrl: string) {
@@ -38,7 +38,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         this.http = injector.get(Http);
         this.eventsService = injector.get(GlobalEventsService);
 
-        this.spinner = new NullSpinner();
+        this._spinner = new NullSpinner();
     }
 
     get listUrl(): string {
@@ -57,10 +57,6 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         return this.apiUrl + 'Update';
     }
 
-    updateSpinner(s: ISpinnerService) {
-        this.spinner = s;
-    }
-
     protected handleError(error: any) {
         this.eventsService.broadcast('http-error', error);
     }
@@ -77,17 +73,19 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyList(data: Array<T>): void;
 
-    getListPromise(): PromiseLike<any> {
+    getList(mySpinner: ISpinnerService = null): PromiseLike<any> {
         // In most cases, we do not need to send out a request 
         // if we already have some data. 
         if (this.getListGuard()) {
             return liftIntoReject('not allowed');
         }
 
-        this.spinner.show();
+        const spinner = mySpinner || this._spinner;
+
+        spinner.show();
         return toPromise(this.listRequest())
             .then((x) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 let data = [];
                 if (x.ok) {
@@ -97,7 +95,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
                 return data;
             }, (error) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 this.handleError(error);
 
@@ -124,16 +122,17 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyDelete(id: string): void;
 
-    deleteById(id: string): PromiseLike<any> {
+    deleteById(id: string, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
         if (this.deleteByIdGuard(id)) {
             return liftIntoReject('not allowed');
         }
 
-        this.spinner.show();
+        const spinner = mySpinner || this._spinner;
+        spinner.show();
         return toPromise(this.deleteByIdRequest(id))
             .then((x) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 if (x.ok) {
                     this.notifyDelete(id);
@@ -141,7 +140,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
                 return id;
             }, (error) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 this.handleError(error);
 
@@ -165,11 +164,13 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyCreate(record: T);
 
-    create(record: T): PromiseLike<any> {
-        this.spinner.show();
+    create(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
+
+        const spinner = mySpinner || this._spinner;
+        spinner.show();
         return toPromise(this.createRequest(record))
             .then((x) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 if (x.ok) {
                     // Side effects
@@ -179,7 +180,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
                 return record;
             }, (error) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 this.handleError(error);
 
@@ -202,12 +203,14 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyUpdate(record: T);
 
-    update(record: T): PromiseLike<any> {
-        this.spinner.show();
+    update(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
+
+        const spinner = mySpinner || this._spinner;
+        spinner.show();
         return toPromise(this.updateRequest(record))
             .then((x) => {
                 if (x.ok) {
-                    this.spinner.hide();
+                    spinner.hide();
 
                     // Side effects
                     this.notifyUpdate(record);
@@ -215,7 +218,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
                     return record;
                 }
             }, (error) => {
-                this.spinner.hide();
+                spinner.hide();
 
                 // TODO: error handling
                 this.handleError(error);
