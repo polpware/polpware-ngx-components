@@ -73,7 +73,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyList(data: Array<T>): void;
 
-    getList(mySpinner: ISpinnerService = null): PromiseLike<any> {
+    getListAsync(mySpinner: ISpinnerService = null): PromiseLike<any> {
         // In most cases, we do not need to send out a request 
         // if we already have some data. 
         if (this.getListGuard()) {
@@ -108,6 +108,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     }
 
     abstract getById(id: string): T;
+    abstract getByIdAsync(id: string, mySpinner: ISpinnerService): PromiseLike<T>;
 
 
     protected abstract deleteByIdGuard(id: string): boolean;
@@ -122,7 +123,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyDelete(id: string): void;
 
-    deleteById(id: string, mySpinner: ISpinnerService = null): PromiseLike<any> {
+    deleteByIdAsync(id: string, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
         if (this.deleteByIdGuard(id)) {
             return liftIntoReject('not allowed');
@@ -164,7 +165,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyCreate(record: T);
 
-    create(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
+    createAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
         const spinner = mySpinner || this._spinner;
         spinner.show();
@@ -203,7 +204,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected abstract notifyUpdate(record: T);
 
-    update(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
+    updateAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
         const spinner = mySpinner || this._spinner;
         spinner.show();

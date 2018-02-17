@@ -2,6 +2,12 @@ import { Injector } from '@angular/core';
 
 import { IRelationalTable } from 'principleware-fe-data/src/relational/table';
 
+import { lift } from 'principleware-fe-utilities/dist';
+
+import {
+    ISpinnerService
+} from './spinner.interface';
+
 import {
     ObservableCurdService,
     IBaseEntity
@@ -46,12 +52,17 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
         return false;
     }
 
+    // Implement
     getById(id: string): T {
         const model = this.primaryTable.get(id);
         if (model) {
             return model.attributes as T;
         }
         return null;
+    }
+
+    getByIdAsync(id: string, mySpinner: ISpinnerService = null): PromiseLike<T> {
+        throw new Error('Not implemented');
     }
 
     // Override
