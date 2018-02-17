@@ -23,13 +23,13 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
         super(injector, spinner, apiUrl);
     }
 
-    buildPublishData() {
+    private buildPublishData() {
         let models = this.primaryTable.dataProvider().models as Array<any>;
         let data = models.map((x) => x.attributes as T);
         return data;
     }
 
-    listenToPrimaryTable() {
+    protected listenToPrimaryTable() {
         this.primaryTable.dataProvider().on('update', () => {
             console.log('Received pimary table updates');
             let data = this.buildPublishData();
@@ -37,7 +37,7 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
         });
     }
 
-    publishInitData() {
+    protected publishInitData() {
         let data = this.buildPublishData();
         this.subject.next(data);
     }
@@ -48,7 +48,7 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     }
 
     getById(id: string): T {
-        const model = this.primaryTable.dataProvider().get(id);
+        const model = this.primaryTable.get(id);
         if (model) {
             return model.attributes as T;
         }
@@ -63,7 +63,7 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     // Override
     protected notifyDelete(id: string) {
         // Side effects
-        let model = this.primaryTable.dataProvider().get(id);
+        let model = this.primaryTable.get(id);
         if (model) {
             model.destroyFromTable();
         }
