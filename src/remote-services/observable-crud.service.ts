@@ -57,8 +57,26 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         return this.apiUrl + 'Update';
     }
 
+    // *************************************
+    // abstract methods
+    // *************************************
+    protected abstract getListGuard(): boolean;
+    protected abstract deleteByIdGuard(id: string): boolean;
+
+    protected abstract notifyList(data: Array<T>): void;
+    protected abstract notifyDelete(id: string): void;
+    protected abstract notifyCreate(record: T);
+    protected abstract notifyUpdate(record: T);
+
+    abstract getById(id: string): T;
+    abstract getByIdAsync(id: string, mySpinner: ISpinnerService): PromiseLike<T>;
+
     protected handleError(error: any) {
         this.eventsService.broadcast('http-error', error);
+    }
+
+    public onDataChange(): Observable<Array<T>> {
+        return this.subject.asObservable();
     }
 
     protected listRequest(): Observable<Response> {
@@ -67,11 +85,6 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             withCredentials: true
         });
     }
-
-    // Do not send any requst on true
-    protected abstract getListGuard(): boolean;
-
-    protected abstract notifyList(data: Array<T>): void;
 
     getListAsync(mySpinner: ISpinnerService = null): PromiseLike<any> {
         // In most cases, we do not need to send out a request 
@@ -103,16 +116,6 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             });
     }
 
-    public onDataChange(): Observable<Array<T>> {
-        return this.subject.asObservable();
-    }
-
-    abstract getById(id: string): T;
-    abstract getByIdAsync(id: string, mySpinner: ISpinnerService): PromiseLike<T>;
-
-
-    protected abstract deleteByIdGuard(id: string): boolean;
-
     protected deleteByIdRequest(id: string): Observable<Response> {
         const body = new URLSearchParams();
         body.set('id', id);
@@ -120,8 +123,6 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             withCredentials: true
         });
     }
-
-    protected abstract notifyDelete(id: string): void;
 
     deleteByIdAsync(id: string, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
@@ -163,8 +164,6 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         });
     }
 
-    protected abstract notifyCreate(record: T);
-
     createAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
         const spinner = mySpinner || this._spinner;
@@ -201,8 +200,6 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             withCredentials: true
         })
     }
-
-    protected abstract notifyUpdate(record: T);
 
     updateAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
