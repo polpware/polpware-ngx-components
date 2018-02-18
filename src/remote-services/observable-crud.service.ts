@@ -17,10 +17,13 @@ import {
     NullSpinner
 } from '../ui/spinner/spinner.interface';
 
+import {
+    IBaseEntity
+} from '../interfaces/base-entity.interface';
 
-export interface IBaseEntity {
-    id: string;
-}
+export {
+    IBaseEntity
+} from '../interfaces/base-entity.interface';
 
 export abstract class ObservableCurdService<T extends IBaseEntity> {
 
