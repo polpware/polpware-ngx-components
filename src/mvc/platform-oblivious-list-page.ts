@@ -60,6 +60,9 @@ export abstract class PlatformObliviousListPage implements IMediatorCompatiblePa
     public abstract showMoreLoading(): void;
     public abstract hideMoreLoading(): void;
 
+    public abstract showRefresher(): void;
+    public abstract hideRefresher(): void;
+
     // Will be invoked from the adaptor and therefore
     // must be public
     public abstract onNewItemsReady(items: Array<any>): Array<any>;

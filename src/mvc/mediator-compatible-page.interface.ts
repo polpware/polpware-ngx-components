@@ -7,8 +7,11 @@ export interface IMediatorCompatiblePage {
     showLoadingIndicator(): void;
     hideLoadingIndicator(): void;
 
-    showMoreLoading(): void;
+    showMoreLoading(...args: Array<any>): void;
     hideMoreLoading(): void;
+
+    showRefresher(...args: Array<any>): void;
+    hideRefresher(): void;
 
     onNewItemsReady(items: any[]): any[];
     onItemsReady(): void;
