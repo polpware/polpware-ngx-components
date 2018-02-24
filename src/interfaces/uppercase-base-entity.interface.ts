@@ -1,3 +1,3 @@
-export interface IUppdercaseBaseEntity {
+export interface IUppercaseBaseEntity {
     Id: string;
 }
