@@ -71,8 +71,12 @@ export function adaptAngularToController(context): IViewInstance {
             }
         },
         $refresher: {
-            show: noop,
-            hide: noop
+            show: function() {
+                context.$scope.showRefreshingIndicator();
+            },
+            hide: function() {
+                context.$scope.hideRefreshingIndicator();
+            }
         },
         $moreLoader: {
             show: function() {

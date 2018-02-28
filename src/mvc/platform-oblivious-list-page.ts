@@ -54,11 +54,14 @@ export abstract class PlatformObliviousListPage implements IMediatorCompatiblePa
         this.listMediator.stopService();
     }
 
-    public abstract showLoadingIndicator(): void;
-    public abstract hideLoadingIndicator(): void;
+    public abstract showLoadingIndicator(...args: Array<any>): void;
+    public abstract hideLoadingIndicator(...args: Array<any>): void;
 
-    public abstract showMoreLoading(): void;
-    public abstract hideMoreLoading(): void;
+    public abstract showMoreLoading(...args: Array<any>): void;
+    public abstract hideMoreLoading(...args: Array<any>): void;
+
+    public abstract showRefreshingIndicator(...args: Array<any>): void;
+    public abstract hideRefreshingIndicator(...args: Array<any>): void;
 
     public abstract showRefresher(): void;
     public abstract hideRefresher(): void;
