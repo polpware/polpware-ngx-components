@@ -4,14 +4,14 @@ export interface IMediatorCompatiblePage {
         onRefresh: any,
         onInfinite: any
     };
-    showLoadingIndicator(): void;
-    hideLoadingIndicator(): void;
+    showLoadingIndicator(...args: Array<any>): void;
+    hideLoadingIndicator(...args: Array<any>): void;
 
-    showMoreLoading(): void;
-    hideMoreLoading(): void;
+    showMoreLoading(...args: Array<any>): void;
+    hideMoreLoading(...args: Array<any>): void;
 
-    showRefreshingIndicator(): void;
-    hideRefreshingIndicator(): void;
+    showRefreshingIndicator(...args: Array<any>): void;
+    hideRefreshingIndicator(...args: Array<any>): void;
 
     onNewItemsReady(items: any[]): any[];
     onItemsReady(): void;
