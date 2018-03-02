@@ -31,7 +31,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected http: Http;
     protected eventsService: GlobalEventsService;
-    private _spinner: ISpinnerService;
+    protected spinner: ISpinnerService;
 
     constructor(injector: Injector,
         protected apiUrl: string) {
@@ -41,7 +41,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         this.http = injector.get(Http);
         this.eventsService = injector.get(GlobalEventsService);
 
-        this._spinner = new NullSpinner();
+        this.spinner = new NullSpinner();
     }
 
     get listUrl(): string {
@@ -96,7 +96,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             return liftIntoReject('not allowed');
         }
 
-        const spinner = mySpinner || this._spinner;
+        const spinner = mySpinner || this.spinner;
 
         spinner.show();
         return toPromise(this.listRequest())
@@ -133,7 +133,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             return liftIntoReject('not allowed');
         }
 
-        const spinner = mySpinner || this._spinner;
+        const spinner = mySpinner || this.spinner;
         spinner.show();
         return toPromise(this.deleteByIdRequest(id))
             .then((x) => {
@@ -169,7 +169,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     createAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
-        const spinner = mySpinner || this._spinner;
+        const spinner = mySpinner || this.spinner;
         spinner.show();
         return toPromise(this.createRequest(record))
             .then((x) => {
@@ -206,7 +206,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     updateAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {
 
-        const spinner = mySpinner || this._spinner;
+        const spinner = mySpinner || this.spinner;
         spinner.show();
         return toPromise(this.updateRequest(record))
             .then((x) => {
