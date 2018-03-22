@@ -1,4 +1,4 @@
-import { SpinnerComponent } from 'ng2-component-spinner';
+import { SpinnerComponent } from 'ng2-component-spinner/dist';
 
 import {
     ISpinnerService

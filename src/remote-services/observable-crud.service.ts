@@ -33,8 +33,12 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     protected eventsService: GlobalEventsService;
     protected spinner: ISpinnerService;
 
+    protected withCredentialOnRequest: boolean;
+
     constructor(injector: Injector,
         protected apiUrl: string) {
+
+        this.withCredentialOnRequest = true;
 
         this.subject = new BehaviorSubject([]);
 
@@ -82,10 +86,21 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         return this.subject.asObservable();
     }
 
+    // Default methods
+    protected parseCreateResponse(record: T, data): T {
+        const id = data;
+        record.id = id;
+        return record;
+    }
+
+    protected parseUpdateResponse(record: T, data): T {
+        return record;
+    }
+
     protected listRequest(): Observable<Response> {
         const body = new URLSearchParams();
         return this.http.post(this.listUrl, body, {
-            withCredentials: true
+            withCredentials: this.withCredentialOnRequest
         });
     }
 
@@ -123,7 +138,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         const body = new URLSearchParams();
         body.set('id', id);
         return this.http.post(this.deleteUrl, body, {
-            withCredentials: true
+            withCredentials: this.withCredentialOnRequest
         });
     }
 
@@ -163,7 +178,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             }
         }
         return this.http.post(this.createUrl, body, {
-            withCredentials: true
+            withCredentials: this.withCredentialOnRequest
         });
     }
 
@@ -177,7 +192,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
                 if (x.ok) {
                     // Side effects
-                    record.id = x.json();
+                    record = this.parseCreateResponse(record, x.json());
                     this.notifyCreate(record);
                 }
 
@@ -200,7 +215,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             }
         }
         return this.http.post(this.updateUrl, body, {
-            withCredentials: true
+            withCredentials: this.withCredentialOnRequest
         })
     }
 
@@ -214,10 +229,11 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
                     spinner.hide();
 
                     // Side effects
+                    record = this.parseUpdateResponse(record, x.json());
                     this.notifyUpdate(record);
 
-                    return record;
                 }
+                return record;
             }, (error) => {
                 spinner.hide();
 
