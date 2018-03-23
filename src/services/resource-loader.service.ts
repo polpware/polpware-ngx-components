@@ -32,7 +32,7 @@ interface ILangOptionEntry {
  */
 function validate(options: Array<ILangOptionEntry>, code: string) {
     let lang = code || 'en-us';
-    const entry = options.find(e => e.code.substring(0, 2) === lang.substring(0, 2));
+    const entry = _.find(options, e => e.code.substring(0, 2) === lang.substring(0, 2));
     if (entry) {
         lang = entry.code;
     }
@@ -51,6 +51,10 @@ export class ResourceLoaderService {
         this._resourceLoader = new ResourceLoader(cache);
     }
 
+    public get resourceLoader() {
+        return this._resourceLoader;
+    }
+
     /**
      * Loads the dictionary for the given lang code.
      * @function loadPromise
@@ -59,7 +63,7 @@ export class ResourceLoaderService {
      * @returns {Promise} The promise with the state of the loaded language dictionary.
      * @throws {Error}  
      */
-    loadPromise(langCode: string, filter: string, cache: ISlidingExpireCache<any> = null) {
+    loadPromise(langCode: string, filter: string) {
         const resourceLoader = this._resourceLoader;
         return resourceLoader.getPromise<string>('lang.options', id => id)
             .then(function(resolvedOptionsUrl) {
