@@ -10,19 +10,19 @@ import {
 } from './adaptors/angular-to-controller-adaptor';
 
 export interface IPageLifeCycle {
-    onDocumentReady(): void;
-    onDocumentDestroy(): void;
+    onDocumentReady(...args: Array<any>): void;
+    onDocumentDestroy(...args: Array<any>): void;
 }
 
 export abstract class FullFeatureListPage
     extends PlatformObliviousListPage implements IPageLifeCycle {
 
-    onDocumentReady() {
+    onDocumentReady(...args: Array<any>) {
         // TODO: Cache 
         this.ensureDataProvider();
     }
 
-    onDocumentDestroy() {
+    onDocumentDestroy(...args: Array<any>) {
 
         // TODO: cache
 
@@ -30,7 +30,7 @@ export abstract class FullFeatureListPage
         this.afterMediatorOff();
     }
 
-    protected abstract ensureDataProvider(): void;
+    protected abstract ensureDataProvider(...args: Array<any>): void;
     protected abstract afterMediatorOn(): void;
     protected abstract afterMediatorOff(): void;
 
