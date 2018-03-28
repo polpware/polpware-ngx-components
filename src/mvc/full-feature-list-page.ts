@@ -1,0 +1,89 @@
+import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces'
+
+// base
+import {
+    PlatformObliviousListPage
+} from './platform-oblivious-list-page';
+
+import {
+    adaptAngularToController
+} from './adaptors/angular-to-controller-adaptor';
+
+export interface IPageLifeCycle {
+    onDocumentReady(): void;
+    onDocumentDestroy(): void;
+}
+
+export abstract class FullFeatureListPage
+    extends PlatformObliviousListPage implements IPageLifeCycle {
+
+    onDocumentReady() {
+        // TODO: Cache 
+        this.ensureDataProvider();
+    }
+
+    onDocumentDestroy() {
+
+        // TODO: cache
+
+        this.turnOffMediator();
+        this.afterMediatorOff();
+    }
+
+    protected abstract ensureDataProvider(): void;
+    protected abstract afterMediatorOn(): void;
+    protected abstract afterMediatorOff(): void;
+
+    protected abstract readMediatorFromCache(key: string): void;
+    protected abstract writeMediatorIntoCache(key: string): void;
+    protected abstract addOnCacheExpireHandler(key: string): void;
+    protected abstract removeOnCacheExpireHandler(key: string): void;
+
+    protected onDataProviderReady(dataProvider: any): void {
+        this.buildMediator(dataProvider);
+        this.turnOnMediator(false);
+
+        this.afterMediatorOn();
+    }
+
+    // Override
+    protected buildViewInstance(): IViewInstance {
+        return adaptAngularToController({
+            $scope: this
+        });
+    }
+
+    public doRefresh() {
+        // Trigger refresh
+        if (this.callbacks.onRefresh) {
+            this.callbacks.onRefresh();
+        }
+    }
+
+    public doInfinite() {
+        // Trigger loading more 
+        if (this.callbacks.onInfinite) {
+            this.callbacks.onInfinite();
+        }
+    }
+
+    public showLoadingIndicator() {
+    }
+
+    public hideLoadingIndicator() {
+    }
+
+    public showMoreLoading() {
+    }
+
+    public hideMoreLoading() {
+    }
+
+    public showRefreshingIndicator() {
+    }
+
+    public hideRefreshingIndicator() {
+    }
+
+}
+

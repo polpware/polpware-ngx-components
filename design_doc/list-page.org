@@ -235,3 +235,34 @@ we describe the interfaces among the three layers.
 
 ** Ngx Store
 
+
+#+BEGIN_SRC dot :file images/list-page-with-ngx-store.png :exports results
+  graph G {
+    node [shape=parallelogram];
+
+    n1 [label="View Level"];
+    
+    n2 [label="Mediator Level"];
+
+    n3 [label="Network Data Provider"];
+
+    n4 [label="Change detection"];
+
+    n5 [label="Ngx Store"];
+
+    n1 -- n2;
+    n2 -- n3;
+    n2 -- n4;
+    n2 -- n5;
+    n3 -- n5;
+    n4 -- n5; 
+  }
+
+#+END_SRC
+
+#+CAPTION: NgxStore
+#+NAME: fig:list-page-with-ngx-store
+#+ATTR_LATEX: :width 0.9\textwidth
+#+RESULTS:
+[[file:images/list-page-with-ngx-store.png]]
+
