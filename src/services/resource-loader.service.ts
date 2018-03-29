@@ -46,7 +46,7 @@ export class ResourceLoaderService {
 
     private _resourceLoader: ResourceLoader;
 
-    ResourceLoaderService() {
+    constructor() {
         const cache = new SlidingExpirationCache<any>(3 * 60, 5 * 60);
         this._resourceLoader = new ResourceLoader(cache);
     }
