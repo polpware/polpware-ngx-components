@@ -25,7 +25,6 @@ import {
 // base
 import { FullFeatureListPage } from './full-feature-list-page';
 
-
 export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     extends FullFeatureListPage {
 
@@ -85,18 +84,14 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
         return m as INgStoreListMediatorPublic;
     }
 
-    protected readMediatorFromCache(key: string): void {
-        const m = this.mediatorCache.get(key, this.defaultLivePeriod);
-        if (m) {
-            this.listMediator = m;
-        }
+    protected readMediatorFromCache(key: string): INgStoreListMediatorPublic {
+        return this.mediatorCache.get(key, this.defaultLivePeriod);
     }
 
-    protected writeMediatorIntoCache(key: string): void {
-        this.mediatorCache.set(key, this.asNgStoreListMeidator, this.defaultLivePeriod, (evt) => {
-            this.listMediator.tearDown();
+    protected writeMediatorIntoCache(key: string, value: INgStoreListMediatorPublic): void {
+        this.mediatorCache.set(key, value, this.defaultLivePeriod, (evt) => {
+            value.tearDown();
             return evt;
-
         });
     }
 

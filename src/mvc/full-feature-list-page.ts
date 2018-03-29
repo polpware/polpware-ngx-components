@@ -1,5 +1,5 @@
 import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces'
-
+import { IListMediatorPublic } from 'principleware-fe-mvc/src/mediators/abstract-list';
 // base
 import {
     PlatformObliviousListPage
@@ -34,8 +34,8 @@ export abstract class FullFeatureListPage
     protected abstract afterMediatorOn(): void;
     protected abstract afterMediatorOff(): void;
 
-    protected abstract readMediatorFromCache(key: string): void;
-    protected abstract writeMediatorIntoCache(key: string): void;
+    protected abstract readMediatorFromCache(key: string): IListMediatorPublic;
+    protected abstract writeMediatorIntoCache(key: string, value: IListMediatorPublic): void;
     protected abstract addOnCacheExpireHandler(key: string): void;
     protected abstract removeOnCacheExpireHandler(key: string): void;
 

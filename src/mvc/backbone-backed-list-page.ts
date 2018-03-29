@@ -65,18 +65,17 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
         return items;
     }
 
-    protected readMediatorFromCache(key: string): void {
-        const m = this.mediatorCache.get(key, this.defaultLivePeriod);
-        if (m) {
-            this.listMediator = m;
-        }
+    // Note that it is up to the caller to decide how to use the
+    // cached value; we need to precisely tell where there is a value in the cache
+    // for the corresponding key
+    protected readMediatorFromCache(key: string): IWritableListMediatorPublic {
+        return this.mediatorCache.get(key, this.defaultLivePeriod);
     }
 
-    protected writeMediatorIntoCache(key: string): void {
-        this.mediatorCache.set(key, this.asWritableListMediator, this.defaultLivePeriod, (evt) => {
-            this.listMediator.tearDown();
+    protected writeMediatorIntoCache(key: string, mediator: IWritableListMediatorPublic): void {
+        this.mediatorCache.set(key, mediator, this.defaultLivePeriod, (evt) => {
+            mediator.tearDown();
             return evt;
-
         });
     }
 
