@@ -4,11 +4,12 @@ import { Subject } from 'rxjs/Subject';
 export interface FunctionSignature {
     name: string;
     args: any[];
+    callback?: () => void;
 }
 
 @Injectable()
 export class GlobalEventsService {
-    private _listeners: any;
+    private _listeners: { [key: string]: any };
     private _subject: Subject<FunctionSignature>;
 
     constructor() {
@@ -19,9 +20,14 @@ export class GlobalEventsService {
             (next) => {
                 let name = next.name;
                 let args = next.args;
+                let callback = next.callback;
                 if (this._listeners[name]) {
                     for (let listener of this._listeners[name]) {
                         listener(...args);
+                    }
+
+                    if (callback) {
+                        callback();
                     }
                 }
             },
@@ -30,14 +36,14 @@ export class GlobalEventsService {
         );
     }
 
-    on(name, listener) {
+    on(name: string, listener) {
         if (!this._listeners[name]) {
             this._listeners[name] = [];
         }
         this._listeners[name].push(listener);
     }
 
-    off(name, listener?) {
+    off(name: string, listener?) {
         if (!this._listeners[name]) {
             return;
         }
@@ -60,10 +66,11 @@ export class GlobalEventsService {
         }
     }
 
-    broadcast(name, ...args) {
+    broadcast(name: string, args: any[] = [], callback: () => void = null) {
         this._subject.next({
             name: name,
-            args: args
+            args: args,
+            callback: callback
         });
     }
 }
