@@ -1,6 +1,6 @@
 import { AppPage } from './app.po';
 
-describe('principleware-ngx-components App', () => {
+describe('polpware-ngx-components App', () => {
   let page: AppPage;
 
   beforeEach(() => {
