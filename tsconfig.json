@@ -18,6 +18,14 @@
     "lib": [
       "es2017",
       "dom"
-    ]
+    ],
+    "paths": {
+      "polpware-ngx-components": [
+        "dist/polpware-ngx-components"
+      ],
+      "polpware-ngx-components/*": [
+        "dist/polpware-ngx-components/*"
+      ]
+    }
   }
 }
