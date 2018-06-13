@@ -43,7 +43,7 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
         this._onCacheExpireCallback = null;
     }
 
-    // Override 
+    // Override
     protected turnOnMediator(fromCache: boolean) {
         super.turnOnMediator(fromCache);
 
@@ -60,7 +60,7 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
         super.turnOffMediator();
     }
 
-    // Override 
+    // Override
     protected buildMediator(dataProvider: any): void {
 
         const ctorOptions: IListMediatorCtorOptions = {

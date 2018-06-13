@@ -29,21 +29,21 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     }
 
     private buildPublishData() {
-        let models = this.primaryTable.dataProvider().models as Array<any>;
-        let data = models.map((x) => x.attributes as T);
+        const models = this.primaryTable.dataProvider().models as Array<any>;
+        const data = models.map((x) => x.attributes as T);
         return data;
     }
 
     protected listenToPrimaryTable() {
         this.primaryTable.dataProvider().on('update', () => {
             console.log('Received pimary table updates');
-            let data = this.buildPublishData();
+            const data = this.buildPublishData();
             this.subject.next(data);
         });
     }
 
     protected publishInitData() {
-        let data = this.buildPublishData();
+        const data = this.buildPublishData();
         this.subject.next(data);
     }
 
@@ -73,7 +73,7 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     // Override
     protected notifyDelete(id: string) {
         // Side effects
-        let model = this.primaryTable.get(id);
+        const model = this.primaryTable.get(id);
         if (model) {
             model.destroyFromTable();
         }

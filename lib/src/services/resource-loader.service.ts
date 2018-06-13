@@ -28,7 +28,7 @@ interface ILangOptionEntry {
  * @function validate
  * @param {Object} options The avaliable lang options.
  * @param {String} lang The requested lang code.
- * @returns {String} Verified lang code. 
+ * @returns {String} Verified lang code.
  */
 function validate(options: Array<ILangOptionEntry>, code: string) {
     let lang = code || 'en-us';
@@ -61,7 +61,7 @@ export class ResourceLoaderService {
      * @param {String} langCode The requested language code.
      * @param {String}[] filter The optional language code which we are not interested in.
      * @returns {Promise} The promise with the state of the loaded language dictionary.
-     * @throws {Error}  
+     * @throws {Error}
      */
     loadPromise(langCode: string, filter: string) {
         const resourceLoader = this._resourceLoader;
@@ -98,7 +98,7 @@ export class ResourceLoaderService {
     /**
      * Load lang options
      * @function loadOptionPromise
-     * @returns {Promise} 
+     * @returns {Promise}
      */
     loadOptionPromise() {
         return this._resourceLoader.getPromise('lang.options', id => id)

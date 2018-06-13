@@ -1,4 +1,4 @@
-import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces'
+import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces';
 import { IListMediatorPublic } from 'principleware-fe-mvc/src/mediators/abstract-list';
 // base
 import {
@@ -18,7 +18,7 @@ export abstract class FullFeatureListPage
     extends PlatformObliviousListPage implements IPageLifeCycle {
 
     onDocumentReady(...args: Array<any>) {
-        // TODO: Cache 
+        // TODO: Cache
         this.ensureDataProvider();
     }
 
@@ -61,7 +61,7 @@ export abstract class FullFeatureListPage
     }
 
     public doInfinite() {
-        // Trigger loading more 
+        // Trigger loading more
         if (this.callbacks.onInfinite) {
             this.callbacks.onInfinite();
         }

@@ -36,7 +36,7 @@ export class ShortenFullpathPipe implements PipeTransform {
         if (index === -1) {
             return this.shortJustName(value, leftLen, rightLen);
         } else {
-            let r = this.shortJustName(value.substring(index + 1), leftLen, rightLen);
+            const r = this.shortJustName(value.substring(index + 1), leftLen, rightLen);
             return '...\\' + r;
         }
     }

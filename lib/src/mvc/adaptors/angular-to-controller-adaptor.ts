@@ -1,7 +1,7 @@
-﻿import * as dependencies from 'principleware-fe-dependencies';
+import * as dependencies from 'principleware-fe-dependencies';
 import { pushArray } from 'principleware-fe-utilities/dist';
 
-import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces'
+import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces';
 
 const _ = dependencies.underscore;
 const noop = _.noop;
@@ -103,7 +103,7 @@ export function adaptAngularToController(context): IViewInstance {
         $navBar: {
             /**
              * Get current state
-             * @returns {} 
+             * @returns {}
              */
             getState: noop,
             /**

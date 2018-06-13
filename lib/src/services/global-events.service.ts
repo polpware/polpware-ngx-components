@@ -1,4 +1,4 @@
-﻿import { Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs/Subject';
 
 export interface FunctionSignature {
@@ -18,11 +18,11 @@ export class GlobalEventsService {
 
         this._subject.asObservable().subscribe(
             (next) => {
-                let name = next.name;
-                let args = next.args;
-                let callback = next.callback;
+                const name = next.name;
+                const args = next.args;
+                const callback = next.callback;
                 if (this._listeners[name]) {
-                    for (let listener of this._listeners[name]) {
+                    for (const listener of this._listeners[name]) {
                         listener(...args);
                     }
 

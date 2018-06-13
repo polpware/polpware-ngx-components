@@ -16,6 +16,6 @@ export function lazyLoadImageDecorator(imageBound: number = 180) {
                     elem.height = elem.naturalHeight * imageBound / elem.naturalWidth;
                 }
             }
-        }
-    }
+        };
+    };
 }

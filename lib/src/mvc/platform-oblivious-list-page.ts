@@ -1,13 +1,13 @@
 /**
- * @fileOverview 
- * This abstract class defines a base class for implementing 
- * a page with such features as refreshing, loading more, and 
- * listening to changes from a global database and inserting 
- * or deleting elements accordingly. 
- * 
- * This class does not depend on any features that a specific 
+ * @fileOverview
+ * This abstract class defines a base class for implementing
+ * a page with such features as refreshing, loading more, and
+ * listening to changes from a global database and inserting
+ * or deleting elements accordingly.
+ *
+ * This class does not depend on any features that a specific
  * platform may provide, such as ionViewDidload and ...unload.
- * 
+ *
  * @name PlatformAgosticFullFeatureListPage.ts
  * @author Xiaolong Tang <xxlongtang@gmail.com>
  * @license Copyright @me
@@ -17,7 +17,7 @@
 
 import * as hInterface from 'principleware-fe-dependencies';
 
-import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces'
+import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces';
 
 import { IListMediatorPublic } from 'principleware-fe-mvc/src/mediators/abstract-list';
 import { IMediatorCompatiblePage } from './mediator-compatible-page.interface';

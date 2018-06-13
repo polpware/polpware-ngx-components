@@ -105,8 +105,8 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     }
 
     getListAsync(mySpinner: ISpinnerService = null): PromiseLike<any> {
-        // In most cases, we do not need to send out a request 
-        // if we already have some data. 
+        // In most cases, we do not need to send out a request
+        // if we already have some data.
         if (this.getListGuard()) {
             return liftIntoReject('not allowed');
         }
@@ -216,7 +216,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         }
         return this.http.post(this.updateUrl, body, {
             withCredentials: this.withCredentialOnRequest
-        })
+        });
     }
 
     updateAsync(record: T, mySpinner: ISpinnerService = null): PromiseLike<any> {

@@ -1,6 +1,6 @@
 import { Subscription } from 'rxjs/subscription';
 
-import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces'
+import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces';
 
 import { pushArray } from 'principleware-fe-utilities/dist';
 
@@ -39,7 +39,7 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
         this._onCacheExpireCallback = null;
     }
 
-    // Override 
+    // Override
     protected buildMediator(dataProvider: any): void {
 
         const ctorOptions: IWritableListMediatorCtorOptions = {
