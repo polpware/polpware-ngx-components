@@ -61,7 +61,7 @@ export class GlobalEventsService {
                 break;
             }
         }
-        if (anyIndex != -1) {
+        if (anyIndex !== -1) {
             callbacks.splice(anyIndex, 1);
         }
     }
