@@ -1,8 +1,8 @@
 {
-  "$schema": "../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../dist/polpware-ngx-components",
+  "$schema": "node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "dist/polpware-ngx-components",
   "deleteDestPath": false,
   "lib": {
-    "entryFile": "src/public_api.ts"
+    "entryFile": "src/lib/public_api.ts"
   }
 }
