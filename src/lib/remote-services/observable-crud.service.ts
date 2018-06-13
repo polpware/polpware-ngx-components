@@ -1,10 +1,9 @@
 import { Injector } from '@angular/core';
 import { Http, URLSearchParams, Response } from '@angular/http';
 
-import { Observable } from 'rxjs/Observable';
-import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { Observable, BehaviorSubject } from 'rxjs';
 
-import { liftIntoReject } from 'principleware-fe-utilities/dist';
+import { liftIntoReject } from 'polpware-fe-utilities/dist';
 
 import { toPromise } from '../utils/ObservableExtensions';
 
