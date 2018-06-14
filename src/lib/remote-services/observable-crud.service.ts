@@ -183,7 +183,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             });
     }
 
-    protected updateRequest(record: T): Observable<T {
+    protected updateRequest(record: T): Observable<T> {
         const body = {};
         const tyRecord = record as Object;
         for (const prop in tyRecord) {
