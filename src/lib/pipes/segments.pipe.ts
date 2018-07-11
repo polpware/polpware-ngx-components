@@ -11,7 +11,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 @Pipe({ name: 'segments' })
 export class SegmentsPipe implements PipeTransform {
 
-    transform(path: string, separator: '\\'): Array<{ value: string, id: number, lastId: number }> {
+    transform(path: string, separator: string = '\\'): Array<{ value: string, id: number, lastId: number }> {
         if (!path) {
             return [];
         }
