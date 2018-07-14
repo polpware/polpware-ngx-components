@@ -19,7 +19,7 @@ export abstract class FullFeatureListPage
 
     onDocumentReady(...args: Array<any>) {
         // TODO: Cache
-        this.ensureDataProvider();
+        this.ensureDataProvider(...args);
     }
 
     onDocumentDestroy(...args: Array<any>) {
