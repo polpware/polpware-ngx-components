@@ -30,6 +30,9 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
 
     protected defaultLivePeriod = 60 * 5;
 
+    // More configuration for constructing dataprovider
+    protected mediatorCtorOptions: IListMediatorCtorOptions;
+
     protected mediatorCache: ISlidingExpireCache<INgStoreListMediatorPublic>;
     private _onCacheExpireCallback: any;
 
@@ -39,6 +42,11 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     constructor() {
         super();
 
+        this.mediatorCtorOptions = {
+            useModel: true,
+            enableInfinite: true,
+            enableRefresh: true
+        };
         this.items = [];
         this._onCacheExpireCallback = null;
     }
@@ -64,10 +72,8 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     protected buildMediator(dataProvider: any): void {
 
         const ctorOptions: IListMediatorCtorOptions = {
-            dataProvider: dataProvider,
-            useModel: true,
-            enableInfinite: true,
-            enableRefresh: true
+            ...this.mediatorCtorOptions,
+            dataProvider: dataProvider
         };
 
         const s = new CollectionStore<T>();
