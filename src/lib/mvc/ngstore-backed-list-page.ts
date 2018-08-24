@@ -25,6 +25,9 @@ import {
 // base
 import { FullFeatureListPage } from './full-feature-list-page';
 
+// Note that in the class, please avoid to depend on onNewItemsReady,
+// as it is NOT in the update flow.
+
 export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     extends FullFeatureListPage {
 
@@ -59,6 +62,8 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
         this._storeSubscription = store.getState().subscribe((data) => {
             const w = data.items as T[];
             this.items = w;
+            // Note that we must call onItemsReady ... 
+            this.onItemsReady();
         });
     }
 
