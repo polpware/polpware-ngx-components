@@ -120,5 +120,12 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
         this._onCacheExpireCallback = null;
     }
 
+    // Default implementation.
+    // Override
+    // Note that in the derived class we do NOT depend on it.
+    onNewItemsReady(items: T[]) {
+        return items;
+    }
+
 }
 
