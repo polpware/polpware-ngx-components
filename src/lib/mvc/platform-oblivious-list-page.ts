@@ -45,7 +45,7 @@ export abstract class PlatformObliviousListPage implements IMediatorCompatiblePa
 
     protected abstract buildMediator(...args: any[]): void;
 
-    protected turnOnMediator(fromCache: boolean) {
+    protected turnOnMediator(fromCache: boolean, ...rest: any[]) {
         const viewInstance = this.buildViewInstance();
         this.listMediator.startService(viewInstance, fromCache);
     }
