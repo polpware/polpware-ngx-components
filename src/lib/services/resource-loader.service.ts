@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 
 import * as externalInterface from 'polpware-fe-dependencies';
 import { replace } from 'polpware-fe-utilities/dist';
@@ -46,8 +46,8 @@ export class ResourceLoaderService {
 
     private _resourceLoader: ResourceLoader;
 
-    constructor() {
-        const cache = new SlidingExpirationCache<any>(3 * 60, 5 * 60);
+    constructor(ngZone: NgZone) {
+        const cache = new SlidingExpirationCache<any>(3 * 60, 5 * 60, ngZone);
         this._resourceLoader = new ResourceLoader(cache);
     }
 
