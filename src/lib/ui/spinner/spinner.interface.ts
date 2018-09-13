@@ -1,6 +1,6 @@
 export interface ISpinnerService {
-    show();
-    hide();
+    show(...args: any[]);
+    hide(...args: any[]);
 }
 
 export class NullSpinner implements ISpinnerService {
