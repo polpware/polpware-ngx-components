@@ -1,6 +1,8 @@
 export interface ILoadingIndicator {
     showLoadingIndicator(...args: any[]): void;
     hideLoadingIndicator(...args: any[]): void;
+
+    setLoadingIndicatorDelay(seconds: number);
 }
 
 export interface IRefreshingIndicator {
