@@ -1,5 +1,5 @@
 import { Injector } from '@angular/core';
-import { HttpClient, HttpResponse, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpResponse, HttpHeaders, HttpParams, HttpErrorResponse } from '@angular/common/http';
 
 import { Observable, BehaviorSubject } from 'rxjs';
 
@@ -34,8 +34,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected withCredentialOnRequest: boolean;
 
-    constructor(injector: Injector,
-        protected apiUrl: string) {
+    constructor(injector: Injector) {
 
         this.withCredentialOnRequest = true;
 
@@ -50,6 +49,11 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     // *************************************
     // abstract methods
     // *************************************
+    protected abstract listUrl(...args: any[]): string;
+    protected abstract deleteUrl(...args: any[]): string;
+    protected abstract createUrl(...args: any[]): string;
+    protected abstract updateUrl(...args: any[]): string;
+
     protected abstract getListGuard(): boolean;
     protected abstract deleteByIdGuard(id: string): boolean;
 
@@ -61,8 +65,8 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     abstract getById(id: string): T;
     abstract getByIdAsync(id: string, mySpinner: ISpinnerService): PromiseLike<T>;
 
-    protected handleError(error: any) {
-        this.eventsService.broadcast('http-error', error);
+    protected handleError(error: HttpErrorResponse) {
+        this.eventsService.broadcast('http-error', [error]);
     }
 
     public onDataChange(): Observable<Array<T>> {
@@ -84,7 +88,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     protected listRequest(): Observable<T[]> {
         // todo: Support http params
         const httpParams = new HttpParams();
-        return this.http.get<T[]>(this.apiUrl, {
+        return this.http.get<T[]>(this.listUrl(), {
             withCredentials: this.withCredentialOnRequest,
             params: httpParams
         });
@@ -118,8 +122,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     // Use post instead of delete method to implement delelete ??
     protected deleteByIdRequest(id: string): Observable<{}> {
-        const url = `${this.apiUrl}/${id}`;
-        return this.http.delete(url, {
+        return this.http.delete(this.deleteUrl(id), {
             withCredentials: this.withCredentialOnRequest
         });
     }
@@ -156,7 +159,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
                 body[prop] = tyRecord[prop];
             }
         }
-        return this.http.post<T>(this.apiUrl, body, {
+        return this.http.post<T>(this.createUrl(), body, {
             withCredentials: this.withCredentialOnRequest
         });
     }
@@ -192,7 +195,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             }
         }
 
-        return this.http.put<T>(this.apiUrl, body, {
+        return this.http.put<T>(this.updateUrl(), body, {
             withCredentials: this.withCredentialOnRequest
         });
     }

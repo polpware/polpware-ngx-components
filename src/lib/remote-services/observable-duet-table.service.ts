@@ -23,9 +23,8 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     protected primaryTable: IRelationalTable;
     protected secondaryTable: IRelationalTable;
 
-    constructor(injector: Injector,
-        apiUrl: string) {
-        super(injector, apiUrl);
+    constructor(injector: Injector) {
+        super(injector);
     }
 
     private buildPublishData() {
