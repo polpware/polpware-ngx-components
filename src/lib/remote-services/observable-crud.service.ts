@@ -195,7 +195,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             }
         }
 
-        return this.http.put<T>(this.updateUrl(), body, {
+        return this.http.put<T>(this.updateUrl(record.id), body, {
             withCredentials: this.withCredentialOnRequest
         });
     }
