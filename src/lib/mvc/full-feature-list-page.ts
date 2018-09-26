@@ -67,23 +67,19 @@ export abstract class FullFeatureListPage
         }
     }
 
-    public showLoadingIndicator() {
-    }
+    public showLoadingIndicator(...args: any[]) { }
 
-    public hideLoadingIndicator() {
-    }
+    public hideLoadingIndicator(...args: any[]) { }
 
-    public showMoreLoading() {
-    }
+    public setLoadingIndicatorDelay(seconds: number) { }
 
-    public hideMoreLoading() {
-    }
+    public showMoreLoading(...args: any[]) { }
 
-    public showRefreshingIndicator() {
-    }
+    public hideMoreLoading(...args: any[]) { }
 
-    public hideRefreshingIndicator() {
-    }
+    public showRefreshingIndicator(...args: any[]) { }
+
+    public hideRefreshingIndicator(...args: any[]) { }
 
 }
 
