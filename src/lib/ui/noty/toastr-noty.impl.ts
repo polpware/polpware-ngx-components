@@ -17,20 +17,20 @@ export class ToastrNotyImplService implements INotyOperations {
     constructor(private _toastr: ToastrService) {
     }
 
-    success(message: string, title: string, options: { [key: string]: any }) {
-        this._toastr.success(message, title, options);
+    success(message: string, title: string, options?: { [key: string]: any }) {
+        this._toastr.success(message, title, options || {});
     }
 
-    error(message: string, title: string, options: { [key: string]: any }) {
-        this._toastr.error(message, title, options);
+    error(message: string, title: string, options?: { [key: string]: any }) {
+        this._toastr.error(message, title, options || {});
     }
 
-    info(message: string, title: string, options: { [key: string]: any }) {
-        this._toastr.info(message, title, options);
+    info(message: string, title: string, options?: { [key: string]: any }) {
+        this._toastr.info(message, title, options || {});
     }
 
-    warning(message: string, title: string, options: { [key: string]: any }) {
-        this._toastr.warning(message, title, options);
+    warning(message: string, title: string, options?: { [key: string]: any }) {
+        this._toastr.warning(message, title, options || {});
     }
 
 }

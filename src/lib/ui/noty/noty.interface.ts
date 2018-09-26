@@ -10,8 +10,8 @@
 
 
 export interface INotyOperations {
-    success(message: string, title: string, options: { [key: string]: any });
-    error(message: string, title: string, options: { [key: string]: any });
-    info(message: string, title: string, options: { [key: string]: any });
-    warning(message: string, title: string, options: { [key: string]: any });
+    success(message: string, title: string, options?: { [key: string]: any });
+    error(message: string, title: string, options?: { [key: string]: any });
+    info(message: string, title: string, options?: { [key: string]: any });
+    warning(message: string, title: string, options?: { [key: string]: any });
 }
