@@ -1,33 +1,25 @@
 import { ILoadingIndicator } from '../../interfaces/indicators.interface';
 import { ISpinnerService } from './spinner.interface';
 
-export interface ISpinnerFeature {
+interface IDecoratorPrerequisite {
     spinner: ISpinnerService;
 }
 
-export function loadingIndicatorDecorator<T extends { new(...args: any[]): ISpinnerFeature }>(constructor: T) {
+type DecoratorPrequisiteClass = { new(...args: any[]): IDecoratorPrerequisite };
+
+export function loadingIndicatorDecorator<T extends DecoratorPrequisiteClass>(constructor: T) {
     return class extends constructor implements ILoadingIndicator {
 
-        private _loadingIndicatorTimer: any;
-
-        public showLoadingIndicator() {
-            this._loadingIndicatorTimer = window.setTimeout(() => {
-                this._loadingIndicatorTimer = null;
-                this.spinner.show();
-            }, this._loadingIndicatorTimer || 500);
+        public showLoadingIndicator(...args: any[]) {
+            this.spinner.show(...args);
         }
 
         public hideLoadingIndicator() {
-            if (this._loadingIndicatorTimer) {
-                window.clearTimeout(this._loadingIndicatorTimer);
-                this._loadingIndicatorTimer = null;
-            } else {
-                this.spinner.hide();
-            }
+            this.spinner.hide();
         }
 
         public setLoadingIndicatorDelay(seconds: number) {
-            this._loadingIndicatorTimer = seconds * 1000;
+            this.spinner.setDelay(seconds);
         }
     };
 }
