@@ -1,0 +1,100 @@
+## 0.1.0 (October 10, 2018)
+  - Start to bump to 2.1.0-dev for new features and bugs
+  - Specify necessary dependency in package.json
+  - Improved loading indicator: now building loading indicator upon a general spinner service
+  - Renaming
+  - Improve mvc page implementation: Now implements ILoadingIndicator and other indicators
+  - Improve INotyOperations interface
+  - Introduce a set of noty operations and a service for these operations
+  - Improve crub service; abstracting out the list/delete/create/update Urls into methods
+  - Drop the use of outdated ng2-component-spinner; use an abstract spinner service instead
+  - Extend loadingIndicator interface
+  - Factor out the requirements for refreshing, loading, and more loading indicators as interfaces
+  - Merge branch 'master' of https://bitbucket.org/polpware/polpware-ngx-components
+  - Remove redundant code; clean
+  - Improvement: Scheduler of the sliding cache now running outside Angular
+  - Generalize platform list page to allow turnOnMediator to be passed into additional params
+  - Factored onNewItemsReady in ngstore-backed-list-page
+  - Fix a bug: ngstore list page needs to invoke onItemsReady
+  - Fix a bug: Subscription might have been closed
+  - Improve ngstore backed list page to expose media options to derived classes
+  - Fix a bug: toPromise did NOT release subscription on success or failure
+  - Extension: onDocumentReady passes inputs to ensureDataProvider
+  - Fix bugs: segments pipe
+  - New fature: A pipe of computing the segments of a string; the extended version of the string split
+  - Fix a bug
+  - Fix bugs
+  - Fix errors
+  - k
+  - Clean
+  - fix bugs
+  - Refactor...
+  - Refactoring ...
+  - Refactoring ...
+  - Clean ...
+  - Refactoring code: instead of using a separate library, we use the app as the host of our lib
+  - Lint
+  - k
+  - Use angular built-in lib to manage src
+  - Rename
+  - packages
+  - Upgrading ...
+  - Rename project into polpware-ngx-components
+  - Extension: Allow to pass a callback on broadcasting an event
+  - unzip object
+  - unzip object pipe
+  - Fix a bug: resource-loader ctor
+  - Enhancement: Generalize the interface on manipulating cache
+  - Enhancement: Generalize input params for a few methods
+  - list page
+  - Merge branch 'master' of https://bitbucket.org/polpware/principleware-ngx-components
+  - Fix resource loader service
+  - Merge branch 'master' of https://bitbucket.org/polpware/principleware-ngx-components
+  - Resource loader service
+  - Revert back to use dist under spinner component
+  - Enhancement: Generalize crud service (more fine control on request and respone handling
+  - Access modifier for crud service
+  - Remove showRefresher
+  - merge
+  - Refine the interfaces
+  - Clarify that id is required at client side, no matter whether the server side uses id or Id
+  - fix typo
+  - To disambiguate id and Id
+  - New feature: refresher
+  - k
+  - gulpfile
+  - Configure tsconfig
+  - Introduce interfaces
+  - Minor
+  - doc
+  - More deps
+  - New deps for doc generation
+  - Renaming
+  - refactoring
+  - Define two school of class methods: async and sync
+  - Enhance crud service: Pass a specific spinner in each public method
+  - Enhancement on Spinner service setting and usage
+  - minor improvement
+  - observerable table services
+  - Use updateUrl instead
+  - New feature: crud operations
+  - New feature: Support refreshing indicator
+  - New feature: A pipe for computing the parent directory of a given path
+  - mvc
+  - more pipes
+  - to promise
+  - lazy load image
+  - unroll array pipe
+  - k
+  - services
+  - mvc
+  - k
+  - k
+  - more
+  - k
+  - more doc
+  - placeholder for image folder; required by org mode
+  - design on list page
+  - Renaming
+  - init commit
+
