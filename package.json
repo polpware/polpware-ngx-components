@@ -20,7 +20,7 @@
         "polpware-fe-utilities": "https://github.com/polpware/polpware-fe-utilities.git",
         "polpware-tinymce-tailor": "https://github.com/polpware/polpware-tinymce-tailor.git",
         "ngx-spinner": "^6.0.0",
-        "ngx-toastr": "^9.0.0",
+        "ngx-toastr": "^9.0.0"
     },
     "devDependencies": {
         "@angular-devkit/build-angular": "^0.6.8",
