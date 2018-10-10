@@ -1,0 +1,4 @@
+* v2.1.0
+
+** New features
+   - [ ] Default spinner service with ngx-spinner
