@@ -1,3 +1,6 @@
+## 2.0.0 (October 10, 2018)
+
+
 ## 0.1.0 (October 10, 2018)
   - Start to bump to 2.1.0-dev for new features and bugs
   - Specify necessary dependency in package.json
