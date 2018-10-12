@@ -85,16 +85,21 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     }
 
     // Returns a list of entities
-    protected listRequest(): Observable<T[]> {
-        // todo: Support http params
+    protected listRequest(options: { [key: string]: any }: object): Observable<T[]> {
         const httpParams = new HttpParams();
+        for (const k in options) {
+            if (options.hasOwnProperty(k)) {
+                httpParams.set(k, options[k]);
+            }
+        }
+
         return this.http.get<T[]>(this.listUrl(), {
             withCredentials: this.withCredentialOnRequest,
             params: httpParams
         });
     }
 
-    getListAsync(mySpinner: ISpinnerService = null): PromiseLike<any> {
+    getListAsync(options: { [key: string]: any }, mySpinner: ISpinnerService = null): PromiseLike<any> {
         // In most cases, we do not need to send out a request
         // if we already have some data.
         if (this.getListGuard()) {
