@@ -109,7 +109,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         const spinner = mySpinner || this.spinner;
 
         spinner.show();
-        return toPromise(this.listRequest())
+        return toPromise(this.listRequest(options))
             .then((data) => {
                 spinner.hide();
 
