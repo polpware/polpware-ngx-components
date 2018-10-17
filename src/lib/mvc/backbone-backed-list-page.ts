@@ -5,10 +5,13 @@ import { IViewInstance } from 'polpware-fe-mvc/src/mediators/interfaces';
 import { pushArray } from 'polpware-fe-utilities/dist';
 
 import {
-    WritableListMediator,
     IWritableListMediatorCtorOptions,
     IWritableListMediatorPublic
 } from 'polpware-fe-mvc/src/mediators/writable-abstract-list';
+
+import {
+    RxjsPoweredWritableListMediator
+} from 'polpware-fe-mvc/src/mediators/rxjs-powered-writable-abstract-list';
 
 import {
     ICollectionItem
@@ -49,7 +52,7 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
             enableRefresh: true
         };
 
-        const s = new WritableListMediator(ctorOptions);
+        const s = new RxjsPoweredWritableListMediator(ctorOptions);
         this.listMediator = s;
         this.listMediator.setUp();
     }
