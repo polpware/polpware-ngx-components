@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 
+import { startWith } from 'rxjs/operators';
+
 import { NgxSpinnerService } from 'ngx-spinner';
 
 import {
@@ -16,10 +18,20 @@ export class SpinnerServiceImpl implements ISpinnerService {
     private _showingDelay: number;
     private _dismissingTimer: any;
 
+    private _spinnerState: boolean;
+
     constructor(private _underlyingSpinner: NgxSpinnerService) {
         this._showingTimer = null;
         this._showingDelay = DefaultShowingDelayPeroid;
         this._dismissingTimer = null;
+
+        this._spinnerState = false;
+        // Set up the listener
+        this._underlyingSpinner.spinnerObservable
+            .pipe(startWith(false))
+            .subscribe(x => {
+                this._spinnerState = x;
+            });
     }
 
     public setDelay(seconds: number) {
@@ -29,7 +41,8 @@ export class SpinnerServiceImpl implements ISpinnerService {
     // Override
     public show(title: string = 'Loading ...') {
         // If there is one already, use it.
-        if (!this._underlyingSpinner.spinnerObservable.closed) {
+
+        if (this._spinnerState) {
 
             // However, we need to cancel the dismiss timer.
             // It is safe, because we expect that "hide" is to be called
@@ -91,7 +104,8 @@ export class SpinnerServiceImpl implements ISpinnerService {
         }
 
         // Schedule to dismiss the spinner
-        if (!this._underlyingSpinner.spinnerObservable.closed) {
+
+        if (this._spinnerState) {
             this._dismissingTimer = setTimeout(() => {
 
                 // Dismiss the spinner 
