@@ -48,23 +48,21 @@ of arguments. Conversly, the moment when the page is ready for being
 destoryed is the other stage. We name it as \emph{onDocumentDestroy},
 and similarly, it takes any number of arguments.
 
-** OnDocumentReady
+** onDocumentReady
 
 #+BEGIN_SRC dot :file images/on-doc-ready.png :exports results
   digraph G {
      node [shape="box"];
      compound=true;
-
-     x1 [label="onDocumentReady"];
+     label="onDocumentReady";
 
      subgraph cluster2 {
          label="ensureDataProvider";
          n1 [label="buildMediator"];         
          n2 [label="turnOnMediator"];
-         n2 [label="afterMediatorOn"];
+         n3 [label="afterMediatorOn"];
      }
 
-     x1 -> n1 [lhead=cluster2];
      n1 -> n2;
      n2 -> n3;
   }
@@ -74,5 +72,67 @@ and similarly, it takes any number of arguments.
 #+ATTR_LATEX: :width 0.4\textwidth
 #+RESULTS:
 [[file:images/on-doc-ready.png]]
+
+
+** onDocumentDestroy
+
+#+BEGIN_SRC dot :file images/on-doc-destroy.png :exports results
+  digraph G {
+     node [shape="box"];
+     compound=true;
+     label="onDocumentDestroy";
+
+     subgraph cluster2 {
+         label="ensureDataProvider";
+         n2 [label="turnOffMediator"];
+         n3 [label="afterMediatorOff"];
+     }
+
+     n2 -> n3;
+  }
+#+END_SRC
+
+#+CAPTION: The suggested logic on the \emph{onDocumentDestroy} event
+#+ATTR_LATEX: :width 0.4\textwidth
+#+RESULTS:
+[[file:images/on-doc-destroy.png]]
+
+
+* Advanced features 
+
+** Cache
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\umlinterface{ICacheFeature} {
+   readMediatorFromCache(key: string): IListMediatorPublic \\
+   writeMediatorIntoCache(key: string, value: IListMediatorPublic): void \\
+   addOnCacheExpireHandler(key: string): void \\
+   removeOnCacheExpireHandler(key: string): void
+}{}
+\end{tikzpicture}
+\caption{Cache Interface}
+\label{fig:cache-feature}
+\end{figure}
+
+** Indicators 
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\umlinterface{IIndicatorFeature} {
+    showLoadingIndicator(...args: any[]) \\
+    hideLoadingIndicator(...args: any[]) \\
+    setLoadingIndicatorDelay(seconds: number) \\
+    showMoreLoading(...args: any[]) \\
+    hideMoreLoading(...args: any[]) \\
+    showRefreshingIndicator(...args: any[]) \\
+    hideRefreshingIndicator(...args: any[]) 
+}{}
+\end{tikzpicture}
+\caption{Indicator Interface}
+\label{fig:indicator-feature}
+\end{figure}
 
 
