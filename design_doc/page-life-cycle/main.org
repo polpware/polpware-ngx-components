@@ -1,0 +1,78 @@
+#+TITLE:     Page Life Cycle
+#+AUTHOR:    Tom Tang
+#+EMAIL:     principleware@gmail.com
+#+DATE:      \today
+#+DESCRIPTION:
+#+KEYWORDS:
+#+LANGUAGE:  en
+#+OPTIONS:   H:3 num:t toc:t \n:nil @:t ::t |:t ^:nil -:t f:t *:t <:t
+#+OPTIONS:   TeX:t LaTeX:t skip:nil d:nil todo:t pri:nil tags:not-in-toc
+#+INFOJS_OPT: view:nil toc:nil ltoc:t mouse:underline buttons:0 path:http://orgmode.org/org-info.js
+#+EXPORT_SELECT_TAGS: export
+#+EXPORT_EXCLUDE_TAGS: noexport
+#+LATEX_CLASS: article
+#+LATEX_HEADER: \usepackage{graphics}
+#+LATEX_HEADER: \usepackage{sectsty,textcase}
+#+LATEX_HEADER: \usepackage{algorithm}
+#+LATEX_HEADER: \usepackage{algpseudocode}
+#+LATEX_HEADER: \usepackage{TikZ-UML}
+#+LATEX_HEADER: \usepackage{syntax}
+#+LATEX_HEADER: \usepackage{listings}
+#+LINK_UP:   
+#+LINK_HOME: 
+#+XSLT:
+
+* References
+
+\begin{thebibliography}{999}
+
+\bibitem{list-page-design}
+  Tom Tang,
+  \emph{Design for List Page}.
+  in-house, polpware-ngx-components.
+
+\end{thebibliography}
+  
+
+* Introduction
+
+This document extends the list page in \cite{list-page-design}, to
+introduce page life cycle events and necessary indicators.
+
+* Architecture
+
+There are two important stages for a page. One is when the page is
+ready for conducting the page-specfic logic to load data and render
+it. This stage is called \emph{onDocumentReady}; it expects any number
+of arguments. Conversly, the moment when the page is ready for being
+destoryed is the other stage. We name it as \emph{onDocumentDestroy},
+and similarly, it takes any number of arguments.
+
+** OnDocumentReady
+
+#+BEGIN_SRC dot :file images/on-doc-ready.png :exports results
+  digraph G {
+     node [shape="box"];
+     compound=true;
+
+     x1 [label="onDocumentReady"];
+
+     subgraph cluster2 {
+         label="ensureDataProvider";
+         n1 [label="buildMediator"];         
+         n2 [label="turnOnMediator"];
+         n2 [label="afterMediatorOn"];
+     }
+
+     x1 -> n1 [lhead=cluster2];
+     n1 -> n2;
+     n2 -> n3;
+  }
+#+END_SRC
+
+#+CAPTION: The suggested logic on the \emph{onDocumentReady} event
+#+ATTR_LATEX: :width 0.4\textwidth
+#+RESULTS:
+[[file:images/on-doc-ready.png]]
+
+
