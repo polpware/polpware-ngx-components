@@ -1,0 +1,85 @@
+#+TITLE:     Backbone-Based Page
+#+AUTHOR:    Tom Tang
+#+EMAIL:     principleware@gmail.com
+#+DATE:      \today
+#+DESCRIPTION:
+#+KEYWORDS:
+#+LANGUAGE:  en
+#+OPTIONS:   H:3 num:t toc:t \n:nil @:t ::t |:t ^:nil -:t f:t *:t <:t
+#+OPTIONS:   TeX:t LaTeX:t skip:nil d:nil todo:t pri:nil tags:not-in-toc
+#+INFOJS_OPT: view:nil toc:nil ltoc:t mouse:underline buttons:0 path:http://orgmode.org/org-info.js
+#+EXPORT_SELECT_TAGS: export
+#+EXPORT_EXCLUDE_TAGS: noexport
+#+LATEX_CLASS: article
+#+LATEX_HEADER: \usepackage{graphics}
+#+LATEX_HEADER: \usepackage{sectsty,textcase}
+#+LATEX_HEADER: \usepackage{algorithm}
+#+LATEX_HEADER: \usepackage{algpseudocode}
+#+LATEX_HEADER: \usepackage{TikZ-UML}
+#+LATEX_HEADER: \usepackage{syntax}
+#+LATEX_HEADER: \usepackage{listings}
+#+LINK_UP:   
+#+LINK_HOME: 
+#+XSLT:
+
+
+* Introduction
+
+This document extends the list page in \cite{list-page-design} and
+exploits the features in the page cycle events in
+\cite{page-life-cycle}, to define one module, which uses the backbone
+library\cite{backbone} to load data from remote sites.
+
+
+* Architecture
+
+The primary extension in the module is on building the
+backbone-specific mediator and establishing the relationship between
+the mediator and the page-level data. For that purpose, we introduce
+the ~items~ field. This field keeps the data from the underlying
+backbone-specific mediator, and is updated on any change from the
+underlying mediator. We also override several methods. The following
+figure summarizes the extensions we have made for using the backbone
+library.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\umlinterface{Extensions} {
+   items: T[] \\
+   buildMediator(dataProvider: any): void \\
+   onNewItemsReady(items: Array<any>): Array<any> 
+}{}
+\end{tikzpicture}
+\caption{Extensions for Utilizing the Backbone Library}
+\label{fig:main-ext}
+\end{figure}
+
+Besides, we also provide default cache behavior in this module. The
+behavior is to keep the mediator in cache if it is still in use. By
+design, the cached item will be deleted if it has not been used for a
+period of item. However, if the page is still in use, we should
+prevent such deletion from happening. We address this issue in this
+module.
+
+
+\begin{thebibliography}{999}
+
+\bibitem{list-page-design}
+  Tom Tang,
+  \emph{Design for List Page}.
+  in-house, polpware-ngx-components.
+
+\bibitem{page-life-cycle}
+  Tom Tang,
+  \emph{Page Life Cycle}.
+  in-house, polpware-ngx-components.
+
+\bibitem{backbone}
+  Backbone,
+  \emph{Backbone.js}.
+  backbonejs.org.
+
+
+\end{thebibliography}
+  
