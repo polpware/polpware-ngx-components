@@ -1,18 +1,18 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 
-import * as externalInterface from 'principleware-fe-dependencies';
-import { replace } from 'principleware-fe-utilities/dist';
+import * as externalInterface from 'polpware-fe-dependencies';
+import { replace } from 'polpware-fe-utilities/dist';
 
-import { loadJsonUriP } from 'principleware-fe-data/src/net/curl';
-import { I18n } from 'principleware-fe-data/src/i18n/dict';
-import { ResourceLoader } from 'principleware-fe-data/src/i18n/resource-loader';
+import { loadJsonUriP } from 'polpware-fe-data/src/net/curl';
+import { I18n } from 'polpware-fe-data/src/i18n/dict';
+import { ResourceLoader } from 'polpware-fe-data/src/i18n/resource-loader';
 
 import {
     ISlidingExpireCache
-} from 'principleware-fe-data/src/cache/sliding-expire-cache.interface';
+} from 'polpware-fe-data/src/cache/sliding-expire-cache.interface';
 import {
     SlidingExpirationCache
-} from 'principleware-fe-data/src/cache/sliding-expiration-cache';
+} from 'polpware-fe-data/src/cache/sliding-expiration-cache';
 
 const _ = externalInterface.underscore;
 
@@ -46,8 +46,8 @@ export class ResourceLoaderService {
 
     private _resourceLoader: ResourceLoader;
 
-    constructor() {
-        const cache = new SlidingExpirationCache<any>(3 * 60, 5 * 60);
+    constructor(ngZone: NgZone) {
+        const cache = new SlidingExpirationCache<any>(3 * 60, 5 * 60, ngZone);
         this._resourceLoader = new ResourceLoader(cache);
     }
 

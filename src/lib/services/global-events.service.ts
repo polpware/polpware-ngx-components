@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs/Subject';
+import { Subject } from 'rxjs';
 
 export interface FunctionSignature {
     name: string;
@@ -61,7 +61,7 @@ export class GlobalEventsService {
                 break;
             }
         }
-        if (anyIndex != -1) {
+        if (anyIndex !== -1) {
             callbacks.splice(anyIndex, 1);
         }
     }

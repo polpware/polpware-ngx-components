@@ -15,16 +15,27 @@
 
 // By default, we do not listen to any change ..
 
-import * as hInterface from 'principleware-fe-dependencies';
+import * as hInterface from 'polpware-fe-dependencies';
 
-import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces';
+import { IViewInstance } from 'polpware-fe-mvc/src/mediators/interfaces';
 
-import { IListMediatorPublic } from 'principleware-fe-mvc/src/mediators/abstract-list';
+import { IListMediatorPublic } from 'polpware-fe-mvc/src/mediators/abstract-list';
 import { IMediatorCompatiblePage } from './mediator-compatible-page.interface';
+
+import {
+    ILoadingIndicator,
+    IRefreshingIndicator,
+    ILoadingMoreIndicator
+} from '../interfaces/indicators.interface';
 
 const _ = hInterface.underscore;
 
-export abstract class PlatformObliviousListPage implements IMediatorCompatiblePage {
+export abstract class PlatformObliviousListPage
+    implements IMediatorCompatiblePage,
+    ILoadingIndicator,
+    IRefreshingIndicator,
+    ILoadingMoreIndicator {
+
     public moreDataCanBeLoaded: boolean;
     public callbacks: {
         onRefresh: any,
@@ -45,7 +56,7 @@ export abstract class PlatformObliviousListPage implements IMediatorCompatiblePa
 
     protected abstract buildMediator(...args: any[]): void;
 
-    protected turnOnMediator(fromCache: boolean) {
+    protected turnOnMediator(fromCache: boolean, ...rest: any[]) {
         const viewInstance = this.buildViewInstance();
         this.listMediator.startService(viewInstance, fromCache);
     }
@@ -56,6 +67,7 @@ export abstract class PlatformObliviousListPage implements IMediatorCompatiblePa
 
     public abstract showLoadingIndicator(...args: Array<any>): void;
     public abstract hideLoadingIndicator(...args: Array<any>): void;
+    public abstract setLoadingIndicatorDelay(seconds: number): void;
 
     public abstract showMoreLoading(...args: Array<any>): void;
     public abstract hideMoreLoading(...args: Array<any>): void;

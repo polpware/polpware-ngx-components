@@ -1,9 +1,11 @@
 export interface ISpinnerService {
-    show();
-    hide();
+    show(...args: any[]);
+    hide(...args: any[]);
+    setDelay(seconds: number);
 }
 
 export class NullSpinner implements ISpinnerService {
     show() { }
     hide() { }
+    setDelay(seconds: number) { }
 }

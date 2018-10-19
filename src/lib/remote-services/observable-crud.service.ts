@@ -1,10 +1,9 @@
 import { Injector } from '@angular/core';
-import { Http, URLSearchParams, Response } from '@angular/http';
+import { HttpClient, HttpResponse, HttpHeaders, HttpParams, HttpErrorResponse } from '@angular/common/http';
 
-import { Observable } from 'rxjs/Observable';
-import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { Observable, BehaviorSubject } from 'rxjs';
 
-import { liftIntoReject } from 'principleware-fe-utilities/dist';
+import { liftIntoReject } from 'polpware-fe-utilities/dist';
 
 import { toPromise } from '../utils/ObservableExtensions';
 
@@ -29,44 +28,32 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     protected subject: BehaviorSubject<Array<T>>;
 
-    protected http: Http;
+    protected http: HttpClient;
     protected eventsService: GlobalEventsService;
     protected spinner: ISpinnerService;
 
     protected withCredentialOnRequest: boolean;
 
-    constructor(injector: Injector,
-        protected apiUrl: string) {
+    constructor(injector: Injector) {
 
         this.withCredentialOnRequest = true;
 
         this.subject = new BehaviorSubject([]);
 
-        this.http = injector.get(Http);
+        this.http = injector.get(HttpClient);
         this.eventsService = injector.get(GlobalEventsService);
 
         this.spinner = new NullSpinner();
     }
 
-    get listUrl(): string {
-        return this.apiUrl + 'List';
-    }
-
-    get deleteUrl(): string {
-        return this.apiUrl + 'Delete';
-    }
-
-    get createUrl(): string {
-        return this.apiUrl + 'Create';
-    }
-
-    get updateUrl(): string {
-        return this.apiUrl + 'Update';
-    }
-
     // *************************************
     // abstract methods
     // *************************************
+    protected abstract listUrl(...args: any[]): string;
+    protected abstract deleteUrl(...args: any[]): string;
+    protected abstract createUrl(...args: any[]): string;
+    protected abstract updateUrl(...args: any[]): string;
+
     protected abstract getListGuard(): boolean;
     protected abstract deleteByIdGuard(id: string): boolean;
 
@@ -78,8 +65,8 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     abstract getById(id: string): T;
     abstract getByIdAsync(id: string, mySpinner: ISpinnerService): PromiseLike<T>;
 
-    protected handleError(error: any) {
-        this.eventsService.broadcast('http-error', error);
+    protected handleError(error: HttpErrorResponse) {
+        this.eventsService.broadcast('http-error', [error]);
     }
 
     public onDataChange(): Observable<Array<T>> {
@@ -97,14 +84,22 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         return record;
     }
 
-    protected listRequest(): Observable<Response> {
-        const body = new URLSearchParams();
-        return this.http.post(this.listUrl, body, {
-            withCredentials: this.withCredentialOnRequest
+    // Returns a list of entities
+    protected listRequest(options: { [key: string]: any }): Observable<T[]> {
+        const httpParams = new HttpParams();
+        for (const k in options) {
+            if (options.hasOwnProperty(k)) {
+                httpParams.set(k, options[k]);
+            }
+        }
+
+        return this.http.get<T[]>(this.listUrl(), {
+            withCredentials: this.withCredentialOnRequest,
+            params: httpParams
         });
     }
 
-    getListAsync(mySpinner: ISpinnerService = null): PromiseLike<any> {
+    getListAsync(options: { [key: string]: any }, mySpinner: ISpinnerService = null): PromiseLike<any> {
         // In most cases, we do not need to send out a request
         // if we already have some data.
         if (this.getListGuard()) {
@@ -114,14 +109,10 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         const spinner = mySpinner || this.spinner;
 
         spinner.show();
-        return toPromise(this.listRequest())
-            .then((x) => {
+        return toPromise(this.listRequest(options))
+            .then((data) => {
                 spinner.hide();
 
-                let data = [];
-                if (x.ok) {
-                    data = x.json();
-                }
                 this.notifyList(data);
 
                 return data;
@@ -134,10 +125,9 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             });
     }
 
-    protected deleteByIdRequest(id: string): Observable<Response> {
-        const body = new URLSearchParams();
-        body.set('id', id);
-        return this.http.post(this.deleteUrl, body, {
+    // Use post instead of delete method to implement delelete ??
+    protected deleteByIdRequest(id: string): Observable<{}> {
+        return this.http.delete(this.deleteUrl(id), {
             withCredentials: this.withCredentialOnRequest
         });
     }
@@ -154,10 +144,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             .then((x) => {
                 spinner.hide();
 
-                if (x.ok) {
-                    this.notifyDelete(id);
-                }
-
+                this.notifyDelete(id);
                 return id;
             }, (error) => {
                 spinner.hide();
@@ -169,15 +156,15 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     }
 
 
-    protected createRequest(record: T): Observable<Response> {
-        const body = new URLSearchParams();
+    protected createRequest(record: T): Observable<T> {
+        const body = {};
         const tyRecord = record as Object;
         for (const prop in tyRecord) {
             if (record.hasOwnProperty(prop)) {
-                body.set(prop, tyRecord[prop]);
+                body[prop] = tyRecord[prop];
             }
         }
-        return this.http.post(this.createUrl, body, {
+        return this.http.post<T>(this.createUrl(), body, {
             withCredentials: this.withCredentialOnRequest
         });
     }
@@ -190,11 +177,9 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             .then((x) => {
                 spinner.hide();
 
-                if (x.ok) {
-                    // Side effects
-                    record = this.parseCreateResponse(record, x.json());
-                    this.notifyCreate(record);
-                }
+                // Side effects
+                record = this.parseCreateResponse(record, x);
+                this.notifyCreate(record);
 
                 return record;
             }, (error) => {
@@ -206,15 +191,16 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             });
     }
 
-    protected updateRequest(record: T): Observable<Response> {
-        const body = new URLSearchParams();
+    protected updateRequest(record: T): Observable<T> {
+        const body = {};
         const tyRecord = record as Object;
         for (const prop in tyRecord) {
             if (record.hasOwnProperty(prop)) {
-                body.set(prop, tyRecord[prop]);
+                body[prop] = tyRecord[prop];
             }
         }
-        return this.http.post(this.updateUrl, body, {
+
+        return this.http.put<T>(this.updateUrl(record.id), body, {
             withCredentials: this.withCredentialOnRequest
         });
     }
@@ -225,14 +211,12 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         spinner.show();
         return toPromise(this.updateRequest(record))
             .then((x) => {
-                if (x.ok) {
-                    spinner.hide();
+                spinner.hide();
 
-                    // Side effects
-                    record = this.parseUpdateResponse(record, x.json());
-                    this.notifyUpdate(record);
+                // Side effects
+                record = this.parseUpdateResponse(record, x);
+                this.notifyUpdate(record);
 
-                }
                 return record;
             }, (error) => {
                 spinner.hide();

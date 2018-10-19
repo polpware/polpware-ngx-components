@@ -1,5 +1,5 @@
-import { IViewInstance } from 'principleware-fe-mvc/src/mediators/interfaces';
-import { IListMediatorPublic } from 'principleware-fe-mvc/src/mediators/abstract-list';
+import { IViewInstance } from 'polpware-fe-mvc/src/mediators/interfaces';
+import { IListMediatorPublic } from 'polpware-fe-mvc/src/mediators/abstract-list';
 // base
 import {
     PlatformObliviousListPage
@@ -19,7 +19,7 @@ export abstract class FullFeatureListPage
 
     onDocumentReady(...args: Array<any>) {
         // TODO: Cache
-        this.ensureDataProvider();
+        this.ensureDataProvider(...args);
     }
 
     onDocumentDestroy(...args: Array<any>) {
@@ -67,23 +67,19 @@ export abstract class FullFeatureListPage
         }
     }
 
-    public showLoadingIndicator() {
-    }
+    public showLoadingIndicator(...args: any[]) { }
 
-    public hideLoadingIndicator() {
-    }
+    public hideLoadingIndicator(...args: any[]) { }
 
-    public showMoreLoading() {
-    }
+    public setLoadingIndicatorDelay(seconds: number) { }
 
-    public hideMoreLoading() {
-    }
+    public showMoreLoading(...args: any[]) { }
 
-    public showRefreshingIndicator() {
-    }
+    public hideMoreLoading(...args: any[]) { }
 
-    public hideRefreshingIndicator() {
-    }
+    public showRefreshingIndicator(...args: any[]) { }
+
+    public hideRefreshingIndicator(...args: any[]) { }
 
 }
 

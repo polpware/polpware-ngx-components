@@ -1,8 +1,8 @@
 import { Injector } from '@angular/core';
 
-import { IRelationalTable } from 'principleware-fe-data/src/relational/table';
+import { IRelationalTable } from 'polpware-fe-data/src/relational/table';
 
-import { lift } from 'principleware-fe-utilities/dist';
+import { lift } from 'polpware-fe-utilities/dist';
 
 import {
     ISpinnerService
@@ -23,9 +23,8 @@ export abstract class ObservableDuetTableService<T extends IBaseEntity>
     protected primaryTable: IRelationalTable;
     protected secondaryTable: IRelationalTable;
 
-    constructor(injector: Injector,
-        apiUrl: string) {
-        super(injector, apiUrl);
+    constructor(injector: Injector) {
+        super(injector);
     }
 
     private buildPublishData() {

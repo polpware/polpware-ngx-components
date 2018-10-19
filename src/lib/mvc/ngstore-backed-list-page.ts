@@ -1,34 +1,40 @@
-import { Subscription } from 'rxjs/subscription';
+import { Subscription } from 'rxjs';
 
 import {
     IListMediatorCtorOptions
-} from 'principleware-fe-mvc/src/mediators/abstract-list';
+} from 'polpware-fe-mvc/src/mediators/abstract-list';
 
 import {
     NgStoreListMediator,
     INgStoreListMediatorPublic
-} from 'principleware-fe-mvc/src/mediators/ngstore-abstract-list';
+} from 'polpware-fe-mvc/src/mediators/ngstore-abstract-list';
 
 import {
     ICollectionItem
-} from 'principleware-fe-data/src/generic-store/collection-action-def';
+} from 'polpware-fe-data/src/generic-store/collection-action-def';
 
 import {
     CollectionStore
-} from 'principleware-fe-data/src/generic-store/collection.store';
+} from 'polpware-fe-data/src/generic-store/collection.store';
 
 
 import {
     ISlidingExpireCache
-} from 'principleware-fe-data/src/cache/sliding-expire-cache.interface';
+} from 'polpware-fe-data/src/cache/sliding-expire-cache.interface';
 
 // base
 import { FullFeatureListPage } from './full-feature-list-page';
+
+// Note that in the class, please avoid to depend on onNewItemsReady,
+// as it is NOT in the update flow.
 
 export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     extends FullFeatureListPage {
 
     protected defaultLivePeriod = 60 * 5;
+
+    // More configuration for constructing dataprovider
+    protected mediatorCtorOptions: IListMediatorCtorOptions;
 
     protected mediatorCache: ISlidingExpireCache<INgStoreListMediatorPublic>;
     private _onCacheExpireCallback: any;
@@ -39,6 +45,11 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     constructor() {
         super();
 
+        this.mediatorCtorOptions = {
+            useModel: true,
+            enableInfinite: true,
+            enableRefresh: true
+        };
         this.items = [];
         this._onCacheExpireCallback = null;
     }
@@ -51,6 +62,8 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
         this._storeSubscription = store.getState().subscribe((data) => {
             const w = data.items as T[];
             this.items = w;
+            // Note that we must call onItemsReady ... 
+            this.onItemsReady();
         });
     }
 
@@ -64,10 +77,8 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     protected buildMediator(dataProvider: any): void {
 
         const ctorOptions: IListMediatorCtorOptions = {
-            dataProvider: dataProvider,
-            useModel: true,
-            enableInfinite: true,
-            enableRefresh: true
+            ...this.mediatorCtorOptions,
+            dataProvider: dataProvider
         };
 
         const s = new CollectionStore<T>();
@@ -107,6 +118,13 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     protected removeOnCacheExpireHandler(key: string): void {
         this.mediatorCache.rmOnExpireHandler(key, this._onCacheExpireCallback);
         this._onCacheExpireCallback = null;
+    }
+
+    // Default implementation.
+    // Override
+    // Note that in the derived class we do NOT depend on it.
+    onNewItemsReady(items: T[]) {
+        return items;
     }
 
 }
