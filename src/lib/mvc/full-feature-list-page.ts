@@ -18,13 +18,13 @@ export abstract class FullFeatureListPage
     extends PlatformObliviousListPage implements IPageLifeCycle {
 
     onDocumentReady(...args: Array<any>) {
-        // TODO: Cache
+        // Cache will be provided in its derived class
         this.ensureDataProvider(...args);
     }
 
     onDocumentDestroy(...args: Array<any>) {
 
-        // TODO: cache
+        // Cache will be provided in its derived class
 
         this.turnOffMediator();
         this.afterMediatorOff();
@@ -39,6 +39,7 @@ export abstract class FullFeatureListPage
     protected abstract addOnCacheExpireHandler(key: string): void;
     protected abstract removeOnCacheExpireHandler(key: string): void;
 
+    // May be not needed. 
     protected onDataProviderReady(dataProvider: any): void {
         this.buildMediator(dataProvider);
         this.turnOnMediator(false);
