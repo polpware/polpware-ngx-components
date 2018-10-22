@@ -41,10 +41,10 @@ export abstract class FullFeatureListPage
 
     // May be not needed. 
     protected onDataProviderReady(dataProvider: any): void {
-        this.buildMediator(dataProvider);
-        this.turnOnMediator(false);
-
-        this.afterMediatorOn();
+        this.buildMediator(dataProvider).then(() => {
+            this.turnOnMediator(false);
+            this.afterMediatorOn();
+        });
     }
 
     // Override

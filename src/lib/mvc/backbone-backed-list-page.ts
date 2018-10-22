@@ -112,13 +112,13 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
 
             if (!mediator) { // Not in cache
 
-                this.buildMediator(...args);
+                this.buildMediator(...args).then(() => {
+                    // set up in the cache
+                    this.writeMediatorIntoCache(cacheKey, this.asWritableListMediator);
 
-                // set up in the cache
-                this.writeMediatorIntoCache(cacheKey, this.asWritableListMediator);
-
-                // case 1:
-                this.postUseFreshMediator(true, ...args);
+                    // case 1:
+                    this.postUseFreshMediator(true, ...args);
+                });
 
             } else { // In cache
 
@@ -131,10 +131,11 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
 
         } else {
 
-            this.buildMediator(...args);
+            this.buildMediator(...args).then(() => {
 
-            // Case 3: 
-            this.postUseFreshMediator(false, ...args);
+                // Case 3: 
+                this.postUseFreshMediator(false, ...args);
+            });
         }
     }
 

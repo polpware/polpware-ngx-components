@@ -54,7 +54,7 @@ export abstract class PlatformObliviousListPage
 
     protected abstract buildViewInstance(): IViewInstance;
 
-    protected abstract buildMediator(...args: any[]): void;
+    protected abstract buildMediator(...args: any[]): PromiseLike<void>;
 
     protected turnOnMediator(fromCache: boolean, ...rest: any[]) {
         const viewInstance = this.buildViewInstance();
