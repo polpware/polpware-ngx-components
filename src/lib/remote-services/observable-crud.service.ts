@@ -84,6 +84,10 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         return record;
     }
 
+    protected parseListResponse(data): T[] {
+        return data;
+    }
+
     // Returns a list of entities
     protected listRequest(options: { [key: string]: any }): Observable<T[]> {
         let httpParams = new HttpParams();
@@ -113,9 +117,10 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             .then((data) => {
                 spinner.hide();
 
-                this.notifyList(data);
+                const newData = this.parseListResponse(data);
+                this.notifyList(newData);
 
-                return data;
+                return newData;
             }, (error) => {
                 spinner.hide();
 
@@ -156,9 +161,13 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
     }
 
 
+    protected adaptorCreateInput(record: T): Object {
+        return record;
+    }
+
     protected createRequest(record: T): Observable<T> {
         const body = {};
-        const tyRecord = record as Object;
+        const tyRecord = this.adaptorCreateInput(record);
         for (const prop in tyRecord) {
             if (record.hasOwnProperty(prop)) {
                 body[prop] = tyRecord[prop];
@@ -191,9 +200,13 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
             });
     }
 
+    protected adaptorUpdateInput(record: T): Object {
+        return record;
+    }
+
     protected updateRequest(record: T): Observable<T> {
         const body = {};
-        const tyRecord = record as Object;
+        const tyRecord = this.adaptorUpdateInput(record);
         for (const prop in tyRecord) {
             if (record.hasOwnProperty(prop)) {
                 body[prop] = tyRecord[prop];
