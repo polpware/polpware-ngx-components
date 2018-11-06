@@ -86,10 +86,10 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
 
     // Returns a list of entities
     protected listRequest(options: { [key: string]: any }): Observable<T[]> {
-        const httpParams = new HttpParams();
+        let httpParams = new HttpParams();
         for (const k in options) {
             if (options.hasOwnProperty(k)) {
-                httpParams.set(k, options[k]);
+                httpParams = httpParams.set(k, options[k]);
             }
         }
 
