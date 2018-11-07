@@ -169,7 +169,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         const body = {};
         const tyRecord = this.adaptorCreateInput(record);
         for (const prop in tyRecord) {
-            if (record.hasOwnProperty(prop)) {
+            if (tyRecord.hasOwnProperty(prop)) {
                 body[prop] = tyRecord[prop];
             }
         }
@@ -208,7 +208,7 @@ export abstract class ObservableCurdService<T extends IBaseEntity> {
         const body = {};
         const tyRecord = this.adaptorUpdateInput(record);
         for (const prop in tyRecord) {
-            if (record.hasOwnProperty(prop)) {
+            if (tyRecord.hasOwnProperty(prop)) {
                 body[prop] = tyRecord[prop];
             }
         }
