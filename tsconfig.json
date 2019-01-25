@@ -61,6 +61,12 @@
       ],
       "@polpware/ngx-img-loader/*": [
         "dist/polpware/ngx-img-loader/*"
+      ],
+      "@polpware/ngx-rxjs": [
+        "dist/polpware/ngx-rxjs"
+      ],
+      "@polpware/ngx-rxjs/*": [
+        "dist/polpware/ngx-rxjs/*"
       ]
     }
   },

@@ -380,6 +380,41 @@
           }
         }
       }
+    },
+    "@polpware/ngx-rxjs": {
+      "root": "projects/polpware/ngx-rxjs",
+      "sourceRoot": "projects/polpware/ngx-rxjs/src",
+      "projectType": "library",
+      "prefix": "polp-ngx-rxjs",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-rxjs/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-rxjs/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-rxjs/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-rxjs/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-rxjs/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-rxjs/tsconfig.lib.json",
+              "projects/polpware/ngx-rxjs/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"
