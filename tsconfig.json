@@ -25,6 +25,12 @@
       ],
       "@polpware/ngx-mvc/*": [
         "dist/polpware/ngx-mvc/*"
+      ],
+      "@polpware/ngx-spinner": [
+        "dist/polpware/ngx-spinner"
+      ],
+      "@polpware/ngx-spinner/*": [
+        "dist/polpware/ngx-spinner/*"
       ]
     }
   },
