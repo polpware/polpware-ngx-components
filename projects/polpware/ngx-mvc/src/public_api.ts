@@ -2,6 +2,7 @@
  * Public API Surface of ngx-mvc
  */
 
+export * from "./lib/interfaces/indicators.interface";
 export * from "./lib/mvc/ngstore-backed-list-page";
 export * from "./lib/mvc/adaptors/angular-to-controller-adaptor";
 export * from "./lib/mvc/platform-oblivious-list-page";
