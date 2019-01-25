@@ -1,0 +1,3 @@
+[submodule "deployment/polpware-ngx-events"]
+	path = deployment/polpware-ngx-events
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-events.git
