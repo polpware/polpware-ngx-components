@@ -1,4 +1,4 @@
-import { ILoadingIndicator } from '../../interfaces/indicators.interface';
+import { ILoadingIndicator } from '../interfaces/indicators.interface';
 import { ISpinnerService } from './spinner.interface';
 
 interface IDecoratorPrerequisite {
