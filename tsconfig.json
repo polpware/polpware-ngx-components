@@ -67,6 +67,12 @@
       ],
       "@polpware/ngx-rxjs/*": [
         "dist/polpware/ngx-rxjs/*"
+      ],
+      "@polpware/ngx-model": [
+        "dist/polpware/ngx-model"
+      ],
+      "@polpware/ngx-model/*": [
+        "dist/polpware/ngx-model/*"
       ]
     }
   },
