@@ -311,33 +311,33 @@
         }
       }
     },
-    "@polpware/ngx-i18": {
-      "root": "projects/polpware/ngx-i18",
-      "sourceRoot": "projects/polpware/ngx-i18/src",
+    "@polpware/ngx-i18n": {
+      "root": "projects/polpware/ngx-i18n",
+      "sourceRoot": "projects/polpware/ngx-i18n/src",
       "projectType": "library",
-      "prefix": "polp-ngx-i18",
+      "prefix": "polp-ngx-i18n",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-ng-packagr:build",
           "options": {
-            "tsConfig": "projects/polpware/ngx-i18/tsconfig.lib.json",
-            "project": "projects/polpware/ngx-i18/ng-package.json"
+            "tsConfig": "projects/polpware/ngx-i18n/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-i18n/ng-package.json"
           }
         },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "main": "projects/polpware/ngx-i18/src/test.ts",
-            "tsConfig": "projects/polpware/ngx-i18/tsconfig.spec.json",
-            "karmaConfig": "projects/polpware/ngx-i18/karma.conf.js"
+            "main": "projects/polpware/ngx-i18n/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-i18n/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-i18n/karma.conf.js"
           }
         },
         "lint": {
           "builder": "@angular-devkit/build-angular:tslint",
           "options": {
             "tsConfig": [
-              "projects/polpware/ngx-i18/tsconfig.lib.json",
-              "projects/polpware/ngx-i18/tsconfig.spec.json"
+              "projects/polpware/ngx-i18n/tsconfig.lib.json",
+              "projects/polpware/ngx-i18n/tsconfig.spec.json"
             ],
             "exclude": [
               "**/node_modules/**"
