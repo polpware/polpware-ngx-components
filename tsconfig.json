@@ -43,6 +43,12 @@
       ],
       "@polpware/ngx-events/*": [
         "dist/polpware/ngx-events/*"
+      ],
+      "@polpware/ngx-pipes": [
+        "dist/polpware/ngx-pipes"
+      ],
+      "@polpware/ngx-pipes/*": [
+        "dist/polpware/ngx-pipes/*"
       ]
     }
   },

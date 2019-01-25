@@ -275,6 +275,41 @@
           }
         }
       }
+    },
+    "@polpware/ngx-pipes": {
+      "root": "projects/polpware/ngx-pipes",
+      "sourceRoot": "projects/polpware/ngx-pipes/src",
+      "projectType": "library",
+      "prefix": "polp-ngx-pipes",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-pipes/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-pipes/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-pipes/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-pipes/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-pipes/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-pipes/tsconfig.lib.json",
+              "projects/polpware/ngx-pipes/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"
