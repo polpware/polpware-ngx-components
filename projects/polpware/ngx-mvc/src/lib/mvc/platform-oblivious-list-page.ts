@@ -15,11 +15,11 @@
 
 // By default, we do not listen to any change ..
 
-import * as hInterface from 'polpware-fe-dependencies';
+import * as hInterface from '@polpware/fe-dependencies';
 
-import { IViewInstance } from 'polpware-fe-mvc/src/mediators/interfaces';
+import { IViewInstance } from '@polpware/fe-mvc/src/mediators/interfaces';
 
-import { IListMediatorPublic } from 'polpware-fe-mvc/src/mediators/abstract-list';
+import { IListMediatorPublic } from '@polpware/fe-mvc/src/mediators/abstract-list';
 import { IMediatorCompatiblePage } from './mediator-compatible-page.interface';
 
 import {

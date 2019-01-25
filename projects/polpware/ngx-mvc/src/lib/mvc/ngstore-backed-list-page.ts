@@ -2,25 +2,25 @@ import { Subscription } from 'rxjs';
 
 import {
     IListMediatorCtorOptions
-} from 'polpware-fe-mvc/src/mediators/abstract-list';
+} from '@polpware/fe-mvc/src/mediators/abstract-list';
 
 import {
     NgStoreListMediator,
     INgStoreListMediatorPublic
-} from 'polpware-fe-mvc/src/mediators/ngstore-abstract-list';
+} from '@polpware/fe-mvc/src/mediators/ngstore-abstract-list';
 
 import {
     ICollectionItem
-} from 'polpware-fe-data/src/generic-store/collection-action-def';
+} from '@polpware/fe-data/src/generic-store/collection-action-def';
 
 import {
     CollectionStore
-} from 'polpware-fe-data/src/generic-store/collection.store';
+} from '@polpware/fe-data/src/generic-store/collection.store';
 
 
 import {
     ISlidingExpireCache
-} from 'polpware-fe-data/src/cache/sliding-expire-cache.interface';
+} from '@polpware/fe-data/src/cache/sliding-expire-cache.interface';
 
 // base
 import { FullFeatureListPage } from './full-feature-list-page';
