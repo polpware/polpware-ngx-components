@@ -240,6 +240,41 @@
           }
         }
       }
+    },
+    "@polpware/ngx-events": {
+      "root": "projects/polpware/ngx-events",
+      "sourceRoot": "projects/polpware/ngx-events/src",
+      "projectType": "library",
+      "prefix": "polp-ngx-events",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-events/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-events/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-events/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-events/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-events/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-events/tsconfig.lib.json",
+              "projects/polpware/ngx-events/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"

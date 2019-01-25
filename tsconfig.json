@@ -37,6 +37,12 @@
       ],
       "@polpware/ngx-noty/*": [
         "dist/polpware/ngx-noty/*"
+      ],
+      "@polpware/ngx-events": [
+        "dist/polpware/ngx-events"
+      ],
+      "@polpware/ngx-events/*": [
+        "dist/polpware/ngx-events/*"
       ]
     }
   },
