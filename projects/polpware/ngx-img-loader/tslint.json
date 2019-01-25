@@ -1,0 +1,17 @@
+{
+  "extends": "../../../tslint.json",
+  "rules": {
+    "directive-selector": [
+      true,
+      "attribute",
+      "polp-ngx-img-loader",
+      "camelCase"
+    ],
+    "component-selector": [
+      true,
+      "element",
+      "polp-ngx-img-loader",
+      "kebab-case"
+    ]
+  }
+}

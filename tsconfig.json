@@ -55,6 +55,12 @@
       ],
       "@polpware/ngx-i18n/*": [
         "dist/polpware/ngx-i18n/*"
+      ],
+      "@polpware/ngx-img-loader": [
+        "dist/polpware/ngx-img-loader"
+      ],
+      "@polpware/ngx-img-loader/*": [
+        "dist/polpware/ngx-img-loader/*"
       ]
     }
   },

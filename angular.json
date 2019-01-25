@@ -345,6 +345,41 @@
           }
         }
       }
+    },
+    "@polpware/ngx-img-loader": {
+      "root": "projects/polpware/ngx-img-loader",
+      "sourceRoot": "projects/polpware/ngx-img-loader/src",
+      "projectType": "library",
+      "prefix": "polp-ngx-img-loader",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-img-loader/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-img-loader/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-img-loader/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-img-loader/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-img-loader/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-img-loader/tsconfig.lib.json",
+              "projects/polpware/ngx-img-loader/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"
