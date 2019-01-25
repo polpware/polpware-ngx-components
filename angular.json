@@ -205,6 +205,41 @@
           }
         }
       }
+    },
+    "@polpware/ngx-noty": {
+      "root": "projects/polpware/ngx-noty",
+      "sourceRoot": "projects/polpware/ngx-noty/src",
+      "projectType": "library",
+      "prefix": "polp-ngx-noty",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-noty/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-noty/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-noty/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-noty/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-noty/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-noty/tsconfig.lib.json",
+              "projects/polpware/ngx-noty/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"

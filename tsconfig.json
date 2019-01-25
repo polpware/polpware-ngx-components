@@ -31,6 +31,12 @@
       ],
       "@polpware/ngx-spinner/*": [
         "dist/polpware/ngx-spinner/*"
+      ],
+      "@polpware/ngx-noty": [
+        "dist/polpware/ngx-noty"
+      ],
+      "@polpware/ngx-noty/*": [
+        "dist/polpware/ngx-noty/*"
       ]
     }
   },
