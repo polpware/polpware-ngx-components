@@ -450,6 +450,41 @@
           }
         }
       }
+    },
+    "@polpware/ngx-net-crud": {
+      "root": "projects/polpware/ngx-net-crud",
+      "sourceRoot": "projects/polpware/ngx-net-crud/src",
+      "projectType": "library",
+      "prefix": "polp-ngx-crud",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-net-crud/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-net-crud/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-net-crud/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-net-crud/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-net-crud/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-net-crud/tsconfig.lib.json",
+              "projects/polpware/ngx-net-crud/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"

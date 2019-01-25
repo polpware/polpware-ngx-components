@@ -73,6 +73,12 @@
       ],
       "@polpware/ngx-model/*": [
         "dist/polpware/ngx-model/*"
+      ],
+      "@polpware/ngx-net-crud": [
+        "dist/polpware/ngx-net-crud"
+      ],
+      "@polpware/ngx-net-crud/*": [
+        "dist/polpware/ngx-net-crud/*"
       ]
     }
   },
