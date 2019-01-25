@@ -49,6 +49,12 @@
       ],
       "@polpware/ngx-pipes/*": [
         "dist/polpware/ngx-pipes/*"
+      ],
+      "@polpware/ngx-i18": [
+        "dist/polpware/ngx-i18"
+      ],
+      "@polpware/ngx-i18/*": [
+        "dist/polpware/ngx-i18/*"
       ]
     }
   },
