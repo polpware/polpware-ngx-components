@@ -1,7 +1,5 @@
 /*
- * Public API Surface of ngx-i18
+ * Public API Surface of ngx-i18n
  */
 
-export * from './lib/ngx-i18.service';
-export * from './lib/ngx-i18.component';
-export * from './lib/ngx-i18.module';
+export * from './lib/services/resource-loader.service';
