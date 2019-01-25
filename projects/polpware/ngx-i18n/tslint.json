@@ -4,13 +4,13 @@
     "directive-selector": [
       true,
       "attribute",
-      "polp-ngx-i18",
+      "polp-ngx-i18n",
       "camelCase"
     ],
     "component-selector": [
       true,
       "element",
-      "polp-ngx-i18",
+      "polp-ngx-i18n",
       "kebab-case"
     ]
   }

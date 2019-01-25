@@ -1,6 +1,6 @@
 {
   "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../../dist/polpware/ngx-i18",
+  "dest": "../../../dist/polpware/ngx-i18n",
   "lib": {
     "entryFile": "src/public_api.ts"
   }
