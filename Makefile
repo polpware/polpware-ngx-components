@@ -34,3 +34,7 @@ include Makefile.ngx-noty.inc
 # ngx-mvc
 
 include Makefile.ngx-mvc.inc
+
+# ngx-net-crud
+
+include Makefile.ngx-net-crud.inc
