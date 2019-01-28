@@ -14,3 +14,7 @@ include Makefile.ngx-img-loader.inc
 # ngx-events
 
 include Makefile.ngx-model.inc
+
+# ngx-rxjs
+
+include Makefile.ngx-rxjs.inc
