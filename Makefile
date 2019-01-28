@@ -18,3 +18,7 @@ include Makefile.ngx-model.inc
 # ngx-rxjs
 
 include Makefile.ngx-rxjs.inc
+
+# ngx-spinner
+
+include Makefile.ngx-spinner.inc
