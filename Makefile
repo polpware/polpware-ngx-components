@@ -26,3 +26,7 @@ include Makefile.ngx-spinner.inc
 # ngx-pipes
 
 include Makefile.ngx-pipes.inc
+
+# ngx-noty
+
+include Makefile.ngx-noty.inc
