@@ -16,3 +16,6 @@
 [submodule "deployment/polpware-ngx-spinner"]
 	path = deployment/polpware-ngx-spinner
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git
+[submodule "deployment/polpware-ngx-pipes"]
+	path = deployment/polpware-ngx-pipes
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-pipes.git
