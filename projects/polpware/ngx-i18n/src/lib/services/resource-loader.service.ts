@@ -1,18 +1,18 @@
 import { Injectable, NgZone } from '@angular/core';
 
 import * as externalInterface from '@polpware/fe-dependencies';
-import { replace } from '@polpware/fe-utilities/dist';
+import { replace } from '@polpware/fe-utilities';
 
-import { loadJsonUriP } from '@polpware/fe-data/src/net/curl';
-import { I18n } from '@polpware/fe-data/src/i18n/dict';
-import { ResourceLoader } from '@polpware/fe-data/src/i18n/resource-loader';
+import { loadJsonUriP } from '@polpware/fe-data';
+import { I18n } from '@polpware/fe-data';
+import { ResourceLoader } from '@polpware/fe-data';
 
 import {
     ISlidingExpireCache
-} from '@polpware/fe-data/src/cache/sliding-expire-cache.interface';
+} from '@polpware/fe-data';
 import {
     SlidingExpirationCache
-} from '@polpware/fe-data/src/cache/sliding-expiration-cache';
+} from '@polpware/fe-data';
 
 const _ = externalInterface.underscore;
 
