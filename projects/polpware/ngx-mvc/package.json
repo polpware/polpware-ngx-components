@@ -1,13 +1,11 @@
 {
-  "name": "@polpware/ngx-mvc",
-  "version": "0.0.1",
-  "peerDependencies": {
-    "@angular/common": "^7.2.0",
-    "@angular/core": "^7.2.0"
-  },
-  "dependencies": {
-    "@polpware/fe-dependencies": "https://github.com/polpware/polpware-fe-dependencies.git",
-    "@polpware/fe-mvc": "https://github.com/polpware/polpware-fe-mvc.git",
-    "@polpware/fe-utilities": "https://github.com/polpware/polpware-fe-utilities.git"
-  }
+    "name": "@polpware/ngx-mvc",
+    "version": "7.0.0",
+    "peerDependencies": {
+        "@angular/common": "^7.2.0",
+        "@angular/core": "^7.2.0",
+        "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git",
+        "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git",
+        "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git"
+    }
 }
