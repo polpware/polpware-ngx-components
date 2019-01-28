@@ -22,3 +22,6 @@
 [submodule "deployment/polpware-ngx-noty"]
 	path = deployment/polpware-ngx-noty
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-noty.git
+[submodule "deployment/polpware-ngx-mvc"]
+	path = deployment/polpware-ngx-mvc
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-mvc.git
