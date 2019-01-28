@@ -1,13 +1,13 @@
 {
     "name": "@polpware/ngx-i18n",
-    "version": "0.0.1",
+    "version": "7.0.0",
     "dependencies": {
     },    
     "peerDependencies": {
         "@angular/common": "^7.2.0",
         "@angular/core": "^7.2.0",
-        "@polpware/fe-data": "https://github.com/polpware/polpware-fe-data.git",
-        "@polpware/fe-dependencies": "https://github.com/polpware/polpware-fe-dependencies.git",
-        "@polpware/fe-utilities": "https://github.com/polpware/polpware-fe-utilities.git"        
+        "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git",
+        "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git",
+        "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git"        
     }
 }
