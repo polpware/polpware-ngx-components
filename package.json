@@ -1,6 +1,6 @@
 {
   "name": "@polpware/ngx-components",
-  "version": "7.0.00-dev",
+  "version": "7.0.0",
   "license": "MIT",
   "scripts": {
     "ng": "ng",
@@ -8,19 +8,20 @@
     "build": "ng build --prod",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+      "e2e": "ng e2e",
+      "ngx-model": "ng build @polpware/model"
   },
   "private": true,
   "dependencies": {
     "@ngrx/store": "^7.1.0",
     "@ngrx/store-devtools": "^7.1.0",
-    "@polpware/fe-data": "https://github.com/polpware/polpware-fe-data.git",
-    "@polpware/fe-dependencies": "https://github.com/polpware/polpware-fe-dependencies.git",
-    "@polpware/fe-mvc": "https://github.com/polpware/polpware-fe-mvc.git",
-    "@polpware/fe-utilities": "https://github.com/polpware/polpware-fe-utilities.git",
+    "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git",
+    "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git",
+    "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git",
+    "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git",
     "ngx-spinner": "^7.0.0",
     "ngx-toastr": "^9.1.1",
-    "polpware-tinymce-tailor": "https://github.com/polpware/polpware-tinymce-tailor.git"
+    "polpware-tinymce-tailor": "https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^0.12.3",
