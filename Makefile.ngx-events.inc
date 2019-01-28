@@ -8,7 +8,7 @@ build-ngx-events:
 
 copy-ngx-events:
 	echo "Clean old files ..."
-	cd $(NgxEventsDeployTarget) && && find . -path ./.git -prune -o -name "README.md" -prune -o -name ".nojekyll" -prune -o -type f -exec rm {} \;
+	cd $(NgxEventsDeployTarget) && find . -path ./.git -prune -o -name "README.md" -prune -o -name ".nojekyll" -prune -o -type f -exec rm {} \;
 	echo "Clean old files done"
 	echo "Copy files ..."
 	cp -r $(NgxEventsBuildDist)/* $(NgxEventsDeployTarget)/
