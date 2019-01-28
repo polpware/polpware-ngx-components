@@ -1,5 +1,5 @@
-import { IViewInstance } from '@polpware/fe-mvc/src/mediators/interfaces';
-import { IListMediatorPublic } from '@polpware/fe-mvc/src/mediators/abstract-list';
+import { IViewInstance } from '@polpware/fe-mvc';
+import { IListMediatorPublic } from '@polpware/fe-mvc';
 // base
 import {
     PlatformObliviousListPage

@@ -17,9 +17,9 @@
 
 import * as hInterface from '@polpware/fe-dependencies';
 
-import { IViewInstance } from '@polpware/fe-mvc/src/mediators/interfaces';
+import { IViewInstance } from '@polpware/fe-mvc';
 
-import { IListMediatorPublic } from '@polpware/fe-mvc/src/mediators/abstract-list';
+import { IListMediatorPublic } from '@polpware/fe-mvc';
 import { IMediatorCompatiblePage } from './mediator-compatible-page.interface';
 
 import {

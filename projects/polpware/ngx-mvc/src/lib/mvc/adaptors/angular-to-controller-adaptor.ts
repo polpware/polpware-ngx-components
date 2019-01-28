@@ -1,7 +1,7 @@
 import * as dependencies from '@polpware/fe-dependencies';
-import { pushArray } from '@polpware/fe-utilities/dist';
+import { pushArray } from '@polpware/fe-utilities';
 
-import { IViewInstance } from '@polpware/fe-mvc/src/mediators/interfaces';
+import { IViewInstance } from '@polpware/fe-mvc';
 
 const _ = dependencies.underscore;
 const noop = _.noop;
