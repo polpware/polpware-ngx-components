@@ -4,3 +4,6 @@
 [submodule "deployment/polpware-ngx-i18n"]
 	path = deployment/polpware-ngx-i18n
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-i18n.git
+[submodule "deployment/polpware-ngx-img-loader"]
+	path = deployment/polpware-ngx-img-loader
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-img-loader.git
