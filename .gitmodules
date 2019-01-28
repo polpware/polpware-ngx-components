@@ -19,3 +19,6 @@
 [submodule "deployment/polpware-ngx-pipes"]
 	path = deployment/polpware-ngx-pipes
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-pipes.git
+[submodule "deployment/polpware-ngx-noty"]
+	path = deployment/polpware-ngx-noty
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-noty.git
