@@ -1,4 +1,4 @@
-import { GlobalEventsService } from '../../src/services/global-events.service';
+import { GlobalEventsService } from './global-events.service';
 
 
 describe('global events service', () => {
