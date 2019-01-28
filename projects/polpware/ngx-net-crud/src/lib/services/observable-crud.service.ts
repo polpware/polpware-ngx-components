@@ -3,26 +3,26 @@ import { HttpClient, HttpResponse, HttpHeaders, HttpParams, HttpErrorResponse } 
 
 import { Observable, BehaviorSubject } from 'rxjs';
 
-import { liftIntoReject } from 'polpware-fe-utilities/dist';
+import { liftIntoReject } from '@polpware/fe-utilities';
 
-import { toPromise } from '../utils/ObservableExtensions';
+import { toPromise } from '@polpware/ngx-rxjs';
 
 import {
     GlobalEventsService
-} from '../services/global-events.service';
+} from '@polpware/ngx-events';
 
 import {
     ISpinnerService,
     NullSpinner
-} from '../ui/spinner/spinner.interface';
+} from '@polpware/ngx-spinner';
 
 import {
     IBaseEntity
-} from '../interfaces/base-entity.interface';
+} from '@polpware/ngx-model';
 
 export {
     IBaseEntity
-} from '../interfaces/base-entity.interface';
+} from '@polpware/ngx-model';
 
 export abstract class ObservableCurdService<T extends IBaseEntity> {
 
