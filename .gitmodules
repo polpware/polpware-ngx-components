@@ -10,3 +10,6 @@
 [submodule "deployment/polpware-ngx-model"]
 	path = deployment/polpware-ngx-model
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-model.git
+[submodule "deployment/polpware-ngx-rxjs"]
+	path = deployment/polpware-ngx-rxjs
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git
