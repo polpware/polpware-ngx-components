@@ -30,3 +30,7 @@ include Makefile.ngx-pipes.inc
 # ngx-noty
 
 include Makefile.ngx-noty.inc
+
+# ngx-mvc
+
+include Makefile.ngx-mvc.inc
