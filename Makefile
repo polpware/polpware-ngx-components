@@ -22,3 +22,7 @@ include Makefile.ngx-rxjs.inc
 # ngx-spinner
 
 include Makefile.ngx-spinner.inc
+
+# ngx-pipes
+
+include Makefile.ngx-pipes.inc
