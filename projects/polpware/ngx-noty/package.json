@@ -1,11 +1,9 @@
 {
     "name": "@polpware/ngx-noty",
-    "version": "0.0.1",
-    "dependencies": {
-        "ngx-toastr": "^9.1.1"
-    },
+    "version": "7.0.0",
     "peerDependencies": {
         "@angular/common": "^7.2.0",
-        "@angular/core": "^7.2.0"
+        "@angular/core": "^7.2.0",
+        "ngx-toastr": "^9.1.1"        
     }
 }
