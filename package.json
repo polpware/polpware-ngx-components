@@ -8,8 +8,8 @@
     "build": "ng build --prod",
     "test": "ng test",
     "lint": "ng lint",
-      "e2e": "ng e2e",
-      "ngx-model": "ng build @polpware/model"
+    "e2e": "ng e2e",
+    "ngx-model": "ng build @polpware/model"
   },
   "private": true,
   "dependencies": {
