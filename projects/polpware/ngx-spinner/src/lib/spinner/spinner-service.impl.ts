@@ -24,9 +24,9 @@ export class SpinnerServiceImpl implements ISpinnerService {
     private _referenceCounter = 0;
 
     constructor(private readonly _underlyingSpinner: NgxSpinnerService) {
-        this._showingTimer = null;
+        this._showingTimer = 0;
         this._showingDelay = DefaultShowingDelayPeroid;
-        this._dismissingTimer = null;
+        this._dismissingTimer = 0;
 
         this._spinnerState = false;
 
@@ -96,9 +96,11 @@ export class SpinnerServiceImpl implements ISpinnerService {
 
             console.log('show --- run');
 
-            // Clean up the timer
-            this._showingTimer = null;
-            this._underlyingSpinner.show(name);
+            if (this._showingTimer) {
+                // Clean up the timer
+                this._showingTimer = 0;
+                this._underlyingSpinner.show(name);
+            }
 
         }, this._showingDelay);
 
@@ -120,8 +122,9 @@ export class SpinnerServiceImpl implements ISpinnerService {
 
             console.log('hide --- remove the show scheduler');
 
-            this._showingTimer = null;
             clearTimeout(this._showingTimer);
+            this._showingTimer = 0;
+
             // Done
             return;
         }
@@ -134,10 +137,16 @@ export class SpinnerServiceImpl implements ISpinnerService {
 
             clearTimeout(this._dismissingTimer);
             this._dismissingTimer = setTimeout(() => {
-                // Clean up the timer
-                this._dismissingTimer = null;
-                // Dismiss the spinner 
-                this._underlyingSpinner.hide();
+
+                console.log('hide -run (1)');
+
+                if (this._dismissingTimer) {
+                    console.log('live');
+                    // Clean up the timer
+                    this._dismissingTimer = 0;
+                    // Dismiss the spinner 
+                    this._underlyingSpinner.hide();
+                }
             }, DismissingDelayPeroid);
 
             return;
@@ -150,9 +159,16 @@ export class SpinnerServiceImpl implements ISpinnerService {
             console.log('hide --- schedule');
 
             this._dismissingTimer = setTimeout(() => {
-                this._dismissingTimer = null;
-                // Dismiss the spinner 
-                this._underlyingSpinner.hide(name);
+
+                console.log('hide -run (2)');
+
+                if (this._dismissingTimer) {
+                    console.log('live');
+
+                    this._dismissingTimer = 0;
+                    // Dismiss the spinner 
+                    this._underlyingSpinner.hide(name);
+                }
             }, DismissingDelayPeroid);
         }
     }
