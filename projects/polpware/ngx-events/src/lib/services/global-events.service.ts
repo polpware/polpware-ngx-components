@@ -7,9 +7,7 @@ export interface FunctionSignature {
     callback?: () => void;
 }
 
-@Injectable({
-    providedIn: 'root'
-})
+@Injectable()
 export class GlobalEventsService {
     private _listeners: { [key: string]: any };
     private _subject: Subject<FunctionSignature>;
