@@ -1,3 +1,6 @@
+## 9.0.0 (September 10, 2020)
+
+
 ## 2.1.0 (April 22, 2019)
   - Update dependencies, but there is no need to rebuild packages
   - ngx-net-crud published
