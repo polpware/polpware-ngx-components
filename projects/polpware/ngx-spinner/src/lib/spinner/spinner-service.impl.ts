@@ -13,6 +13,9 @@ const PRIMARY_SPINNER = 'primary';
 const DismissingDelayPeroid = 300;
 const DefaultShowingDelayPeroid = 500;
 
+/* Note that on purpose we do not turn this one into a singular service. 
+ * Therefore, we are able to create many such services for each component */
+
 @Injectable()
 export class SpinnerServiceImpl implements ISpinnerService {
 
