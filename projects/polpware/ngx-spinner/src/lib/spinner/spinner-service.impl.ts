@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 
+import { Subscription } from 'rxjs';
+
 import { startWith } from 'rxjs/operators';
 
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -26,22 +28,26 @@ export class SpinnerServiceImpl implements ISpinnerService {
     private _spinnerState: boolean;
     private _referenceCounter = 0;
 
+    private _subr: Subscription;
+
     constructor(private readonly _underlyingSpinner: NgxSpinnerService) {
         this._showingTimer = 0;
         this._showingDelay = DefaultShowingDelayPeroid;
         this._dismissingTimer = 0;
 
         this._spinnerState = false;
-
-        this.startToListenSpinner();
     }
 
     // Note that we do not need to stop it, as this is a service starting in the beginning.
     public startToListenSpinner(name: string = PRIMARY_SPINNER) {
         // Set up the listener
-        this._underlyingSpinner.getSpinner(PRIMARY_SPINNER).subscribe(x => {
+        this._subr = this._underlyingSpinner.getSpinner(name).subscribe(x => {
             this._spinnerState = x.show;
         });
+    }
+
+    public stopListener(name: string = PRIMARY_SPINNER) {
+        this._subr && this._subr.unsubscribe();
     }
 
     public setDelay(seconds: number) {
