@@ -57,21 +57,15 @@ export class SpinnerServiceImpl implements ISpinnerService {
     // Override
     public show(title: string = 'Loading ...', name = PRIMARY_SPINNER) {
 
-        console.log('Asked to show spinner...');
-
         this._referenceCounter++;
 
         // If there is one already, use it.
         if (this._spinnerState) {
 
-            console.log('show --- one has been scheduled');
-
             // However, we need to cancel the dismiss timer.
             // It is safe, because we expect that "hide" is to be called
             // sometime later from this moment on.
             if (this._dismissingTimer) {
-
-                console.log('show --- cleaning out dismisming timer');
 
                 clearTimeout(this._dismissingTimer);
                 this._dismissingTimer = 0;
@@ -85,8 +79,6 @@ export class SpinnerServiceImpl implements ISpinnerService {
         // Please refer to the above for the reason.
         if (this._dismissingTimer) {
 
-            console.log('show --- cleaning out dismisming timer (2)');
-
             clearTimeout(this._dismissingTimer);
             this._dismissingTimer = 0;
         }
@@ -95,15 +87,11 @@ export class SpinnerServiceImpl implements ISpinnerService {
         // use this schedule. 
         if (this._showingTimer) {
 
-            console.log('show --- already scheduled one');
-
             return;
         }
 
         // Otherwise, schdule to show the spinner.
         this._showingTimer = setTimeout(() => {
-
-            console.log('show --- run');
 
             if (this._showingTimer) {
                 // Clean up the timer
@@ -121,15 +109,11 @@ export class SpinnerServiceImpl implements ISpinnerService {
 
         if (this._referenceCounter > 0) {
 
-            console.log('hide --- reference counter still greater than 0');
-
             return;
         }
 
         // If the spinner has not been scheduled.
         if (this._showingTimer) {
-
-            console.log('hide --- remove the show scheduler');
 
             clearTimeout(this._showingTimer);
             this._showingTimer = 0;
@@ -142,15 +126,10 @@ export class SpinnerServiceImpl implements ISpinnerService {
         // we better we schedule again.
         if (this._dismissingTimer) {
 
-            console.log('hide --- already shceduled');
-
             clearTimeout(this._dismissingTimer);
             this._dismissingTimer = setTimeout(() => {
 
-                console.log('hide -run (1)');
-
                 if (this._dismissingTimer) {
-                    console.log('live');
                     // Clean up the timer
                     this._dismissingTimer = 0;
                     // Dismiss the spinner 
@@ -165,14 +144,9 @@ export class SpinnerServiceImpl implements ISpinnerService {
 
         if (this._spinnerState) {
 
-            console.log('hide --- schedule');
-
             this._dismissingTimer = setTimeout(() => {
 
-                console.log('hide -run (2)');
-
                 if (this._dismissingTimer) {
-                    console.log('live');
 
                     this._dismissingTimer = 0;
                     // Dismiss the spinner 
