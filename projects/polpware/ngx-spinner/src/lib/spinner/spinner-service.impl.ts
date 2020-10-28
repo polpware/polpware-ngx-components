@@ -1,14 +1,7 @@
 import { Injectable } from '@angular/core';
-
-import { Subscription } from 'rxjs';
-
-import { startWith } from 'rxjs/operators';
-
 import { NgxSpinnerService } from 'ngx-spinner';
-
-import {
-    ISpinnerService
-} from './spinner.interface';
+import { Subscription } from 'rxjs';
+import { ISpinnerService } from './spinner.interface';
 
 const PRIMARY_SPINNER = 'primary';
 
