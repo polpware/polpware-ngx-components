@@ -34,8 +34,8 @@ export class RestWindowHeightDirective implements AfterViewInit {
     private computeHeight() {
         const nativeElement = this.el.nativeElement;
         // Case 1: fixed Height 
-        if (this.maxHeight) {
-            this.el.nativeElement.style.height = this.maxHeight + 'px';
+        if (this.fixedHeight) {
+            this.el.nativeElement.style.height = this.fixedHeight + 'px';
             return;
         }
 
