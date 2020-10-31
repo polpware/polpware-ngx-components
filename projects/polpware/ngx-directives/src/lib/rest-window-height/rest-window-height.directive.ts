@@ -1,5 +1,10 @@
 import { Directive, ElementRef, AfterViewInit, Input, HostListener } from '@angular/core';
 
+/**
+ * Defines a directive for setting the height of the element in question according 
+ * to a formula.
+ * 
+ */
 @Directive({
     selector: '[polpRestWindowHeight]'
 })
@@ -15,7 +20,7 @@ export class RestWindowHeightDirective implements AfterViewInit {
     }
 
     @HostListener('window:resize', ['$event'])
-    onResize() {
+    onResize(event) {
         this.computeHeight();
     }
 
