@@ -2,6 +2,5 @@
  * Public API Surface of ngx-directives
  */
 
-export * from './lib/ngx-directives.service';
-export * from './lib/ngx-directives.component';
+export * from './lib/rest-window-height/rest-window-height.directive';
 export * from './lib/ngx-directives.module';

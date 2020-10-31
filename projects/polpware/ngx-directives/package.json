@@ -1,9 +1,9 @@
 {
   "name": "@polpware/ngx-directives",
-  "version": "0.0.1",
+  "version": "9.0.0",
   "peerDependencies": {
-    "@angular/common": "^9.1.12",
-    "@angular/core": "^9.1.12"
+    "@angular/common": "^9.0.0",
+    "@angular/core": "^9.0.0"
   },
   "dependencies": {
     "tslib": "^1.10.0"

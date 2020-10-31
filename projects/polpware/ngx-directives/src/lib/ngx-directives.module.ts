@@ -1,12 +1,11 @@
 import { NgModule } from '@angular/core';
-import { NgxDirectivesComponent } from './ngx-directives.component';
-
-
+import { RestWindowHeightDirective } from './rest-window-height/rest-window-height.directive';
 
 @NgModule({
-  declarations: [NgxDirectivesComponent],
-  imports: [
-  ],
-  exports: [NgxDirectivesComponent]
+    declarations: [
+        RestWindowHeightDirective],
+    imports: [
+    ],
+    exports: [RestWindowHeightDirective]
 })
-export class NgxDirectivesModule { }
+export class PolpNgxDirectivesModule { }
