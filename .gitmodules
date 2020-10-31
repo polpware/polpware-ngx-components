@@ -28,3 +28,6 @@
 [submodule "deployment/polpware-ngx-net-crud"]
 	path = deployment/polpware-ngx-net-crud
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-net-crud.git
+[submodule "deployment/polpware-ngx-directives"]
+	path = deployment/polpware-ngx-directives
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-directives.git
