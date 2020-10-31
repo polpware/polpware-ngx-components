@@ -12,20 +12,32 @@ export class RestWindowHeightDirective implements AfterViewInit {
 
     @Input() bottomOffset = 0;
     @Input() minHeight = 0;
+    @Input() fixedHeight = 0;
+    @Input() maxHeight = 0;
+    @Input() topOffset = 0;
 
     constructor(private el: ElementRef) { }
 
     ngAfterViewInit() {
-        this.computeHeight();
+        setTimeout(() => {
+            this.computeHeight();
+        });
     }
 
     @HostListener('window:resize', ['$event'])
     onResize(event) {
-        this.computeHeight();
+        setTimeout(() => {
+            this.computeHeight();
+        });
     }
 
     private computeHeight() {
         const nativeElement = this.el.nativeElement;
+        // Case 1: fixed Height 
+        if (this.maxHeight) {
+            this.el.nativeElement.style.height = this.maxHeight + 'px';
+            return;
+        }
 
         const bodyRect = document.body.getBoundingClientRect(),
             elemRect = nativeElement.getBoundingClientRect();
@@ -34,9 +46,13 @@ export class RestWindowHeightDirective implements AfterViewInit {
 
         const screenHeight = window.innerHeight;
 
-        let height = screenHeight - offset - this.bottomOffset;
+        let height = screenHeight - offset - this.bottomOffset - this.topOffset;
 
         height = (height > this.minHeight) ? height : this.minHeight;
+
+        if (this.maxHeight) {
+            height = (height > this.maxHeight) ? this.maxHeight : height;
+        }
 
         this.el.nativeElement.style.height = height + 'px';
     }
