@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
 import { INgxLogger } from '../interfaces/ngx-logger.interface';
 
-@Injectable({
-    providedIn: 'root'
-})
+/**
+ * We on purpose do not make this class to have a root provider. 
+ * So that the application feels free to set up it. 
+ */
 export class NgxLoggerImpl implements INgxLogger {
 
     trace(message: any, ...additional: any[]): void { }
