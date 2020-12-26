@@ -42,3 +42,6 @@ include Makefile.ngx-net-crud.inc
 # ngx-directives
 
 include Makefile.ngx-directives.inc
+
+# ngx-logger
+include Makefile.ngx-logger.inc
