@@ -525,6 +525,46 @@
           }
         }
       }
+    },
+    "@polpware/ngx-logger": {
+      "projectType": "library",
+      "root": "projects/polpware/ngx-logger",
+      "sourceRoot": "projects/polpware/ngx-logger/src",
+      "prefix": "polp",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-logger/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-logger/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/polpware/ngx-logger/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-logger/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-logger/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-logger/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-logger/tsconfig.lib.json",
+              "projects/polpware/ngx-logger/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"
