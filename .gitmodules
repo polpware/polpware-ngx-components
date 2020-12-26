@@ -31,3 +31,6 @@
 [submodule "deployment/polpware-ngx-directives"]
 	path = deployment/polpware-ngx-directives
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-directives.git
+[submodule "deployment/polpware-ngx-logger"]
+	path = deployment/polpware-ngx-logger
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-logger
