@@ -45,3 +45,6 @@ include Makefile.ngx-directives.inc
 
 # ngx-logger
 include Makefile.ngx-logger.inc
+
+# ngx-wizard
+include Makefile.ngx-wizard.inc
