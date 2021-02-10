@@ -91,6 +91,10 @@
       "@polpware/ngx-logger": [
         "dist/polpware/ngx-logger/polpware-ngx-logger",
         "dist/polpware/ngx-logger"
+      ],
+      "@polpware/ngx-wizard": [
+        "dist/polpware/ngx-wizard/polpware-ngx-wizard",
+        "dist/polpware/ngx-wizard"
       ]
     }
   },
