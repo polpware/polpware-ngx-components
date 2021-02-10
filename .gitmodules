@@ -34,3 +34,6 @@
 [submodule "deployment/polpware-ngx-logger"]
 	path = deployment/polpware-ngx-logger
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-logger
+[submodule "deployment/polpware-ngx-wizard"]
+	path = deployment/polpware-ngx-wizard
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-wizard
