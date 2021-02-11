@@ -93,7 +93,7 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
 
     nextStep() {
         // Guard
-        if (!this.disableNextStep) {
+        if (this.disableNextStep) {
             return;
         }
 
