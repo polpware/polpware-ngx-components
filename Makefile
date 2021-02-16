@@ -48,3 +48,9 @@ include Makefile.ngx-logger.inc
 
 # ngx-wizard
 include Makefile.ngx-wizard.inc
+
+build-all: build-ngx-events build-ngx-i18n build-ngx-model build-ngx-rxjs build-ngx-spinner \
+ build-ngx-pipes build-ngx-noty build-ngx-mvc build-ngx-directives build-ng-logger build-ngx-wizard
+	echo 'hello'
+
+.PHONY: build-all

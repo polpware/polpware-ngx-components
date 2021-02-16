@@ -1,14 +1,14 @@
 {
   "name": "@polpware/ngx-net-crud",
-  "version": "7.0.0",
+  "version": "9.0.0",
   "peerDependencies": {
-    "@angular/common": "^7.2.0",
-      "@angular/core": "^7.2.0",
-      "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git",      
-      "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git",
-      "@polpware/ngx-rxjs": "https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git",
-      "@polpware/ngx-events": "https://github.com/polpware-frontend-modules/polpware-ngx-events.git",
-      "@polpware/ngx-spinner": "https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git",
-      "@polpware/ngx-model": "https://github.com/polpware-frontend-modules/polpware-ngx-model.git"                        
+    "@angular/common": "^9.0.0",
+      "@angular/core": "^9.0.0",
+      "@polpware/fe-data": "^9.0.0",      
+      "@polpware/fe-utilities": "^9.0.0",
+      "@polpware/ngx-rxjs": "^9.0.0",
+      "@polpware/ngx-events": "^9.0.0",
+      "@polpware/ngx-spinner": "^9.0.0",
+      "@polpware/ngx-model": "^9.0.0"                        
   }
 }
