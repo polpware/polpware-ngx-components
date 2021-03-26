@@ -92,6 +92,7 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                 // Clean up the timer
                 this._showingTimer = 0;
                 this.underlyingSpinner.show(name);
+                this.spinnerState = true;
             }
 
         }, this._showingDelay);
@@ -156,6 +157,7 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                     this._dismissingTimer = 0;
                     // Dismiss the spinner 
                     this.underlyingSpinner.hide(name);
+                    this.spinnerState = false;
                 }
             }, DismissingDelayPeroid);
         }
