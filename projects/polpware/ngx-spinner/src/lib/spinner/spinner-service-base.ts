@@ -1,4 +1,4 @@
-import { NgxLoggerImpl } from '@polpware/ngx-logger';
+import { INgxLogger } from '@polpware/ngx-logger';
 import { ISpinnerService } from './spinner.interface';
 
 export interface IUnderlyingSpinner {
@@ -14,7 +14,7 @@ const DefaultShowingDelayPeroid = 500;
 export abstract class SpinnerServiceBase implements ISpinnerService {
 
     protected underlyingSpinner: IUnderlyingSpinner;
-    protected logger: NgxLoggerImpl;
+    protected logger: INgxLogger;
 
     private _showingTimer: any;
     private _showingDelay: number;

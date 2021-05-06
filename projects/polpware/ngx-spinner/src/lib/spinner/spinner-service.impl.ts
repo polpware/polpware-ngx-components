@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { NgxLoggerImpl } from '@polpware/ngx-logger';
+import { LoggerProviderImpl } from '@polpware/ngx-logger';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
 import { SpinnerServiceBase } from './spinner-service-base';
@@ -15,9 +15,10 @@ export class SpinnerServiceImpl extends SpinnerServiceBase {
     private _subr: Subscription;
 
     constructor(protected readonly underlyingSpinner: NgxSpinnerService,
-        protected readonly logger: NgxLoggerImpl) {
-
+        loggerProvider: LoggerProviderImpl) {
         super();
+
+        this.logger = loggerProvider.logger('polpware_ngx_spinner');
     }
 
     // Note that we do not need to stop it, as this is a service starting in the beginning.
