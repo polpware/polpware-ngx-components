@@ -1,5 +1,15 @@
 import { Directive, ElementRef, AfterViewInit, Input, HostListener } from '@angular/core';
 
+function findAncestorByClass(el, cls: string) {
+    while (el.parentElement) {
+        el = el.parentElement;
+        if (el.classList.contains(cls)) {
+            break;
+        }
+    }
+    return el;
+}
+
 /**
  * Defines a directive for setting the height of the element in question according 
  * to a formula.
@@ -15,6 +25,7 @@ export class RestWindowHeightDirective implements AfterViewInit {
     @Input() fixedHeight = 0;
     @Input() maxHeight = 0;
     @Input() topOffset = 0;
+    @Input() containerClass = '';
 
     constructor(private el: ElementRef) { }
 
@@ -39,8 +50,15 @@ export class RestWindowHeightDirective implements AfterViewInit {
             return;
         }
 
-        const bodyRect = document.body.getBoundingClientRect(),
-            elemRect = nativeElement.getBoundingClientRect();
+        let bodyRect: DOMRect;
+        if (this.containerClass) {
+            const p = findAncestorByClass(nativeElement, this.containerClass);
+            bodyRect = p.getBoundingClientRect();
+        } else {
+            bodyRect = document.body.getBoundingClientRect();
+        }
+
+        const elemRect = nativeElement.getBoundingClientRect();
 
         const offset = elemRect.top - bodyRect.top;
 
