@@ -605,6 +605,46 @@
           }
         }
       }
+    },
+    "@polpware/ngx-reactive-table": {
+      "projectType": "library",
+      "root": "projects/polpware/ngx-reactive-table",
+      "sourceRoot": "projects/polpware/ngx-reactive-table/src",
+      "prefix": "polp",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/polpware/ngx-reactive-table/tsconfig.lib.json",
+            "project": "projects/polpware/ngx-reactive-table/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/polpware/ngx-reactive-table/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/polpware/ngx-reactive-table/src/test.ts",
+            "tsConfig": "projects/polpware/ngx-reactive-table/tsconfig.spec.json",
+            "karmaConfig": "projects/polpware/ngx-reactive-table/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/polpware/ngx-reactive-table/tsconfig.lib.json",
+              "projects/polpware/ngx-reactive-table/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
   },
   "defaultProject": "ngx-components-app"

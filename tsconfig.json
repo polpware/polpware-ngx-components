@@ -1,113 +1,118 @@
 {
-    "compileOnSave": false,
-    "compilerOptions": {
-        "baseUrl": "./",
-        "downlevelIteration": true,
-        "importHelpers": true,
-        "module": "esnext",
-        "outDir": "./dist/out-tsc",
-        "sourceMap": true,
-        "declaration": false,
-        "moduleResolution": "node",
-        "emitDecoratorMetadata": true,
-        "experimentalDecorators": true,
-        "target": "es2015",
-        "typeRoots": [
-            "node_modules/@types"
-        ],
-        "types": [
-            "jasmine",
-            "node"
-        ],
-        "lib": [
-            "es2017",
-            "dom"
-        ],
-        "paths": {
-            "@polpware/ngx-mvc": [
-                "dist/polpware/ngx-mvc"
-            ],
-            "@polpware/ngx-mvc/*": [
-                "dist/polpware/ngx-mvc/*"
-            ],
-            "@polpware/ngx-spinner": [
-                "dist/polpware/ngx-spinner"
-            ],
-            "@polpware/ngx-spinner/*": [
-                "dist/polpware/ngx-spinner/*"
-            ],
-            "@polpware/ngx-noty": [
-                "dist/polpware/ngx-noty"
-            ],
-            "@polpware/ngx-noty/*": [
-                "dist/polpware/ngx-noty/*"
-            ],
-            "@polpware/ngx-events": [
-                "dist/polpware/ngx-events"
-            ],
-            "@polpware/ngx-events/*": [
-                "dist/polpware/ngx-events/*"
-            ],
-            "@polpware/ngx-pipes": [
-                "dist/polpware/ngx-pipes"
-            ],
-            "@polpware/ngx-pipes/*": [
-                "dist/polpware/ngx-pipes/*"
-            ],
-            "@polpware/ngx-i18n": [
-                "dist/polpware/ngx-i18n"
-            ],
-            "@polpware/ngx-i18n/*": [
-                "dist/polpware/ngx-i18n/*"
-            ],
-            "@polpware/ngx-img-loader": [
-                "dist/polpware/ngx-img-loader"
-            ],
-            "@polpware/ngx-img-loader/*": [
-                "dist/polpware/ngx-img-loader/*"
-            ],
-            "@polpware/ngx-rxjs": [
-                "dist/polpware/ngx-rxjs"
-            ],
-            "@polpware/ngx-rxjs/*": [
-                "dist/polpware/ngx-rxjs/*"
-            ],
-            "@polpware/ngx-model": [
-                "dist/polpware/ngx-model"
-            ],
-            "@polpware/ngx-model/*": [
-                "dist/polpware/ngx-model/*"
-            ],
-            "@polpware/ngx-net-crud": [
-                "dist/polpware/ngx-net-crud"
-            ],
-            "@polpware/ngx-net-crud/*": [
-                "dist/polpware/ngx-net-crud/*"
-            ],
-            "@polpware/ngx-directives": [
-                "dist/polpware/ngx-directives"
-            ],
-            "@polpware/ngx-directives/*": [
-                "dist/polpware/ngx-directives/*"
-            ],
-            "@polpware/ngx-logger": [
-                "./dist/polpware/ngx-logger"
-            ],
-            "@polpware/ngx-logger/*": [
-                "./dist/polpware/ngx-logger/*"
-            ],
-            "@polpware/ngx-wizard": [
-                "dist/polpware/ngx-wizard"
-            ],
-            "@polpware/ngx-wizard/*": [
-                "dist/polpware/ngx-wizard/*"
-            ]
-        }
-    },
-    "include": [
-        "src/lib/**/*", "projects/**/*.ts"
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "downlevelIteration": true,
+    "importHelpers": true,
+    "module": "esnext",
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "target": "es2015",
+    "typeRoots": [
+      "node_modules/@types"
     ],
-    "exclude": [
-        "node_modules"
-    ]
+    "types": [
+      "jasmine",
+      "node"
+    ],
+    "lib": [
+      "es2017",
+      "dom"
+    ],
+    "paths": {
+      "@polpware/ngx-mvc": [
+        "dist/polpware/ngx-mvc"
+      ],
+      "@polpware/ngx-mvc/*": [
+        "dist/polpware/ngx-mvc/*"
+      ],
+      "@polpware/ngx-spinner": [
+        "dist/polpware/ngx-spinner"
+      ],
+      "@polpware/ngx-spinner/*": [
+        "dist/polpware/ngx-spinner/*"
+      ],
+      "@polpware/ngx-noty": [
+        "dist/polpware/ngx-noty"
+      ],
+      "@polpware/ngx-noty/*": [
+        "dist/polpware/ngx-noty/*"
+      ],
+      "@polpware/ngx-events": [
+        "dist/polpware/ngx-events"
+      ],
+      "@polpware/ngx-events/*": [
+        "dist/polpware/ngx-events/*"
+      ],
+      "@polpware/ngx-pipes": [
+        "dist/polpware/ngx-pipes"
+      ],
+      "@polpware/ngx-pipes/*": [
+        "dist/polpware/ngx-pipes/*"
+      ],
+      "@polpware/ngx-i18n": [
+        "dist/polpware/ngx-i18n"
+      ],
+      "@polpware/ngx-i18n/*": [
+        "dist/polpware/ngx-i18n/*"
+      ],
+      "@polpware/ngx-img-loader": [
+        "dist/polpware/ngx-img-loader"
+      ],
+      "@polpware/ngx-img-loader/*": [
+        "dist/polpware/ngx-img-loader/*"
+      ],
+      "@polpware/ngx-rxjs": [
+        "dist/polpware/ngx-rxjs"
+      ],
+      "@polpware/ngx-rxjs/*": [
+        "dist/polpware/ngx-rxjs/*"
+      ],
+      "@polpware/ngx-model": [
+        "dist/polpware/ngx-model"
+      ],
+      "@polpware/ngx-model/*": [
+        "dist/polpware/ngx-model/*"
+      ],
+      "@polpware/ngx-net-crud": [
+        "dist/polpware/ngx-net-crud"
+      ],
+      "@polpware/ngx-net-crud/*": [
+        "dist/polpware/ngx-net-crud/*"
+      ],
+      "@polpware/ngx-directives": [
+        "dist/polpware/ngx-directives"
+      ],
+      "@polpware/ngx-directives/*": [
+        "dist/polpware/ngx-directives/*"
+      ],
+      "@polpware/ngx-logger": [
+        "./dist/polpware/ngx-logger"
+      ],
+      "@polpware/ngx-logger/*": [
+        "./dist/polpware/ngx-logger/*"
+      ],
+      "@polpware/ngx-wizard": [
+        "dist/polpware/ngx-wizard"
+      ],
+      "@polpware/ngx-wizard/*": [
+        "dist/polpware/ngx-wizard/*"
+      ],
+      "@polpware/ngx-reactive-table": [
+        "dist/polpware/ngx-reactive-table/polpware-ngx-reactive-table",
+        "dist/polpware/ngx-reactive-table"
+      ]
+    }
+  },
+  "include": [
+    "src/lib/**/*",
+    "projects/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
