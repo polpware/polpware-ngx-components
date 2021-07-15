@@ -49,8 +49,13 @@ include Makefile.ngx-logger.inc
 # ngx-wizard
 include Makefile.ngx-wizard.inc
 
+# ngx-reactive-table
+include Makefile.ngx-reactive-table.inc
+
+
 build-all: build-ngx-events build-ngx-i18n build-ngx-model build-ngx-rxjs build-ngx-spinner \
- build-ngx-pipes build-ngx-noty build-ngx-mvc build-ngx-directives build-ng-logger build-ngx-wizard
+ build-ngx-pipes build-ngx-noty build-ngx-mvc build-ngx-directives build-ng-logger build-ngx-wizard \
+ build-ngx-reactive-table
 	echo 'hello'
 
 .PHONY: build-all
