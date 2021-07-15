@@ -37,3 +37,6 @@
 [submodule "deployment/polpware-ngx-wizard"]
 	path = deployment/polpware-ngx-wizard
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-wizard
+[submodule "deployment/polpware-ngx-reactive-table"]
+	path = deployment/polpware-ngx-reactive-table
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-reactive-table
