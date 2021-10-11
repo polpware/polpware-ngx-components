@@ -1,0 +1,17 @@
+{
+  "extends": "../../../tslint.json",
+  "rules": {
+    "directive-selector": [
+      true,
+      "attribute",
+      "polpGadget",
+      "camelCase"
+    ],
+    "component-selector": [
+      true,
+      "element",
+      "polp-gadget",
+      "kebab-case"
+    ]
+  }
+}
