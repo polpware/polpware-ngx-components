@@ -2,11 +2,11 @@ import { INgxLogger } from '@polpware/ngx-logger';
 import { ISpinnerService } from './spinner.interface';
 
 export interface IUnderlyingSpinner {
-    show(...args: any[]): void;
-    hide(...args: any[]): void;
+    show?(...args: any[]): void;
+    hide?(...args: any[]): void;
 
-    showAsync(...args: any[]): Promise<any>;
-    hideAsync(...args: any[]): Promise<any>;
+    showAsync?(...args: any[]): Promise<any>;
+    hideAsync?(...args: any[]): Promise<any>;
 }
 
 export const PRIMARY_SPINNER = 'primary';
