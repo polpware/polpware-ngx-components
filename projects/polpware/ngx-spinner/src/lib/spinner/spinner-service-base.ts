@@ -162,5 +162,19 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
             }, DismissingDelayPeroid);
         }
     }
+
+    showAsync(...args: any[]) {
+        return new Promise((resolve, reject) => {
+            this.show(...args);
+            resolve();
+        });
+    }
+    hideAsync(...args: any[]) {
+        return new Promise((resolve, reject) => {
+            this.hide(...args);
+            resolve();
+        });
+    }
+
 }
 
