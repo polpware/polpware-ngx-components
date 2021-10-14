@@ -18,14 +18,6 @@ export function loadingIndicatorDecorator<T extends DecoratorPrequisiteClass>(co
             this.spinner.hide(...args);
         }
 
-        public async showLoadingIndicatorAsync(...args: any[]) {
-            return await this.spinner.showAsync(...args);
-        }
-
-        public async hideLoadingIndicatorAsync(...args: any[]) {
-            return await this.spinner.hideAsync(...args);
-        }
-
         public setLoadingIndicatorDelay(seconds: number) {
             this.spinner.setDelay(seconds);
         }
