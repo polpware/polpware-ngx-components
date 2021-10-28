@@ -100,6 +100,7 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                         this._dismissingTimer = 0;
                         // Dismiss the spinner 
                         this.underlyingSpinner.hide(...args);
+                        this.spinnerState = false;
                     }
                 }, this._dismissingDelay);
 
@@ -138,6 +139,7 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                         this._dismissingTimer = 0;
                         // Dismiss the spinner 
                         await this.underlyingSpinner.hideAsync(...args);
+                        this.spinnerState = false;
                     }
                 }, this._dismissingDelay);
 
