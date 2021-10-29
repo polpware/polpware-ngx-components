@@ -56,10 +56,10 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
             this._showingTimer = setTimeout(() => {
 
                 if (this._showingTimer) {
-                    this.underlyingSpinner.show(...args);
                     // Clean up the timer
                     this._showingTimer = 0;
                     this.spinnerState = true;
+                    this.underlyingSpinner.show(...args);
                 }
 
             }, this._showingDelay);
@@ -67,10 +67,10 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
             this._showingTimer = setTimeout(async () => {
 
                 if (this._showingTimer) {
-                    await this.underlyingSpinner.showAsync(...args);
                     // Clean up the timer
                     this._showingTimer = 0;
                     this.spinnerState = true;
+                    await this.underlyingSpinner.showAsync(...args);
                 }
 
             }, this._showingDelay);
@@ -96,11 +96,11 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                 this._dismissingTimer = setTimeout(() => {
 
                     if (this._dismissingTimer) {
-                        // Dismiss the spinner 
-                        this.underlyingSpinner.hide(...args);
                         // Clean up the timer
                         this._dismissingTimer = 0;
                         this.spinnerState = false;
+                        // Dismiss the spinner 
+                        this.underlyingSpinner.hide(...args);
                     }
                 }, this._dismissingDelay);
 
@@ -116,10 +116,10 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                 this._dismissingTimer = setTimeout(() => {
 
                     if (this._dismissingTimer) {
-                        // Dismiss the spinner 
-                        this.underlyingSpinner.hide(...args);
                         this._dismissingTimer = 0;
                         this.spinnerState = false;
+                        // Dismiss the spinner 
+                        this.underlyingSpinner.hide(...args);
                     }
                 }, this._dismissingDelay);
             }
@@ -134,11 +134,11 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                 this._dismissingTimer = setTimeout(async () => {
 
                     if (this._dismissingTimer) {
-                        // Dismiss the spinner 
-                        await this.underlyingSpinner.hideAsync(...args);
                         // Clean up the timer
                         this._dismissingTimer = 0;
                         this.spinnerState = false;
+                        // Dismiss the spinner 
+                        await this.underlyingSpinner.hideAsync(...args);
                     }
                 }, this._dismissingDelay);
 
@@ -154,10 +154,10 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
                 this._dismissingTimer = setTimeout(async () => {
 
                     if (this._dismissingTimer) {
-                        // Dismiss the spinner 
-                        await this.underlyingSpinner.hideAsync(...args);
                         this._dismissingTimer = 0;
                         this.spinnerState = false;
+                        // Dismiss the spinner 
+                        await this.underlyingSpinner.hideAsync(...args);
                     }
                 }, this._dismissingDelay);
             }
