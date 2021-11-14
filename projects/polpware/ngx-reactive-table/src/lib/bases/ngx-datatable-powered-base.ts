@@ -1,57 +1,26 @@
-import { Input, OnInit, TemplateRef } from '@angular/core';
+import { Input, OnInit } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
+import { defaultSettings, IComponentSettings, IRowDataType, ISortableColumn, ITableColumnSpec, IReactiveDatableBase } from '../interfaces';
 
-export interface IComponentSettings {
-    pageSize?: number;
-}
-
-export interface IColumnConfiguration {
-    name?: string;
-    prop?: string;
-    width?: number;
-    maxWidth?: number;
-    minWidth?: number;
-    sortable?: boolean;
-    headerTemplate?: TemplateRef<any>;
-    cellTemplate?: TemplateRef<any>;
-}
-
-export interface ISortableColumn {
-    prop: string;
-    dir: 'asc' | 'desc';
-}
-
-export interface ISortChangedEvent {
-    column: {
-        prop: string;
-    };
-    newValue: 'asc' | 'desc';
-}
-
-export interface IPageChangedEvent {
-    offset: number;
-}
-
-const defaultSettings: IComponentSettings = {
-    pageSize: 40
-}
-
-export abstract class NgxDatatablePoweredBase<T> implements OnInit {
+export abstract class NgxDatatablePoweredBase<T extends IRowDataType>
+    implements IReactiveDatableBase<T>, OnInit {
 
     @Input() settings: IComponentSettings;
 
     ColumnMode = ColumnMode;
 
-    columns: Array<IColumnConfiguration> = [];
+    columns: Array<ITableColumnSpec> = [];
 
     rows: Array<T> = [];
-
-    totalCount: number = 0;
-    pageIndex: number = 0; // page index
 
     pageSize: number = 40;
     loading: boolean = false;
 
+    totalCount: number = 0;
+    pageIndex: number = 0; // page index
+
+    // We on purpose put the basic for sorting here, because they are required in
+    // supporting operations. 
     // Sorting 
     sortingKey: string = '';
     // Describe the init sorting order.
@@ -62,16 +31,4 @@ export abstract class NgxDatatablePoweredBase<T> implements OnInit {
         this.pageSize = settings.pageSize;
     }
 
-    protected abstract buildTableDataAsync(pageIndex: number): Promise<any>;
-
-    onPageChanged(evt: IPageChangedEvent) {
-        this.buildTableDataAsync(evt.offset);
-    }
-
-    refresh() {
-        // The other settings stay the same.
-        this.buildTableDataAsync(0);
-    }
-
-    abstract onSortChanged(evt: ISortChangedEvent): any;
 }
