@@ -28,7 +28,7 @@ export abstract class NgxDatatableExternalDataWithOperations<T extends IRowDataT
     extends NgxDatatableExternalData<T>
     implements ITableWithOperationsBase<T> {
 
-    selectionType = SelectionType.checkbox;
+    SelectionType = SelectionType;
 
     // Support selected
     selected: Array<T>;

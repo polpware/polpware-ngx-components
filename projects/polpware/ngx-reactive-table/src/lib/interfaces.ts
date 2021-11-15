@@ -92,7 +92,6 @@ export interface IReactiveDatableBase<T extends IRowDataType> {
 }
 
 export interface ITableWithOperationsBase<T extends IRowDataType> extends IReactiveDatableBase<T> {
-    selectionType: SelectionType;
 
     // Support selected
     selected: Array<T>;
