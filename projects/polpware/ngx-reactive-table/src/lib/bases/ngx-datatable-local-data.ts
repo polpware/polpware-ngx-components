@@ -6,7 +6,7 @@ import { NgxDatatablePoweredBase } from './ngx-datatable-powered-base';
 export abstract class NgxDatatableLocalData<T extends IRowDataType>
     extends NgxDatatablePoweredBase<T> implements ITableWithOperationsBase<T> {
 
-    SelectionType = SelectionType.checkbox;
+    selectionType = SelectionType.checkbox;
 
     // Support selected
     selected: Array<T>;
