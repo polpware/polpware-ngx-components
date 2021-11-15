@@ -31,10 +31,10 @@ export abstract class NgxDatatableExternalDataWithOperations<T extends IRowDataT
     SelectionType = SelectionType;
 
     // Support selected
-    selected: Array<T>;
+    selected: Array<T> = [];
     // Suport editing
-    editing: { [key: string]: boolean };
-    backup: { [key: number]: T };
+    editing: { [key: string]: boolean } = {};
+    backup: { [key: number]: T } = {};
 
     anyEditing: boolean
 
