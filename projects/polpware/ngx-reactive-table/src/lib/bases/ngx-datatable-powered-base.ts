@@ -27,8 +27,8 @@ export abstract class NgxDatatablePoweredBase<T extends IRowDataType>
     sorts: Array<ISortableColumn> = [];
 
     ngOnInit(): void {
-        const settings = Object.assign({}, defaultSettings, this.settings);
-        this.pageSize = settings.pageSize;
+        this.settings = Object.assign({}, defaultSettings, this.settings);
+        this.pageSize = this.settings.pageSize;
     }
 
 }
