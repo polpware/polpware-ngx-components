@@ -3,9 +3,12 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 import { defaultSettings, IComponentSettings, IRowDataType, ISortableColumn, ITableColumnSpec, IReactiveDatableBase } from '../interfaces';
 
 export abstract class NgxDatatablePoweredBase<T extends IRowDataType>
-    implements IReactiveDatableBase<T>, OnInit {
+    implements IReactiveDatableBase<T> {
 
-    @Input() settings: IComponentSettings;
+    // Note that we do not make settings be an input,
+    // becasue the behavior of an input in the abstract base class is not well-defined
+    // Sometime, it works  and sometimes it causes compilation errors.
+    settings: IComponentSettings = defaultSettings;
 
     ColumnMode = ColumnMode;
 
@@ -13,7 +16,7 @@ export abstract class NgxDatatablePoweredBase<T extends IRowDataType>
 
     rows: Array<T> = [];
 
-    pageSize: number = 40;
+    pageSize: number = defaultSettings.pageSize;
     loading: boolean = false;
 
     totalCount: number = 0;
@@ -25,10 +28,4 @@ export abstract class NgxDatatablePoweredBase<T extends IRowDataType>
     sortingKey: string = '';
     // Describe the init sorting order.
     sorts: Array<ISortableColumn> = [];
-
-    ngOnInit(): void {
-        this.settings = Object.assign({}, defaultSettings, this.settings);
-        this.pageSize = this.settings.pageSize;
-    }
-
 }
