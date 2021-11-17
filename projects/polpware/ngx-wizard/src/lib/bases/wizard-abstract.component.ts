@@ -105,6 +105,14 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
     }
 
     prevStep() {
+        if (this.navigator.prevStep) {
+            this.navigator.prevStep();
+        } else {
+            this.nextStepInternal();
+        }
+    }
+
+    protected prevStepInternal() {
         if (this.stepIndex > 0) {
             // Recover our options 
             this.forwardDimIndice = [...this.dimIndice];
