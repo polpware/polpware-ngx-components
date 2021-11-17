@@ -81,7 +81,7 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
                 this.cleanEditing(rowIndex);
                 delete this.backup[rowIndex];
 
-                this.dataChange.emit({
+                this.publish({
                     op: 'addOrEdit',
                     data: newElem,
                     rows: this.rows
@@ -118,7 +118,7 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
                 this.selected = [];
 
                 this.noty.success('Data has been deleted successfully!', 'Operation result');
-                this.dataChange.emit({
+                this.publish({
                     op: 'rm',
                     data: oldSelected,
                     rows: this.rows

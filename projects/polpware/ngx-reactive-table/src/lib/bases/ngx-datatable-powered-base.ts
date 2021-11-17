@@ -1,6 +1,5 @@
-import { Input, OnInit, EventEmitter } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { defaultSettings, IComponentSettings, IRowDataType, ISortableColumn, ITableColumnSpec, IReactiveDatableBase } from '../interfaces';
+import { defaultSettings, IComponentSettings, IReactiveDatableBase, IRowDataType, ISortableColumn, ITableColumnSpec } from '../interfaces';
 
 export abstract class NgxDatatablePoweredBase<T extends IRowDataType>
     implements IReactiveDatableBase<T> {

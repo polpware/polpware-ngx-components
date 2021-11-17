@@ -106,10 +106,10 @@ export interface ITableWithOperationsBase<T extends IRowDataType> extends IReact
     backup: { [key: number]: T };
 
     anyEditing: boolean;
-    dataChange: EventEmitter<ITableDataChangeEvent>;
 
     noty: INgxNoty;
 
+    publish(event: ITableDataChangeEvent): void;
     onSelect(data: { selected: Array<T> }): void;
     startAdd(): void;
     startEdit(rowIndex: number): void;
