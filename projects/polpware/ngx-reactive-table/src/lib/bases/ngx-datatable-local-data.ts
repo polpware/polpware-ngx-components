@@ -1,5 +1,6 @@
+import { EventEmitter } from '@angular/core';
 import { SelectionType } from '@swimlane/ngx-datatable';
-import { IRowDataType, ITableWithOperationsBase, noopPromise } from '../interfaces';
+import { IRowDataType, ITableDataChangeEvent, ITableWithOperationsBase, noopPromise } from '../interfaces';
 import { NgxDatatablePoweredBase } from './ngx-datatable-powered-base';
 
 // Dervied classes must use decorator to provide implementation
@@ -15,6 +16,10 @@ export abstract class NgxDatatableLocalData<T extends IRowDataType>
     backup: { [key: number]: T } = {};
 
     anyEditing: boolean
+
+    // We on purpose do not make it an output, because output, like input, may raise some issues
+    // in an abstract class.
+    abstract dataChange: EventEmitter<ITableDataChangeEvent>;
 
 
     constructor() {

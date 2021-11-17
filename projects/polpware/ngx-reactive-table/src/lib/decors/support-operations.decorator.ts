@@ -69,8 +69,9 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
 
         async confirmEditAsync(rowIndex: number) {
             const elem = this.rows[rowIndex];
+            let newElem: IRowDataType = null;
             if (this.settings.addOrEditAsyncHandler) {
-                const newElem = await this.settings.addOrEditAsyncHandler(elem);
+                newElem = await this.settings.addOrEditAsyncHandler(elem);
                 // todo: Do we need to update data ????
                 const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
                 const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
@@ -78,6 +79,12 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
             }
             this.cleanEditing(rowIndex);
             delete this.backup[rowIndex];
+
+            this.dataChange.emit({
+                op: 'addOrEdit',
+                data: newElem,
+                rows: this.rows
+            });
         }
 
         updateValue(event: any, prop: string, rowIndex: number) {
@@ -101,7 +108,15 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
             // Update data
             this.rows = this.rows.filter(a => !this.selected.some(b => b === a));
             this.totalCount = this.totalCount - this.selected.length;
+
+            const oldSelected = this.selected;
             this.selected = [];
+
+            this.dataChange.emit({
+                op: 'rm',
+                data: oldSelected,
+                rows: this.rows
+            });
         }
 
     }

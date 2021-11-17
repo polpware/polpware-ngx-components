@@ -1,5 +1,4 @@
-import { TemplateRef } from '@angular/core';
-import { SelectionType } from '@swimlane/ngx-datatable';
+import { EventEmitter, TemplateRef } from '@angular/core';
 
 export type HtmlInputTypeEnum = 'text' | 'tel' | 'email' | 'date' | 'number' | 'checkbox';
 
@@ -91,6 +90,12 @@ export interface IReactiveDatableBase<T extends IRowDataType> {
     sorts: Array<ISortableColumn>;
 }
 
+export interface ITableDataChangeEvent {
+    op: 'addOrEdit' | 'rm',
+    data: Array<IRowDataType> | IRowDataType,
+    rows: Array<IRowDataType>
+}
+
 export interface ITableWithOperationsBase<T extends IRowDataType> extends IReactiveDatableBase<T> {
 
     // Support selected
@@ -100,6 +105,7 @@ export interface ITableWithOperationsBase<T extends IRowDataType> extends IReact
     backup: { [key: number]: T };
 
     anyEditing: boolean;
+    dataChange: EventEmitter<ITableDataChangeEvent>;
 
     onSelect(data: { selected: Array<T> }): void;
     startAdd(): void;

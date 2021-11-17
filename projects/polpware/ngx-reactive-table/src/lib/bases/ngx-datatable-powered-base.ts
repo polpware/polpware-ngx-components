@@ -1,4 +1,4 @@
-import { Input, OnInit } from '@angular/core';
+import { Input, OnInit, EventEmitter } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { defaultSettings, IComponentSettings, IRowDataType, ISortableColumn, ITableColumnSpec, IReactiveDatableBase } from '../interfaces';
 
