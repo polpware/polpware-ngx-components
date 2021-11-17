@@ -1,4 +1,5 @@
 import { EventEmitter, TemplateRef } from '@angular/core';
+import { INgxNoty } from '@polpware/ngx-noty';
 
 export type HtmlInputTypeEnum = 'text' | 'tel' | 'email' | 'date' | 'number' | 'checkbox';
 
@@ -106,6 +107,8 @@ export interface ITableWithOperationsBase<T extends IRowDataType> extends IReact
 
     anyEditing: boolean;
     dataChange: EventEmitter<ITableDataChangeEvent>;
+
+    noty: INgxNoty;
 
     onSelect(data: { selected: Array<T> }): void;
     startAdd(): void;

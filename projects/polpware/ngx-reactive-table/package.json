@@ -1,6 +1,6 @@
 {
     "name": "@polpware/ngx-reactive-table",
-    "version": "9.2.0",
+    "version": "9.3.0",
     "peerDependencies": {
         "@angular/common": "^9.1.12",
         "@angular/core": "^9.1.12",

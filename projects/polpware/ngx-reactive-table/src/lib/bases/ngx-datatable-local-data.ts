@@ -1,4 +1,5 @@
 import { EventEmitter } from '@angular/core';
+import { INgxNoty } from '@polpware/ngx-noty';
 import { SelectionType } from '@swimlane/ngx-datatable';
 import { IRowDataType, ITableDataChangeEvent, ITableWithOperationsBase, noopPromise } from '../interfaces';
 import { NgxDatatablePoweredBase } from './ngx-datatable-powered-base';
@@ -20,7 +21,7 @@ export abstract class NgxDatatableLocalData<T extends IRowDataType>
     // We on purpose do not make it an output, because output, like input, may raise some issues
     // in an abstract class.
     abstract dataChange: EventEmitter<ITableDataChangeEvent>;
-
+    abstract noty: INgxNoty;
 
     constructor() {
         super();

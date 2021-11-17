@@ -1,4 +1,5 @@
 import { EventEmitter } from '@angular/core';
+import { INgxNoty } from '@polpware/ngx-noty';
 import { SelectionType } from '@swimlane/ngx-datatable';
 import { IPageChangedEvent, IRowDataType, ISortChangedEvent, ITableDataChangeEvent, ITableWithOperationsBase, noopPromise } from '../interfaces';
 import { NgxDatatablePoweredBase } from './ngx-datatable-powered-base';
@@ -40,6 +41,7 @@ export abstract class NgxDatatableExternalDataWithOperations<T extends IRowDataT
     anyEditing: boolean
 
     abstract dataChange: EventEmitter<ITableDataChangeEvent>;
+    abstract noty: INgxNoty;
 
     constructor() {
         super();

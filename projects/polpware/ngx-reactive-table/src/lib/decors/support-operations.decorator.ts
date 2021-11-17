@@ -68,23 +68,27 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
 
 
         async confirmEditAsync(rowIndex: number) {
-            const elem = this.rows[rowIndex];
-            let newElem: IRowDataType = null;
-            if (this.settings.addOrEditAsyncHandler) {
-                newElem = await this.settings.addOrEditAsyncHandler(elem);
-                // todo: Do we need to update data ????
-                const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
-                const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
-                this.rows = [...firstPart, newElem, ...secondPart];
-            }
-            this.cleanEditing(rowIndex);
-            delete this.backup[rowIndex];
+            try {
+                const elem = this.rows[rowIndex];
+                let newElem: IRowDataType = null;
+                if (this.settings.addOrEditAsyncHandler) {
+                    newElem = await this.settings.addOrEditAsyncHandler(elem);
+                    // todo: Do we need to update data ????
+                    const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
+                    const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
+                    this.rows = [...firstPart, newElem, ...secondPart];
+                }
+                this.cleanEditing(rowIndex);
+                delete this.backup[rowIndex];
 
-            this.dataChange.emit({
-                op: 'addOrEdit',
-                data: newElem,
-                rows: this.rows
-            });
+                this.dataChange.emit({
+                    op: 'addOrEdit',
+                    data: newElem,
+                    rows: this.rows
+                });
+            } catch (e) {
+                this.noty.error('Sorry, something went wrong!', 'Operation result');
+            }
         }
 
         updateValue(event: any, prop: string, rowIndex: number) {
@@ -100,23 +104,28 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
         }
 
         async rmAsync() {
-            if (this.settings.rmAsyncHandler) {
-                // Expect to be a transaction 
-                await this.settings.rmAsyncHandler(this.selected);
+            try {
+                if (this.settings.rmAsyncHandler) {
+                    // Expect to be a transaction 
+                    await this.settings.rmAsyncHandler(this.selected);
+                }
+                // Do not refresh; just delete them from the local set.
+                // Update data
+                this.rows = this.rows.filter(a => !this.selected.some(b => b === a));
+                this.totalCount = this.totalCount - this.selected.length;
+
+                const oldSelected = this.selected;
+                this.selected = [];
+
+                this.noty.success('Data has been deleted successfully!', 'Operation result');
+                this.dataChange.emit({
+                    op: 'rm',
+                    data: oldSelected,
+                    rows: this.rows
+                });
+            } catch (e) {
+                this.noty.error('Sorry, something went wrong!', 'Operation result');
             }
-            // Do not refresh; just delete them from the local set.
-            // Update data
-            this.rows = this.rows.filter(a => !this.selected.some(b => b === a));
-            this.totalCount = this.totalCount - this.selected.length;
-
-            const oldSelected = this.selected;
-            this.selected = [];
-
-            this.dataChange.emit({
-                op: 'rm',
-                data: oldSelected,
-                rows: this.rows
-            });
         }
 
     }
