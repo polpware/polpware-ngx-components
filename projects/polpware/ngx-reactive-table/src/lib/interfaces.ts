@@ -1,5 +1,6 @@
 import { EventEmitter, TemplateRef } from '@angular/core';
 import { INgxNoty } from '@polpware/ngx-noty';
+import { FormControl } from '@angular/forms';
 
 export type HtmlInputTypeEnum = 'text' | 'tel' | 'email' | 'date' | 'number' | 'checkbox';
 
@@ -118,4 +119,34 @@ export interface ITableWithOperationsBase<T extends IRowDataType> extends IReact
     updateValue(event: any, prop: string, rowIndex: number): void;
     cleanEditing(rowIndex: number): void;
     rmAsync(): Promise<any>;
+}
+
+export interface IHasLocalFilter {
+    // Search control input
+    searchControl: FormControl;
+
+    //
+    // This property tracks if there is any keyword 
+    // which may be applied in the future.
+    // E.g., though there is a keyword in effect,
+    // a user may enter new keyword in the search input control
+    // and the new value is not equal to the current effective
+    // keyword. In this case, anyFutureKeyword tells the new value. 
+    anyFutureKeyword: string;
+
+    // Start to listen for search keyword change
+    startObserveSearchKeyword(): void;
+
+    stopObserveSearchKeyword(): void;
+
+    // Cancel typed keyword and
+    // reset to whatever the previous state
+    //
+    // This operation does not cause new network request.
+    cancelTypedKeyword(): void;
+
+    // Starts a new round of search
+    //
+    // This operation causes new network request.
+    kickOffSearch(): void;
 }
