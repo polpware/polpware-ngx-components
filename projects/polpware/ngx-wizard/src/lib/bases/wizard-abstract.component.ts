@@ -105,10 +105,10 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
     }
 
     prevStep() {
-        if (this.navigator.prevStep) {
-            this.navigator.prevStep();
+        if (this.forwardNavigator.prevStep) {
+            this.forwardNavigator.prevStep();
         } else {
-            this.nextStepInternal();
+            this.prevStepInternal();
         }
     }
 
@@ -120,6 +120,7 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
 
             this.stepIndex--;
             this.dimIndice[this.stepIndex] = 0;
+
             this.navigator = this.navigatorCfg.getElement(...this.dimIndice);
         }
     }
