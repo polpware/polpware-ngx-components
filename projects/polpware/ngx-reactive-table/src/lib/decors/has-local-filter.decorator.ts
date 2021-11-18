@@ -24,8 +24,5 @@ export function hasLocalFilterDecorator<T extends DecoratorPrerequisiteClass>(co
             this._searchKeywordSubr && this._searchKeywordSubr.unsubscribe();
         }
 
-        cancelTypedKeyword() {
-            this.searchControl.setValue('');
-        }
     }
 }
