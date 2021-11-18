@@ -9,7 +9,7 @@ type DecoratorPrerequisiteClass = { new(...args: any[]): IDecoratorPrerequisite 
 export function hasLocalFilterDecorator<T extends DecoratorPrerequisiteClass>(constructor: T) {
     return class extends constructor implements IHasLocalFilter {
 
-        private _searchKeywordSubr: Subscription;
+        _searchKeywordSubr: Subscription;
 
         // Start to listen for search keyword change
         startObserveSearchKeyword() {
