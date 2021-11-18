@@ -1,11 +1,12 @@
+import { FormControl } from '@angular/forms';
 import { INgxNoty } from '@polpware/ngx-noty';
 import { SelectionType } from '@swimlane/ngx-datatable';
-import { IRowDataType, ITableDataChangeEvent, ITableWithOperationsBase, noopPromise } from '../interfaces';
+import { IHasLocalFilter, IRowDataType, ITableDataChangeEvent, ITableWithOperationsBase, noopPromise } from '../interfaces';
 import { NgxDatatablePoweredBase } from './ngx-datatable-powered-base';
 
 // Dervied classes must use decorator to provide implementation
 export abstract class NgxDatatableLocalData<T extends IRowDataType>
-    extends NgxDatatablePoweredBase<T> implements ITableWithOperationsBase<T> {
+    extends NgxDatatablePoweredBase<T> implements ITableWithOperationsBase<T>, IHasLocalFilter {
 
     SelectionType = SelectionType;
 
@@ -18,6 +19,10 @@ export abstract class NgxDatatableLocalData<T extends IRowDataType>
     anyEditing: boolean
 
     abstract noty: INgxNoty;
+
+    // Support for local filters
+    abstract searchControl: FormControl;
+    anyFutureKeyword: string;
 
     constructor() {
         super();
@@ -47,4 +52,9 @@ export abstract class NgxDatatableLocalData<T extends IRowDataType>
         await noopPromise(null);
     }
 
+    // Support for local filters
+    startObserveSearchKeyword(): void { }
+    stopObserveSearchKeyword(): void { }
+    cancelTypedKeyword(): void { };
+    abstract kickOffSearch(): void;
 }
