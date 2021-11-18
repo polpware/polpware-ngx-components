@@ -55,6 +55,6 @@ export abstract class NgxDatatableLocalData<T extends IRowDataType>
     // Support for local filters
     startObserveSearchKeyword(): void { }
     stopObserveSearchKeyword(): void { }
-    cancelTypedKeyword(): void { };
+    abstract cancelTypedKeyword(): void;
     abstract kickOffSearch(): void;
 }
