@@ -14,8 +14,7 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
         }
 
         onSelect({ selected }) {
-            this.selected.splice(0, this.selected.length);
-            this.selected.push(...selected);
+            this.selected = [...selected];
         }
 
         startAdd() {
