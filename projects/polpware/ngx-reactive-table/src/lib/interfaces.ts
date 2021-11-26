@@ -10,30 +10,40 @@ export interface IRowDataType {
 
 export interface IComponentSettings {
     pageSize?: number;
-    editable?: boolean;
-    rmAsyncHandler?: (data: Array<IRowDataType>) => Promise<any>;
-    addOrEditAsyncHandler?: (data: IRowDataType) => Promise<IRowDataType>;
+    canCreate?: boolean;
+    canUpdate?: boolean;
+    canDelete?: boolean;
+    createAsyncHandler?: (data: IRowDataType) => Promise<IRowDataType>;
+    deleteAsyncHandler?: (data: Array<IRowDataType>) => Promise<any>;
+    updateAsyncHandler?: (data: IRowDataType) => Promise<IRowDataType>;
 }
 
 export const noopPromise = (data: any) => new Promise((resolve, reject) => {
     resolve(data);
 });
 
-export const rmPromise = (data: Array<IRowDataType>) => new Promise((resolve, reject) => {
+export const deletePromise = (data: Array<IRowDataType>) => new Promise((resolve, reject) => {
     resolve();
 });
 
-export const addOrEditPromise: (data: IRowDataType) => Promise<IRowDataType> = (data: IRowDataType) => new Promise((resolve, reject) => {
-    const newData: IRowDataType = Object.assign(data, { id: new Date().getTime() });
+export const createPromise: (data: IRowDataType) => Promise<IRowDataType> = (data: IRowDataType) => new Promise((resolve, reject) => {
+    const newData: IRowDataType = Object.assign({}, data, { id: new Date().getTime() });
     resolve(newData);
 });
 
+export const updatePromise: (data: IRowDataType) => Promise<IRowDataType> = (data: IRowDataType) => new Promise((resolve, reject) => {
+    const newData: IRowDataType = Object.assign({}, data);
+    resolve(newData);
+});
 
 export const defaultSettings: IComponentSettings = {
     pageSize: 40,
-    editable: false,
-    rmAsyncHandler: rmPromise,
-    addOrEditAsyncHandler: addOrEditPromise
+    canCreate: false,
+    canUpdate: false,
+    canDelete: false,
+    createAsyncHandler: createPromise,
+    updateAsyncHandler: updatePromise,
+    deleteAsyncHandler: deletePromise
 }
 
 export interface ITableColumnSpec {
@@ -93,7 +103,7 @@ export interface IReactiveDatableBase<T extends IRowDataType> {
 }
 
 export interface ITableDataChangeEvent {
-    op: 'addOrEdit' | 'rm',
+    op: 'create' | 'delete' | 'update' | '',
     data: Array<IRowDataType> | IRowDataType,
     rows: Array<IRowDataType>
 }

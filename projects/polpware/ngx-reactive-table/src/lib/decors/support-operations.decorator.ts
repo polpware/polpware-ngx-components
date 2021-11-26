@@ -70,18 +70,34 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
             try {
                 const elem = this.rows[rowIndex];
                 let newElem: IRowDataType = null;
-                if (this.settings.addOrEditAsyncHandler) {
-                    newElem = await this.settings.addOrEditAsyncHandler(elem);
-                    // todo: Do we need to update data ????
-                    const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
-                    const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
-                    this.rows = [...firstPart, newElem, ...secondPart];
+                let op: 'create' | 'update' | '' = '';
+                if (elem.id) {
+                    op = 'update';
+                    // Update an existing elment
+                    if (this.settings.updateAsyncHandler) {
+                        newElem = await this.settings.updateAsyncHandler(elem);
+                        // todo: Do we need to update data ????
+                        const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
+                        const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
+                        this.rows = [...firstPart, newElem, ...secondPart];
+                    }
+                } else {
+                    op = 'create';
+                    // Update an existing elment
+                    if (this.settings.updateAsyncHandler) {
+                        newElem = await this.settings.createAsyncHandler(elem);
+                        // todo: Do we need to update data ????
+                        const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
+                        const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
+                        this.rows = [...firstPart, newElem, ...secondPart];
+                    }
                 }
+
                 this.cleanEditing(rowIndex);
                 delete this.backup[rowIndex];
 
                 this.publish({
-                    op: 'addOrEdit',
+                    op: op,
                     data: newElem,
                     rows: this.rows
                 });
@@ -104,9 +120,9 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
 
         async rmAsync() {
             try {
-                if (this.settings.rmAsyncHandler) {
+                if (this.settings.deleteAsyncHandler) {
                     // Expect to be a transaction 
-                    await this.settings.rmAsyncHandler(this.selected);
+                    await this.settings.deleteAsyncHandler(this.selected);
                 }
                 // Do not refresh; just delete them from the local set.
                 // Update data
@@ -118,7 +134,7 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
 
                 this.noty.success('Data has been deleted successfully!', 'Operation result');
                 this.publish({
-                    op: 'rm',
+                    op: 'delete',
                     data: oldSelected,
                     rows: this.rows
                 });
