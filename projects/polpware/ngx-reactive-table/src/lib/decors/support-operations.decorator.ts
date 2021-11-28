@@ -13,8 +13,10 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
             return countProperties(this.backup) > 0;
         }
 
-        onSelect({ selected }) {
-            this.selected = [...selected];
+        onSelect(a: { selected: Array<T> }) {
+            if (a && a.selected && Array.isArray(a.selected)) {
+                this.selected = [...a.selected];
+            }
         }
 
         startAdd() {
