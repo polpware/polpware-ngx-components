@@ -28,8 +28,10 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
                     newElem[a.prop] = defaultInputTypeValue(a.inputType);
                 }
             });
+            // Disable sorting
+            this.sorts = [];
             // Add the element into the rows (no backup)
-            this.rows = [newElem, ...this.rows];
+            this.datatable.rows = [newElem, ...this.datatable._internalRows];
             this.totalCount = this.totalCount + 1;
             this.backup[0] = newElem;
             // Enable editing it.
@@ -41,7 +43,9 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
         }
 
         startEdit(rowIndex: number) {
-            const data = this.rows[rowIndex];
+            // Disable sorts
+            this.sorts = [];
+            const data = this.datatable._internalRows[rowIndex];
             this.backup[rowIndex] = { ...data };
             this.columns.forEach(a => {
                 if (a.editable) {
@@ -53,8 +57,8 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
         // Support editing an existing one and adding a new one
         cancelEdit(rowIndex: number) {
             // Replace the old value
-            const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
-            const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
+            const firstPart = sliceArray(this.datatable._internalRows, 0, rowIndex - 1);
+            const secondPart = sliceArray(this.datatable._internalRows, rowIndex + 1, this.datatable._internalRows.length - 1);
             const elem = this.backup[rowIndex];
             // An existing one
             if (elem.id) {
@@ -70,7 +74,7 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
 
         async confirmEditAsync(rowIndex: number) {
             try {
-                const elem = this.rows[rowIndex];
+                const elem = this.datatable._internalRows[rowIndex];
                 let newElem: IRowDataType = elem;
                 let op: 'create' | 'update' | '' = '';
                 if (elem.id) {
@@ -88,8 +92,8 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
                 }
 
                 // todo: Do we need to update data ????
-                const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
-                const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
+                const firstPart = sliceArray(this.datatable._internalRows, 0, rowIndex - 1);
+                const secondPart = sliceArray(this.datatable._internalRows, rowIndex + 1, this.rows.length - 1);
                 this.rows = [...firstPart, newElem, ...secondPart];
 
                 this.cleanEditing(rowIndex);
@@ -106,7 +110,7 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
         }
 
         updateValue(event: any, prop: string, rowIndex: number) {
-            this.rows[rowIndex][prop] = event.target.value;
+            this.datatable._internalRows[rowIndex][prop] = event.target.value;
         }
 
         cleanEditing(rowIndex: number) {
@@ -123,6 +127,9 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
                     // Expect to be a transaction 
                     await this.settings.deleteAsyncHandler(this.selected);
                 }
+                // This operation preserve sorting
+                // Therfore, we on purpose use rows instead of internal rows
+
                 // Do not refresh; just delete them from the local set.
                 // Update data
                 this.rows = this.rows.filter(a => !this.selected.some(b => b === a));

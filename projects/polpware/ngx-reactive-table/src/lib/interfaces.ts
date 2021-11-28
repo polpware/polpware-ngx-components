@@ -1,6 +1,7 @@
 import { EventEmitter, TemplateRef } from '@angular/core';
 import { INgxNoty } from '@polpware/ngx-noty';
 import { FormControl } from '@angular/forms';
+import { DatatableComponent } from '@swimlane/ngx-datatable';
 
 export type HtmlInputTypeEnum = 'text' | 'tel' | 'email' | 'date' | 'number' | 'checkbox';
 
@@ -85,6 +86,9 @@ export interface IPageChangedEvent {
 }
 
 export interface IReactiveDatableBase<T extends IRowDataType> {
+
+    datatable: DatatableComponent;
+
     settings: IComponentSettings;
 
     columns: Array<ITableColumnSpec>;
