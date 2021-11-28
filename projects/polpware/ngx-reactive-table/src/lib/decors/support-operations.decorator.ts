@@ -71,29 +71,26 @@ export function supportOperationsDecorator<T extends IRowDataType, U extends Dec
         async confirmEditAsync(rowIndex: number) {
             try {
                 const elem = this.rows[rowIndex];
-                let newElem: IRowDataType = null;
+                let newElem: IRowDataType = elem;
                 let op: 'create' | 'update' | '' = '';
                 if (elem.id) {
                     op = 'update';
                     // Update an existing elment
                     if (this.settings.updateAsyncHandler) {
                         newElem = await this.settings.updateAsyncHandler(elem);
-                        // todo: Do we need to update data ????
-                        const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
-                        const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
-                        this.rows = [...firstPart, newElem, ...secondPart];
                     }
                 } else {
                     op = 'create';
                     // Update an existing elment
-                    if (this.settings.updateAsyncHandler) {
+                    if (this.settings.createAsyncHandler) {
                         newElem = await this.settings.createAsyncHandler(elem);
-                        // todo: Do we need to update data ????
-                        const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
-                        const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
-                        this.rows = [...firstPart, newElem, ...secondPart];
                     }
                 }
+
+                // todo: Do we need to update data ????
+                const firstPart = sliceArray(this.rows, 0, rowIndex - 1);
+                const secondPart = sliceArray(this.rows, rowIndex + 1, this.rows.length - 1);
+                this.rows = [...firstPart, newElem, ...secondPart];
 
                 this.cleanEditing(rowIndex);
                 delete this.backup[rowIndex];
