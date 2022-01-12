@@ -1,6 +1,6 @@
-import { EventEmitter, TemplateRef } from '@angular/core';
-import { INgxNoty } from '@polpware/ngx-noty';
+import { TemplateRef } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { INgxNoty } from '@polpware/ngx-noty';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
 
 export type HtmlInputTypeEnum = 'text' | 'tel' | 'email' | 'date' | 'number' | 'checkbox' | 'file';
@@ -163,4 +163,45 @@ export interface IHasLocalFilter {
     //
     // This operation causes new network request.
     kickOffSearch(): void;
+}
+
+/**
+ * pageIndex starting with 0
+ */
+export interface IGeneralPagedRequest {
+    pageSize: number;
+    pageIndex: number; // Starting from 0
+}
+
+export interface IGeneralPagedResponse<T> {
+    totalCount: number;
+    items: Array<T>;
+}
+
+export interface IAbpPagedRequest {
+    skipCount?: number;
+    maxResultCount?: number;
+}
+
+export interface IAbpPagedAndSortedRequest extends IAbpPagedRequest {
+    sorting?: string;
+}
+
+export interface IAbpPagedResponse<T> {
+    totalCount: number;
+    items: Array<T>;
+}
+
+export function adaptToGeneralPagedRequest(input: IAbpPagedRequest): IGeneralPagedRequest {
+    return {
+        pageSize: input.maxResultCount,
+        pageIndex: Math.floor(input.skipCount / input.maxResultCount)
+    };
+}
+
+export function adaptToAbpPagedRequest(input: IGeneralPagedRequest): IAbpPagedRequest {
+    return {
+        skipCount: input.pageIndex * input.pageSize,
+        maxResultCount: input.pageSize
+    };
 }
