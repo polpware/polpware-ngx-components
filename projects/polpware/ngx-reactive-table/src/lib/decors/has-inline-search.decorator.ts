@@ -1,13 +1,13 @@
 import { Subscription } from 'rxjs';
-import { IHasLocalFilter } from '../interfaces';
+import { ISearchCapabiltyBuilder } from '../interfaces';
 
-interface IDecoratorPrerequisite extends IHasLocalFilter {
+interface IDecoratorPrerequisite extends ISearchCapabiltyBuilder {
 }
 
 type DecoratorPrerequisiteClass = { new(...args: any[]): IDecoratorPrerequisite };
 
-export function hasLocalFilterDecorator<T extends DecoratorPrerequisiteClass>(constructor: T) {
-    return class extends constructor implements IHasLocalFilter {
+export function hasInlineSearchDecorator<T extends DecoratorPrerequisiteClass>(constructor: T) {
+    return class extends constructor implements ISearchCapabiltyBuilder {
 
         _searchKeywordSubr: Subscription;
 

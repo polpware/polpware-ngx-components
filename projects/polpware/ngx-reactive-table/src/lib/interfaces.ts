@@ -135,7 +135,7 @@ export interface ITableWithOperationsBase<T extends IRowDataType> extends IReact
     rmAsync(): Promise<any>;
 }
 
-export interface IHasLocalFilter {
+export interface ISearchCapabiltyBuilder {
     // Search control input
     searchControl: FormControl;
 

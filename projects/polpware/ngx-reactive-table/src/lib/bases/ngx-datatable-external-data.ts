@@ -16,6 +16,11 @@ export abstract class NgxDatatableExternalData<T extends IRowDataType>
         this.buildTableDataAsync(evt.offset);
     }
 
+    onPageSizeChanged(size: number) {
+        this.pageSize = size;
+        this.refresh();
+    }
+
     refresh() {
         // The other settings stay the same.
         this.buildTableDataAsync(0);
