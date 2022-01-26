@@ -55,10 +55,13 @@ include Makefile.ngx-reactive-table.inc
 # ngx-gadgets
 include Makefile.ngx-gadgets.inc
 
+# ngx-alert
+include Makefile.ngx-alert.inc
+
 
 build-all: build-ngx-events build-ngx-i18n build-ngx-model build-ngx-rxjs build-ngx-spinner \
  build-ngx-pipes build-ngx-noty build-ngx-mvc build-ngx-directives build-ng-logger build-ngx-wizard \
- build-ngx-reactive-table build-ngx-gadgets
+ build-ngx-reactive-table build-ngx-gadgets build-ngx-alert
 	echo 'hello'
 
 .PHONY: build-all
