@@ -43,3 +43,6 @@
 [submodule "deployment/polpware-ngx-gadgets"]
 	path = deployment/polpware-ngx-gadgets
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-gadgets
+[submodule "deployment/polpware-ngx-alert"]
+	path = deployment/polpware-ngx-alert
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-alert.git
