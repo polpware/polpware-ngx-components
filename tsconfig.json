@@ -109,6 +109,10 @@
       "@polpware/ngx-gadgets": [
         "dist/polpware/ngx-gadgets/polpware-ngx-gadgets",
         "dist/polpware/ngx-gadgets"
+      ],
+      "@polpware/ngx-alert": [
+        "dist/polpware/ngx-alert/polpware-ngx-alert",
+        "dist/polpware/ngx-alert"
       ]
     }
   },
