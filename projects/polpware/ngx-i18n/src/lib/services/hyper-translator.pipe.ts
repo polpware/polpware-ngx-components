@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Injectable, OnDestroy, Pipe, PipeTransform } from '@
 import { isObservable, Subscription } from 'rxjs';
 import { LangChangeEvent, TranslationChangeEvent } from '../interfaces/ngx-translator.interface';
 import { NgxTranslatorImplService } from './ngx-translator-impl.service';
-import { equals, isDefined } from './utils';
+import { equals, isDefined, lookupDeeply } from './utils';
 
 @Injectable()
 @Pipe({
@@ -105,6 +105,17 @@ export class HyperTranslatePipe implements PipeTransform, OnDestroy {
                     this.updateValue(query, interpolateParams);
                 }
             });
+        }
+
+        if (this.value == query) {
+            if (args.length > 3 && isDefined(args[2]) && typeof args[2] === 'object') {
+                const defaultResources: { [key: string]: any } = args[2];
+                // Update it
+                const anotherTry = lookupDeeply(defaultResources, query, interpolateParams);
+                if (anotherTry) {
+                    this.value = anotherTry;
+                }
+            }
         }
 
         return this.value;

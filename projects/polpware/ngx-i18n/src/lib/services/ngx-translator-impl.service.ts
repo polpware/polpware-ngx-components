@@ -1,6 +1,7 @@
 import { EventEmitter } from "@angular/core";
 import { Observable, of } from "rxjs";
 import { DefaultLangChangeEvent, INgxTranslator, LangChangeEvent, TranslationChangeEvent } from '../interfaces/ngx-translator.interface';
+import { lookupDeeply } from './utils';
 
 
 /* On purpose we do not make it injectable. 
@@ -26,29 +27,7 @@ export class NgxTranslatorImplService implements INgxTranslator {
     }
 
     public get(key: string | Array<string>, interpolateParams?: Object): Observable<string | any> {
-        // Get
-        let ks: Array<string> = [];
-        if (typeof key == 'string') {
-            ks = key.split('.');
-        } else {
-            ks = key as Array<string>;
-        }
-
-        ks = ks.filter(a => a);
-
-        let res = this._dict;
-        for (let i = 0; i < ks.length; i++) {
-            const c = ks[i];
-            if (res[c]) {
-                res = res[c];
-            }
-            else {
-                res = undefined;
-                break;
-            }
-        }
-
-        const v = res !== undefined ? res : key;
+        const v = lookupDeeply(this._dict, key, interpolateParams);
         return of(v);
     }
 

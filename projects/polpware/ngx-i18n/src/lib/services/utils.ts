@@ -74,3 +74,58 @@ export function mergeDeep(target: any, source: any): any {
     }
     return output;
 }
+
+/**
+ * Replaces the parameters in the given string. A parameter is delimited by a 
+ * a pair of double braces. E.g., {{name}}
+ * @param format The given string
+ * @param params An object defining the values of the parameters in the string. 
+ */
+export function replaceParams(format: string, params: { [key: string]: any }): string {
+    /*jslint unparam: true */
+    return format.replace(/\{\{([a-zA-Z]+)\}\}/g, function(s, key) {
+        return (typeof params[key] === 'undefined') ? '' : params[key];
+    });
+}
+
+/**
+ * Looks up the given key for its corresponding values
+ * in the given resources.
+ * @param resources Resources 
+ * @param key String
+ * @param interpolateParams The values for the parameters.
+ */
+export function lookupDeeply(resources: { [key: string]: any }, key: string | Array<string>, interpolateParams?: Object): string {
+    // Get
+    let ks: Array<string> = [];
+    if (typeof key == 'string') {
+        ks = key.split('.');
+    } else {
+        ks = key as Array<string>;
+    }
+
+    ks = ks.filter(a => a);
+
+    let res = resources;
+    for (let i = 0; i < ks.length; i++) {
+        const c = ks[i];
+        if (res[c]) {
+            res = res[c];
+        }
+        else {
+            res = undefined;
+            break;
+        }
+    }
+
+    let s: string = undefined;
+    if (res !== undefined && typeof res == 'string') {
+        s = res;
+        if (interpolateParams) {
+            s = replaceParams(res, interpolateParams);
+        }
+    }
+
+    const v = s !== undefined ? s : ks.join('.');
+    return v;
+}
