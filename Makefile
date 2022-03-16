@@ -7,6 +7,8 @@ include Makefile.ngx-events.inc
 
 include Makefile.ngx-i18n.inc
 
+include Makefile.ngx-i18n-store.inc
+
 # ngx-img-loader
 
 include Makefile.ngx-img-loader.inc
