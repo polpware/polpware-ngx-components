@@ -46,3 +46,6 @@
 [submodule "deployment/polpware-ngx-alert"]
 	path = deployment/polpware-ngx-alert
 	url = https://github.com/polpware-frontend-modules/polpware-ngx-alert.git
+[submodule "deployment/polpware-ngx-i18n-store"]
+	path = deployment/polpware-ngx-i18n-store
+	url = https://github.com/polpware-frontend-modules/polpware-ngx-i18n-store.git
