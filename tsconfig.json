@@ -113,6 +113,10 @@
       "@polpware/ngx-alert": [
         "dist/polpware/ngx-alert/polpware-ngx-alert",
         "dist/polpware/ngx-alert"
+      ],
+      "@polpware/ngx-i18n-store": [
+        "dist/polpware/ngx-i18n-store/polpware-ngx-i18n-store",
+        "dist/polpware/ngx-i18n-store"
       ]
     }
   },
