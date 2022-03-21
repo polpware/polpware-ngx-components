@@ -108,7 +108,7 @@ export class HyperTranslatePipe implements PipeTransform, OnDestroy {
         }
 
         if (this.value == query) {
-            if (args.length > 3 && isDefined(args[2]) && typeof args[2] === 'object') {
+            if (args.length > 2 && isDefined(args[2]) && typeof args[2] === 'object') {
                 const defaultResources: { [key: string]: any } = args[2];
                 // Update it
                 const anotherTry = lookupDeeply(defaultResources, query, interpolateParams);
