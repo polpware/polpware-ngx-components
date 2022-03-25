@@ -10,7 +10,7 @@ import { lookupDeeply } from './utils';
 export class NgxTranslatorImplService implements INgxTranslator {
 
 
-    private _dict: { [key: string]: any } = {};
+    protected _dict: { [key: string]: any } = {};
 
     onTranslationChange: EventEmitter<TranslationChangeEvent> = new EventEmitter<TranslationChangeEvent>();
     onLangChange: EventEmitter<LangChangeEvent> = new EventEmitter<LangChangeEvent>();
