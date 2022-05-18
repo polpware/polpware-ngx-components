@@ -13,16 +13,6 @@
     },
     "private": true,
     "dependencies": {
-        "@ngrx/store": "^9.2",
-        "@ngrx/store-devtools": "^9.2",
-        "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git",
-        "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git",
-        "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git",
-        "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git",
-        "@swimlane/ngx-datatable": "^17.1.0",
-        "ngx-spinner": "^9.0.2",
-        "ngx-toastr": "^12.1.0",
-        "polpware-tinymce-tailor": "https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git",
         "tslib": "^1.10.0"
     },
     "devDependencies": {
@@ -43,9 +33,6 @@
         "@types/node": "^12.11.1",
         "codelyzer": "^6.0.0",
         "core-js": "^3.6.5",
-        "@fortawesome/angular-fontawesome": "~0.6.1",
-        "@fortawesome/fontawesome-svg-core": "~1.2.34",
-        "@fortawesome/free-solid-svg-icons": "~5.14.0",        
         "gulp": "^4.0.2",
         "gulp-bump": "^3.2.0",
         "gulp-ignore": "^3.0.0",
