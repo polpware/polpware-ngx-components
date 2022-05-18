@@ -3,6 +3,7 @@ import { isObservable, Subscription } from 'rxjs';
 import { INgxTranslator, LangChangeEvent, TranslationChangeEvent } from '../interfaces/ngx-translator.interface';
 import { equals, isDefined } from './utils';
 
+// TODO: Add Angular decorator.
 export abstract class HyperTranslatePipeBase implements PipeTransform, OnDestroy {
     value: string = '';
     lastKey: string | null = null;

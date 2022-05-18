@@ -1,4 +1,4 @@
-import { ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { ElementRef, EventEmitter, Input, Output, ViewChild, Directive } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ICollectionItem } from '@polpware/fe-data';
 import { INgxNoty } from '@polpware/ngx-noty';
@@ -16,6 +16,7 @@ export interface ISpinnerLike {
     stopListener(...args: any[]);
 }
 
+@Directive()
 export abstract class DefListBaseComponent<T extends ICollectionItem> extends DefListBaseController<T> {
 
     @Input() bottomOffset = 0;

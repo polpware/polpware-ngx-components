@@ -20,7 +20,7 @@ export class PolpNgxEventsModule {
         }
     }
 
-    static forRoot(): ModuleWithProviders {
+    static forRoot(): ModuleWithProviders<PolpNgxEventsModule> {
         return {
             ngModule: PolpNgxEventsModule,
             providers: [GlobalEventsService]
