@@ -36,7 +36,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "aot": true,
               "extractLicenses": true,
@@ -143,7 +142,7 @@
       "prefix": "polp-ngx-mvc",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-mvc/tsconfig.lib.json",
             "project": "projects/polpware/ngx-mvc/ng-package.json"
@@ -178,7 +177,7 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-spinner/tsconfig.lib.json",
             "project": "projects/polpware/ngx-spinner/ng-package.json"
@@ -213,7 +212,7 @@
       "prefix": "polp-ngx-noty",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-noty/tsconfig.lib.json",
             "project": "projects/polpware/ngx-noty/ng-package.json"
@@ -248,7 +247,7 @@
       "prefix": "polp-ngx-events",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-events/tsconfig.lib.json",
             "project": "projects/polpware/ngx-events/ng-package.json"
@@ -283,7 +282,7 @@
       "prefix": "polp-ngx-pipes",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-pipes/tsconfig.lib.json",
             "project": "projects/polpware/ngx-pipes/ng-package.json"
@@ -318,7 +317,7 @@
       "prefix": "polp-ngx-i18n",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-i18n/tsconfig.lib.json",
             "project": "projects/polpware/ngx-i18n/ng-package.json"
@@ -353,7 +352,7 @@
       "prefix": "polp-ngx-img-loader",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-img-loader/tsconfig.lib.json",
             "project": "projects/polpware/ngx-img-loader/ng-package.json"
@@ -388,7 +387,7 @@
       "prefix": "polp-ngx-rxjs",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-rxjs/tsconfig.lib.json",
             "project": "projects/polpware/ngx-rxjs/ng-package.json"
@@ -423,7 +422,7 @@
       "prefix": "polp-ngx-model",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-model/tsconfig.lib.json",
             "project": "projects/polpware/ngx-model/ng-package.json"
@@ -458,7 +457,7 @@
       "prefix": "polp-ngx-crud",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-net-crud/tsconfig.lib.json",
             "project": "projects/polpware/ngx-net-crud/ng-package.json"
@@ -493,7 +492,7 @@
       "prefix": "polp",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-directives/tsconfig.lib.json",
             "project": "projects/polpware/ngx-directives/ng-package.json"
@@ -533,7 +532,7 @@
       "prefix": "polp",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-logger/tsconfig.lib.json",
             "project": "projects/polpware/ngx-logger/ng-package.json"
@@ -573,7 +572,7 @@
       "prefix": "polp",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-wizard/tsconfig.lib.json",
             "project": "projects/polpware/ngx-wizard/ng-package.json"
@@ -613,7 +612,7 @@
       "prefix": "polp",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-reactive-table/tsconfig.lib.json",
             "project": "projects/polpware/ngx-reactive-table/ng-package.json"
@@ -653,7 +652,7 @@
       "prefix": "polp-gadget",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-gadgets/tsconfig.lib.json",
             "project": "projects/polpware/ngx-gadgets/ng-package.json"
@@ -693,7 +692,7 @@
       "prefix": "polp",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-alert/tsconfig.lib.json",
             "project": "projects/polpware/ngx-alert/ng-package.json"
@@ -733,7 +732,7 @@
       "prefix": "polp",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-ng-packagr:build",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
             "tsConfig": "projects/polpware/ngx-i18n-store/tsconfig.lib.json",
             "project": "projects/polpware/ngx-i18n-store/ng-package.json"
