@@ -1896,6 +1896,51 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fortawesome/angular-fontawesome@npm:^0.10.2":
+  version: 0.10.2
+  resolution: "@fortawesome/angular-fontawesome@npm:0.10.2"
+  dependencies:
+    tslib: ^2.3.1
+  peerDependencies:
+    "@fortawesome/fontawesome-svg-core": ~1.2.27 || ~1.3.0-beta2 || ^6.1.0
+  checksum: dba38fae9f8d5161a1264eab63b43735830740a7d4132156e418831eddc261d2b9955f88886b83697947713c29d1bb93192d96b44f72badba56069500cbfa999
+  languageName: node
+  linkType: hard
+
+"@fortawesome/fontawesome-common-types@npm:6.1.1":
+  version: 6.1.1
+  resolution: "@fortawesome/fontawesome-common-types@npm:6.1.1"
+  checksum: 4db285557dd9d178e313a9596ad1c4ba84e9d47efb53dea3206de1bf98252574e0d95c3a0b114cc3cb5f162e2622a2cf8f037011fc98818ccade7bfb6c0c335b
+  languageName: node
+  linkType: hard
+
+"@fortawesome/fontawesome-svg-core@npm:^6.1.1":
+  version: 6.1.1
+  resolution: "@fortawesome/fontawesome-svg-core@npm:6.1.1"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": 6.1.1
+  checksum: bf3b09a1ec3c5d6be30ea04c83dffb921c5a457c547fb1b99b814591489efabf939f669878cc5b48deb9771ef705209a1bb1b3088e66f6873cc9b34cbf4c781c
+  languageName: node
+  linkType: hard
+
+"@fortawesome/free-regular-svg-icons@npm:^6.1.1":
+  version: 6.1.1
+  resolution: "@fortawesome/free-regular-svg-icons@npm:6.1.1"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": 6.1.1
+  checksum: 945ec9267a53127302905f16ae6ca4be0cefbc7f3399a41a5c685ab2a73a807e8616c7202d70a775cddfcb63f21fa920aea4a1c48515a85c40f489924165a6c8
+  languageName: node
+  linkType: hard
+
+"@fortawesome/free-solid-svg-icons@npm:^6.1.1":
+  version: 6.1.1
+  resolution: "@fortawesome/free-solid-svg-icons@npm:6.1.1"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": 6.1.1
+  checksum: 9c42f45af9e75410d9e20a110c4262ded1a778887dc3b1200c0576f6b226e6a5568fb85a862090b45b06060f878798ddde60b987ef56aafccbaa1e7a378dd17c
+  languageName: node
+  linkType: hard
+
 "@gar/promisify@npm:^1.0.1, @gar/promisify@npm:^1.1.3":
   version: 1.1.3
   resolution: "@gar/promisify@npm:1.1.3"
@@ -1982,6 +2027,30 @@ __metadata:
     call-me-maybe: ^1.0.1
     glob-to-regexp: ^0.3.0
   checksum: d3b82b29368821154ce8e10bef5ccdbfd070d3e9601643c99ea4607e56f3daeaa4e755dd6d2355da20762c695c1b0570543d9f84b48f70c211ec09c4aaada2e1
+  languageName: node
+  linkType: hard
+
+"@ngrx/store-devtools@npm:^13.2.0":
+  version: 13.2.0
+  resolution: "@ngrx/store-devtools@npm:13.2.0"
+  dependencies:
+    tslib: ^2.0.0
+  peerDependencies:
+    "@ngrx/store": 13.2.0
+    rxjs: ^6.5.3 || ^7.4.0
+  checksum: c77ebcabf917e94747678c957d162bcbc689ec82eba552d9e58038d5d055cc5ffa491609a7c22e815b1d5cb2bf72365720ba6b1697c26d8337c23adf738a9a20
+  languageName: node
+  linkType: hard
+
+"@ngrx/store@npm:^13.2.0":
+  version: 13.2.0
+  resolution: "@ngrx/store@npm:13.2.0"
+  dependencies:
+    tslib: ^2.0.0
+  peerDependencies:
+    "@angular/core": ^13.0.0
+    rxjs: ^6.5.3 || ^7.4.0
+  checksum: c0af4b1d61d3e445b179575b253839139e65e5215ce22010c975ebac5c86339fee13deb8aa27be224010aa4aad872e929a19795679bf9e1de18f263547269fdd
   languageName: node
   linkType: hard
 
@@ -2125,6 +2194,70 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx13":
+  version: 13.0.0
+  resolution: "@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#commit=2472ac703ca6b567536959b06df3c92f5a0a4b10"
+  dependencies:
+    tslib: ^2.0.0
+  peerDependencies:
+    "@angular/common": ^13.0.0
+    "@angular/core": ^13.0.0
+    "@ngrx/store": ^13.0.0
+    "@ngrx/store-devtools": ^13.0.0
+    "@polpware/fe-dependencies": ^1.6.0
+    "@polpware/fe-utilities": ^13.0.0
+    polpware-tinymce-tailor: ^4.7.0
+  checksum: ab17e8a35b4929174e81fd99210e19795195fd3bf78e17340158ce4f6ec925faa17074b12525000d760dc197a63122b3cb6d9bb6ce9ab1b8fd2d950dcf0140cc
+  languageName: node
+  linkType: hard
+
+"@polpware/fe-dependencies@https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git":
+  version: 1.6.1
+  resolution: "@polpware/fe-dependencies@https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git#commit=adcaeace5486084cce92ad197d3e7393c1efa4cf"
+  dependencies:
+    "@types/backbone": ^1.4.15
+    "@types/backbone.paginator": ^2.0.33
+    "@types/underscore": ^1.11.4
+    backbone: ^1.4.0
+    backbone.paginator: ^2.0.8
+    constraintjs: "https://github.com/xlongtang/constraintjs.git"
+    javascript-state-machine: ^3.1.0
+    jquery: ^3.6.0
+    locache: "https://github.com/polpware/locache.git"
+    meld: ^1.3.2
+    model-js: ^0.2.5
+    polpware-tinymce-tailor: "https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git"
+    when: ^3.7.8
+  checksum: 3afa9faafa34bcf92a02b7b79ef02cb18f922f763acdc81dfa8b770056bde47fd6d17ffd9790edc46981666553f47ae0ae61f18c7252296344098edefb3572c6
+  languageName: node
+  linkType: hard
+
+"@polpware/fe-mvc@https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx13":
+  version: 13.0.0
+  resolution: "@polpware/fe-mvc@https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#commit=52b13b5c2fd44816fbf571d8a9d6ed49a092c552"
+  dependencies:
+    tslib: ^2.0.0
+  peerDependencies:
+    "@angular/common": ^13.0.0
+    "@angular/core": ^13.0.0
+    "@polpware/fe-data": ^13.0.0
+  checksum: a132a55ae115e30b2b3afdac20588fda2822a1d253065089a69cd88f515c8f343ea78bd165eb19933f8850f316374bed21faaf33addbd746f5e5cdcc286379a8
+  languageName: node
+  linkType: hard
+
+"@polpware/fe-utilities@https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx13":
+  version: 13.0.0
+  resolution: "@polpware/fe-utilities@https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#commit=5a1648869ec4c4075189cb08382031bd19ac15aa"
+  dependencies:
+    tslib: ^2.3.0
+  peerDependencies:
+    "@angular/common": ^13.2.0
+    "@angular/core": ^13.2.0
+    moment: ^2.0.0
+  checksum: 27f5a107bde19961e8e40431a20d11d0a2f0666580683e255420f38d23e1c7d412d4791395f4ac26fa84a6fec7730db225f84fb9dda5839e06e49e6d333392d6
+  languageName: node
+  linkType: hard
+
 "@polpware/ngx-components@workspace:.":
   version: 0.0.0-use.local
   resolution: "@polpware/ngx-components@workspace:."
@@ -2141,6 +2274,17 @@ __metadata:
     "@angular/platform-browser": ^13.3.8
     "@angular/platform-browser-dynamic": ^13.3.8
     "@angular/router": ^13.3.8
+    "@fortawesome/angular-fontawesome": ^0.10.2
+    "@fortawesome/fontawesome-svg-core": ^6.1.1
+    "@fortawesome/free-regular-svg-icons": ^6.1.1
+    "@fortawesome/free-solid-svg-icons": ^6.1.1
+    "@ngrx/store": ^13.2.0
+    "@ngrx/store-devtools": ^13.2.0
+    "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx13"
+    "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git"
+    "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx13"
+    "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx13"
+    "@swimlane/ngx-datatable": ^20.0.0
     "@types/jasmine": ~3.6.0
     "@types/node": ^12.11.1
     codelyzer: ^6.0.0
@@ -2158,7 +2302,11 @@ __metadata:
     karma-coverage-istanbul-reporter: ~3.0.2
     karma-jasmine: ~4.0.0
     karma-jasmine-html-reporter: ^1.5.0
+    moment: ^2.29.3
     ng-packagr: ^13.3.1
+    ngx-spinner: ^13.1.1
+    ngx-toastr: ^14.3.0
+    polpware-tinymce-tailor: "https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git"
     protractor: ~7.0.0
     rxjs: ^6.6.3
     ts-node: ~8.3.0
@@ -2221,6 +2369,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@swimlane/ngx-datatable@npm:^20.0.0":
+  version: 20.0.0
+  resolution: "@swimlane/ngx-datatable@npm:20.0.0"
+  dependencies:
+    tslib: ^2.0.0
+  peerDependencies:
+    "@angular/common": ">=11.0.2"
+    "@angular/core": ">=11.0.2"
+    "@angular/platform-browser": ">=11.0.2"
+    rxjs: ^6.6.3
+  checksum: b4d4d077128c624cc1b825cbbdc6024981a5514b407c9ba7bba774bab2a0fce0d258750fe1351405440c59e35780ea6495b11c8e3d311738ffbfc43db3658e9d
+  languageName: node
+  linkType: hard
+
 "@tootallnate/once@npm:1":
   version: 1.1.2
   resolution: "@tootallnate/once@npm:1.1.2"
@@ -2232,6 +2394,25 @@ __metadata:
   version: 2.0.0
   resolution: "@tootallnate/once@npm:2.0.0"
   checksum: ad87447820dd3f24825d2d947ebc03072b20a42bfc96cbafec16bff8bbda6c1a81fcb0be56d5b21968560c5359a0af4038a68ba150c3e1694fe4c109a063bed8
+  languageName: node
+  linkType: hard
+
+"@types/backbone.paginator@npm:^2.0.33":
+  version: 2.0.33
+  resolution: "@types/backbone.paginator@npm:2.0.33"
+  dependencies:
+    "@types/backbone": "*"
+  checksum: b74d51116aded8bdb2861aba7737e1e3bbe28deb4dd2106c685928edd5c0071fb1898a397b5c2be95b3f897cbed299a00a74ef65fa7ab86a7f4f4cac5538e029
+  languageName: node
+  linkType: hard
+
+"@types/backbone@npm:*, @types/backbone@npm:^1.4.15":
+  version: 1.4.15
+  resolution: "@types/backbone@npm:1.4.15"
+  dependencies:
+    "@types/jquery": "*"
+    "@types/underscore": "*"
+  checksum: 8c8a251b05df0e9bb62e1ee62179f3feca4c4f704a0e8d65093e23e2efc81fbf1ec4cdf804497f94ea9b333a3a8cd44d9b949fc5ed6c92bc525c9c31a93f93d9
   languageName: node
   linkType: hard
 
@@ -2381,6 +2562,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/jquery@npm:*":
+  version: 3.5.14
+  resolution: "@types/jquery@npm:3.5.14"
+  dependencies:
+    "@types/sizzle": "*"
+  checksum: 159d6f804ed1a204b3f79f2d591a271d82e866bd45bd49fb6ef40561a25dbe0f47ec7815681b44cc2db5598425f72811e7e80ab0e983d980470998ac56feb375
+  languageName: node
+  linkType: hard
+
 "@types/json-schema@npm:*, @types/json-schema@npm:^7.0.8, @types/json-schema@npm:^7.0.9":
   version: 7.0.11
   resolution: "@types/json-schema@npm:7.0.11"
@@ -2493,12 +2683,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/sizzle@npm:*":
+  version: 2.3.3
+  resolution: "@types/sizzle@npm:2.3.3"
+  checksum: 586a9fb1f6ff3e325e0f2cc1596a460615f0bc8a28f6e276ac9b509401039dd242fa8b34496d3a30c52f5b495873922d09a9e76c50c2ab2bcc70ba3fb9c4e160
+  languageName: node
+  linkType: hard
+
 "@types/sockjs@npm:^0.3.33":
   version: 0.3.33
   resolution: "@types/sockjs@npm:0.3.33"
   dependencies:
     "@types/node": "*"
   checksum: b9bbb2b5c5ead2fb884bb019f61a014e37410bddd295de28184e1b2e71ee6b04120c5ba7b9954617f0bdf962c13d06249ce65004490889c747c80d3f628ea842
+  languageName: node
+  linkType: hard
+
+"@types/underscore@npm:*, @types/underscore@npm:^1.11.4":
+  version: 1.11.4
+  resolution: "@types/underscore@npm:1.11.4"
+  checksum: db9f8486bc851b732259e51f42d62aad1ae2158be5724612dc125ece5f5d61c51447f9dea28284c2a0f79cb95e788d01cb5ce97709880019213e69fab0dd1696
   languageName: node
   linkType: hard
 
@@ -3432,6 +3636,25 @@ __metadata:
   languageName: node
   linkType: hard
 
+"backbone.paginator@npm:^2.0.8":
+  version: 2.0.8
+  resolution: "backbone.paginator@npm:2.0.8"
+  dependencies:
+    backbone: 1.1.2 || 1.2.3 || ^1.3.2
+    underscore: ^1.8.0
+  checksum: c9c091763cf1d25a98160444fdc4a52cd67f98974b03443c9b1cccb0698145515ecd4d558f78b58194227754ea31db23bf537298231b55308c5016d9edf5ecc1
+  languageName: node
+  linkType: hard
+
+"backbone@npm:1.1.2 || 1.2.3 || ^1.3.2, backbone@npm:^1.4.0":
+  version: 1.4.1
+  resolution: "backbone@npm:1.4.1"
+  dependencies:
+    underscore: ">=1.8.3"
+  checksum: 709bd7dde1bbd93eee9375ae9bcd33efa9f253a56f5bf22d67197d8e3c57574f93ab230dcbb750d224a0d9bc58a66ade1d4c6082b998b6c89e939c2e66b65832
+  languageName: node
+  linkType: hard
+
 "balanced-match@npm:^1.0.0":
   version: 1.0.0
   resolution: "balanced-match@npm:1.0.0"
@@ -4333,6 +4556,13 @@ __metadata:
   version: 1.1.0
   resolution: "console-control-strings@npm:1.1.0"
   checksum: 8755d76787f94e6cf79ce4666f0c5519906d7f5b02d4b884cf41e11dcd759ed69c57da0670afd9236d229a46e0f9cf519db0cd829c6dca820bb5a5c3def584ed
+  languageName: node
+  linkType: hard
+
+"constraintjs@https://github.com/xlongtang/constraintjs.git":
+  version: 0.9.7-beta
+  resolution: "constraintjs@https://github.com/xlongtang/constraintjs.git#commit=7bcd08bd9fbd6596dd978b201410fab502873f4e"
+  checksum: b238dc90c146b17d10a07978d4ecad2b28983271a35445c55f0dd72f1f579e98ef2e81eda9eafa50a5b12349f4e0bd838ae65206dac896ba0dc59c9148b45eaa
   languageName: node
   linkType: hard
 
@@ -8093,6 +8323,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"javascript-state-machine@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "javascript-state-machine@npm:3.1.0"
+  checksum: 4510b6bace3659f0eda48fffeb03e54792a1c1f1872e81582b981a79f8cc2029189ed735be0ef8926a66e86189162b1e7f82521dd1d633becc1f84a0a09c0a39
+  languageName: node
+  linkType: hard
+
 "jest-worker@npm:^27.4.5":
   version: 27.5.1
   resolution: "jest-worker@npm:27.5.1"
@@ -8101,6 +8338,13 @@ __metadata:
     merge-stream: ^2.0.0
     supports-color: ^8.0.0
   checksum: 98cd68b696781caed61c983a3ee30bf880b5bd021c01d98f47b143d4362b85d0737f8523761e2713d45e18b4f9a2b98af1eaee77afade4111bb65c77d6f7c980
+  languageName: node
+  linkType: hard
+
+"jquery@npm:^3.6.0":
+  version: 3.6.0
+  resolution: "jquery@npm:3.6.0"
+  checksum: 8fd5fef4aa48fd374ec716dd1c1df1af407814a228e15c1260ca140de3a697c2a77c30c54ff1d238b6a3ab4ddc445ddeef9adce6c6d28e4869d85eb9d3951c0e
   languageName: node
   linkType: hard
 
@@ -8602,6 +8846,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"locache@https://github.com/polpware/locache.git":
+  version: 0.5.0
+  resolution: "locache@https://github.com/polpware/locache.git#commit=f93bb35868e541165de076d63bda399df6d83a08"
+  checksum: c4d702b2a96e8f6b5ef456c5829a10b142a28dd5f64d456f66514a337c9d2e7fffc727292f51e97f446367f352982b889467ce287d8b41a772fcb1beda7bdcba
+  languageName: node
+  linkType: hard
+
 "locate-path@npm:^5.0.0":
   version: 5.0.0
   resolution: "locate-path@npm:5.0.0"
@@ -8851,6 +9102,13 @@ __metadata:
   version: 0.3.0
   resolution: "media-typer@npm:0.3.0"
   checksum: af1b38516c28ec95d6b0826f6c8f276c58aec391f76be42aa07646b4e39d317723e869700933ca6995b056db4b09a78c92d5440dc23657e6764be5d28874bba1
+  languageName: node
+  linkType: hard
+
+"meld@npm:^1.3.2":
+  version: 1.3.2
+  resolution: "meld@npm:1.3.2"
+  checksum: 50a89f81bb60880a79c757715b169b7269c840c9e90b82d1dc966e0304b581988e1c676c606a25c191c21c6ad09177abee5cbd99d703d45ad20608676a65ddce
   languageName: node
   linkType: hard
 
@@ -9210,6 +9468,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"model-js@npm:^0.2.5":
+  version: 0.2.5
+  resolution: "model-js@npm:0.2.5"
+  checksum: 2e0fbd5e027a52f4db32abe514a800c48ee1bb3097a573b54384727ece703b877f45085395bacda7b5b1daf95521f6005452cd81361837b95acea6ce411e191b
+  languageName: node
+  linkType: hard
+
+"moment@npm:^2.29.3":
+  version: 2.29.3
+  resolution: "moment@npm:2.29.3"
+  checksum: 2e780e36d9a1823c08a1b6313cbb08bd01ecbb2a9062095820a34f42c878991ccba53abaa6abb103fd5c01e763724f295162a8c50b7e95b4f1c992ef0772d3f0
+  languageName: node
+  linkType: hard
+
 "ms@npm:2.0.0":
   version: 2.0.0
   resolution: "ms@npm:2.0.0"
@@ -9381,6 +9653,31 @@ __metadata:
   bin:
     ng-packagr: cli/main.js
   checksum: e7404dd254413f50f49d32f209319a38ee5f24fc953af9584df8e675a9e8c9eec333dd5aa85101e85ade5b5a4de20f43e8d1859ac6fb1be86805c27a1d0f8967
+  languageName: node
+  linkType: hard
+
+"ngx-spinner@npm:^13.1.1":
+  version: 13.1.1
+  resolution: "ngx-spinner@npm:13.1.1"
+  dependencies:
+    tslib: ^2.3.0
+  peerDependencies:
+    "@angular/common": ^13.0.0
+    "@angular/core": ^13.0.0
+  checksum: 3b9c1f77c9b278226f4aa9bdb643007fb196aade67a8e42bc9c2eb2cd7470308388aa5e82b9f1381d20998397d29ef333e3f398702a1dd1c6746f763448042c5
+  languageName: node
+  linkType: hard
+
+"ngx-toastr@npm:^14.3.0":
+  version: 14.3.0
+  resolution: "ngx-toastr@npm:14.3.0"
+  dependencies:
+    tslib: ^2.3.0
+  peerDependencies:
+    "@angular/common": ">=12.0.0-0"
+    "@angular/core": ">=12.0.0-0"
+    "@angular/platform-browser": ">=12.0.0-0"
+  checksum: 9f20e3d5754ddee3468c9eceba57a9a9c35a2763876acc0bdf00e53d210a18a9c0c72ee8ccd5cdc505cf33c9e271ce9fba7b76a383bc38020646b86f46dbc099
   languageName: node
   linkType: hard
 
@@ -10242,6 +10539,13 @@ __metadata:
     chalk: ^1.1.1
     dateformat: ^1.0.11
   checksum: af8cf5df4360e393d3089a50a6249b441f8e24680d9a53d9cb5797c82f6c2de978b711bbc096c01165825b102b6b8517178ce8a74e3a13a6be332df99e2e3afa
+  languageName: node
+  linkType: hard
+
+"polpware-tinymce-tailor@https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git":
+  version: 4.7.9
+  resolution: "polpware-tinymce-tailor@https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git#commit=704c9133520c75b57fd6e9a8d82e0f3e02340590"
+  checksum: 57a6ad715040373d3ac86fbc55f470be18e9f5165d7143e449e272b92495370d59cd7c366f1e89e0b533322e401139bfa2811c5f221cdb82cc2fa65c866af18c
   languageName: node
   linkType: hard
 
@@ -12979,7 +13283,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tslib@npm:^2.0.0, tslib@npm:^2.1.0, tslib@npm:^2.3.0":
+"tslib@npm:^2.0.0, tslib@npm:^2.1.0, tslib@npm:^2.3.0, tslib@npm:^2.3.1":
   version: 2.4.0
   resolution: "tslib@npm:2.4.0"
   checksum: 8c4aa6a3c5a754bf76aefc38026134180c053b7bd2f81338cb5e5ebf96fefa0f417bff221592bf801077f5bf990562f6264fecbc42cd3309b33872cb6fc3b113
@@ -13154,6 +13458,13 @@ __metadata:
   version: 0.1.2
   resolution: "unc-path-regex@npm:0.1.2"
   checksum: a05fa2006bf4606051c10fc7968f08ce7b28fa646befafa282813aeb1ac1a56f65cb1b577ca7851af2726198d59475bb49b11776036257b843eaacee2860a4ec
+  languageName: node
+  linkType: hard
+
+"underscore@npm:>=1.8.3, underscore@npm:^1.8.0":
+  version: 1.13.3
+  resolution: "underscore@npm:1.13.3"
+  checksum: 1ea0b333ee20fdb3dcf20883d505817bf9de3dc67f0a674c1c49428cec5e480178ce5f6b7c9f72c3a8fe05a1e344dcec5c918a7f89aa1661632aa378612a2264
   languageName: node
   linkType: hard
 
@@ -13733,6 +14044,13 @@ __metadata:
     tr46: ^1.0.1
     webidl-conversions: ^4.0.2
   checksum: fecb07c87290b47d2ec2fb6d6ca26daad3c9e211e0e531dd7566e7ff95b5b3525a57d4f32640ad4adf057717e0c215731db842ad761e61d947e81010e05cf5fd
+  languageName: node
+  linkType: hard
+
+"when@npm:^3.7.8":
+  version: 3.7.8
+  resolution: "when@npm:3.7.8"
+  checksum: 1f7a3d4a125c61108c51a58b7e42350d290f0595c42fb864a38d403101b40ede28d29068c9f7a8c3e4e0128f2050f7cc68c7e82b3a39a9156f6929fc69bf42fb
   languageName: node
   linkType: hard
 
