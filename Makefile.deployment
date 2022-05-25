@@ -14,7 +14,7 @@ prepare-ngx13:
 
 build:
 	echo "Build ..."
-	npm run lib
+	ng build $(BuildTarget)
 	echo "Build done"
 
 copy:
@@ -46,7 +46,7 @@ push:
 	cd $(DeployTarget) && git push
 	echo "Push done"
 
-deploy: build copy push 
+deploy: build copy push
 
 
 .PHONY: build copy doc push deploy prepare-ngx13 prepare-current
