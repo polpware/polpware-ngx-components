@@ -1,9 +1,10 @@
-import { ChangeDetectorRef, OnDestroy, PipeTransform } from '@angular/core';
+import { ChangeDetectorRef, Directive, OnDestroy, PipeTransform } from '@angular/core';
 import { isObservable, Subscription } from 'rxjs';
 import { INgxTranslator, LangChangeEvent, TranslationChangeEvent } from '../interfaces/ngx-translator.interface';
 import { equals, isDefined } from './utils';
 
 // TODO: Add Angular decorator.
+@Directive()
 export abstract class HyperTranslatePipeBase implements PipeTransform, OnDestroy {
     value: string = '';
     lastKey: string | null = null;
