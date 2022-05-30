@@ -1896,7 +1896,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fortawesome/angular-fontawesome@npm:^0.10.2":
+"@fortawesome/angular-fontawesome@npm:~0.10.2":
   version: 0.10.2
   resolution: "@fortawesome/angular-fontawesome@npm:0.10.2"
   dependencies:
@@ -1914,7 +1914,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fortawesome/fontawesome-svg-core@npm:^6.1.1":
+"@fortawesome/fontawesome-svg-core@npm:~6.1.1":
   version: 6.1.1
   resolution: "@fortawesome/fontawesome-svg-core@npm:6.1.1"
   dependencies:
@@ -1923,7 +1923,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fortawesome/free-regular-svg-icons@npm:^6.1.1":
+"@fortawesome/free-regular-svg-icons@npm:~6.1.1":
   version: 6.1.1
   resolution: "@fortawesome/free-regular-svg-icons@npm:6.1.1"
   dependencies:
@@ -1932,7 +1932,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fortawesome/free-solid-svg-icons@npm:^6.1.1":
+"@fortawesome/free-solid-svg-icons@npm:~6.1.1":
   version: 6.1.1
   resolution: "@fortawesome/free-solid-svg-icons@npm:6.1.1"
   dependencies:
@@ -2274,16 +2274,18 @@ __metadata:
     "@angular/platform-browser": ^13.3.8
     "@angular/platform-browser-dynamic": ^13.3.8
     "@angular/router": ^13.3.8
-    "@fortawesome/angular-fontawesome": ^0.10.2
-    "@fortawesome/fontawesome-svg-core": ^6.1.1
-    "@fortawesome/free-regular-svg-icons": ^6.1.1
-    "@fortawesome/free-solid-svg-icons": ^6.1.1
+    "@fortawesome/angular-fontawesome": ~0.10.2
+    "@fortawesome/fontawesome-svg-core": ~6.1.1
+    "@fortawesome/free-regular-svg-icons": ~6.1.1
+    "@fortawesome/free-solid-svg-icons": ~6.1.1
     "@ngrx/store": ^13.2.0
     "@ngrx/store-devtools": ^13.2.0
     "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx13"
     "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git"
     "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx13"
     "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx13"
+    "@polpware/ngx-rxjs": "https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#ngx13"
+    "@polpware/ngx-spinner": "https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#ngx13"
     "@swimlane/ngx-datatable": ^20.0.0
     "@types/jasmine": ~3.6.0
     "@types/node": ^12.11.1
@@ -2292,7 +2294,7 @@ __metadata:
     gulp: ^4.0.2
     gulp-bump: ^3.2.0
     gulp-ignore: ^3.0.0
-    gulp-typedoc: ^2.2.5
+    gulp-typedoc: ^3.0.0
     jasmine: ^3.6.1
     jasmine-core: ~3.6.0
     jasmine-spec-reporter: ~5.0.0
@@ -2317,6 +2319,32 @@ __metadata:
     zone.js: ~0.11.4
   languageName: unknown
   linkType: soft
+
+"@polpware/ngx-rxjs@https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#ngx13":
+  version: 9.0.1
+  resolution: "@polpware/ngx-rxjs@https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#commit=963f754be3f079c8a8dcb761a5ee1582477dccb5"
+  dependencies:
+    tslib: ^1.10.0
+  peerDependencies:
+    "@angular/common": ^9.0.0
+    "@angular/core": ^9.0.0
+  checksum: 61b97e9980778e7cd954006c927933f2f2dcc61df318f2b2cf1f425b367e3f9e92a67e9eff47051113f66674be953ed08b39f349ac5511ce8903ceb837f229ae
+  languageName: node
+  linkType: hard
+
+"@polpware/ngx-spinner@https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#ngx13":
+  version: 9.4.4
+  resolution: "@polpware/ngx-spinner@https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#commit=2573db14d8ffeb8c7fffb0a4e51666771997426e"
+  dependencies:
+    tslib: ^1.10.0
+  peerDependencies:
+    "@angular/common": ^9.0.0
+    "@angular/core": ^9.0.0
+    "@polpware/ngx-logger": ^9.0.0
+    ngx-spinner: ^9.0.0
+  checksum: 4d13236715046d7091e1f417886852447dcc6fcb5b0b9ed639de4c1e2ba922a8f8ce6e5eb7cb677fb1086c175411f3acc71879bc6132fe2f7a92db1c29305083
+  languageName: node
+  linkType: hard
 
 "@rollup/plugin-json@npm:^4.1.0":
   version: 4.1.0
@@ -7085,18 +7113,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gulp-typedoc@npm:^2.2.5":
-  version: 2.2.5
-  resolution: "gulp-typedoc@npm:2.2.5"
+"gulp-typedoc@npm:^3.0.0":
+  version: 3.0.2
+  resolution: "gulp-typedoc@npm:3.0.2"
   dependencies:
     ansi-colors: ^4.1.1
     event-stream: ^4.0.1
     fancy-log: ^1.3.3
     plugin-error: ^1.0.1
-    semver: ^7.1.3
+    semver: ^7.3.5
   peerDependencies:
-    typedoc: ">=0.3.9"
-  checksum: 74e06a18079a4ede369c65587d6535b17cd8cc164d378781a7824950fc6fb192dd0663d50051d1d1a7a0fe561c2e893cee51b71d6fa6e7309ac7cb972913a941
+    typedoc: ">=0.20.34"
+  checksum: 2812cf6b52451010879b755c2fed825cc966585aab09237ee14e7a08ee98f0fe1be63b69b65dff4ed3b79c59f04a7a60b134173f000658d06cf36b648c5b4054
   languageName: node
   linkType: hard
 
@@ -12128,7 +12156,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.0.0, semver@npm:^7.1.1, semver@npm:^7.1.3":
+"semver@npm:^7.0.0, semver@npm:^7.1.1":
   version: 7.3.2
   resolution: "semver@npm:7.3.2"
   bin:

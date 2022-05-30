@@ -23,6 +23,8 @@
     "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git",
     "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx13",
     "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx13",
+    "@polpware/ngx-rxjs": "https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#ngx13",
+    "@polpware/ngx-spinner": "https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#ngx13",
     "@swimlane/ngx-datatable": "^20.0.0",
     "moment": "^2.29.3",
     "ngx-spinner": "^13.1.1",
