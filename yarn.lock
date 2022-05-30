@@ -2284,8 +2284,6 @@ __metadata:
     "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git"
     "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx13"
     "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx13"
-    "@polpware/ngx-rxjs": "https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#ngx13"
-    "@polpware/ngx-spinner": "https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#ngx13"
     "@swimlane/ngx-datatable": ^20.0.0
     "@types/jasmine": ~3.6.0
     "@types/node": ^12.11.1
@@ -2319,32 +2317,6 @@ __metadata:
     zone.js: ~0.11.4
   languageName: unknown
   linkType: soft
-
-"@polpware/ngx-rxjs@https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#ngx13":
-  version: 9.0.1
-  resolution: "@polpware/ngx-rxjs@https://github.com/polpware-frontend-modules/polpware-ngx-rxjs.git#commit=963f754be3f079c8a8dcb761a5ee1582477dccb5"
-  dependencies:
-    tslib: ^1.10.0
-  peerDependencies:
-    "@angular/common": ^9.0.0
-    "@angular/core": ^9.0.0
-  checksum: 61b97e9980778e7cd954006c927933f2f2dcc61df318f2b2cf1f425b367e3f9e92a67e9eff47051113f66674be953ed08b39f349ac5511ce8903ceb837f229ae
-  languageName: node
-  linkType: hard
-
-"@polpware/ngx-spinner@https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#ngx13":
-  version: 9.4.4
-  resolution: "@polpware/ngx-spinner@https://github.com/polpware-frontend-modules/polpware-ngx-spinner.git#commit=2573db14d8ffeb8c7fffb0a4e51666771997426e"
-  dependencies:
-    tslib: ^1.10.0
-  peerDependencies:
-    "@angular/common": ^9.0.0
-    "@angular/core": ^9.0.0
-    "@polpware/ngx-logger": ^9.0.0
-    ngx-spinner: ^9.0.0
-  checksum: 4d13236715046d7091e1f417886852447dcc6fcb5b0b9ed639de4c1e2ba922a8f8ce6e5eb7cb677fb1086c175411f3acc71879bc6132fe2f7a92db1c29305083
-  languageName: node
-  linkType: hard
 
 "@rollup/plugin-json@npm:^4.1.0":
   version: 4.1.0
