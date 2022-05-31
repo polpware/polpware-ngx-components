@@ -24,7 +24,7 @@ export const noopPromise = (data: any) => new Promise((resolve, reject) => {
 });
 
 export const deletePromise = (data: Array<IRowDataType>) => new Promise((resolve, reject) => {
-    resolve();
+    resolve(1);
 });
 
 export const createPromise: (data: IRowDataType) => Promise<IRowDataType> = (data: IRowDataType) => new Promise((resolve, reject) => {
