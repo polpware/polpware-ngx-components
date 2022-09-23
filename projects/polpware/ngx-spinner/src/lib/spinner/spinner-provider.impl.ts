@@ -1,6 +1,8 @@
 import { ISpinnerService, NullSpinner } from './spinner.interface';
 
 export interface ISpinnerServiceExt extends ISpinnerService {
+    startToListenSpinner(...args: any[]): void;
+    stopListener(...args: any[]): void;
 }
 
 export class NullSpinnerExt extends NullSpinner implements ISpinnerServiceExt {
