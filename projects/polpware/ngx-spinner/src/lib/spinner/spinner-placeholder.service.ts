@@ -3,10 +3,9 @@ import { LoggerProviderImpl } from '@polpware/ngx-logger';
 import { SpinnerServiceBase } from './spinner-service-base';
 import { NullSpinner } from './spinner.interface';
 
-/* Note that on purpose we do not turn this one into a singular service. 
- * Therefore, we are able to create many such services for each component */
+/* Note that on purpose we do not make this to be service.
+ * Therefore, we are able to define its behavior in the host application. */
 
-@Injectable()
 export class SpinnerPlaceholderService extends SpinnerServiceBase {
 
     constructor(loggerProvider: LoggerProviderImpl) {
