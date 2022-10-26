@@ -8,6 +8,8 @@ import { FileSizePipe } from "./pipes/file-size.pipe";
 import { UnzipObjectPipe } from "./pipes/unzip-object.pipe";
 import { ParentDirPipe } from "./pipes/parent-dir.pipe";
 import { SafeDomPipe } from './pipes/safe-dom.pipe';
+import { TrimEndPipe } from './pipes/trim-end.pipe';
+import { TrimStartPipe } from './pipes/trim-start.pipe';
 
 
 @NgModule({
@@ -18,7 +20,9 @@ import { SafeDomPipe } from './pipes/safe-dom.pipe';
         FileSizePipe,
         UnzipObjectPipe,
         ParentDirPipe,
-        SafeDomPipe
+        SafeDomPipe,
+        TrimEndPipe,
+        TrimStartPipe
     ],
     imports: [
         CommonModule
@@ -30,7 +34,9 @@ import { SafeDomPipe } from './pipes/safe-dom.pipe';
         FileSizePipe,
         UnzipObjectPipe,
         ParentDirPipe,
-        SafeDomPipe
+        SafeDomPipe,
+        TrimEndPipe,
+        TrimStartPipe
     ]
 })
 export class PolpwareNgxPipesModule { }
