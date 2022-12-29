@@ -164,6 +164,20 @@ export abstract class SpinnerServiceBase implements ISpinnerService {
         }
     }
 
+    public async showAsync(...args: any[]) {
+        this._showingTimer = 0;
+        this.spinnerState = true;
+        await this.underlyingSpinner.showAsync(...args);
+    }
+
+    public async hideAsync(...args: any[]) {
+        // Clean up the timer
+        this._dismissingTimer = 0;
+        this.spinnerState = false;
+        // Dismiss the spinner 
+        await this.underlyingSpinner.hideAsync(...args);
+    }
+
     protected preShow() {
         this.logger.debug('Spinner requested to show');
 
