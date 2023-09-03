@@ -1,0 +1,74 @@
+<div class="card">
+    <div class="card-body">
+
+        <div class="btn-toolbar mb-4" role="toolbar" aria-label="Operations">
+            <div class="btn-group me-2" role="group" aria-label="Update" *ngIf="editable">
+                <button class="btn btn-success" role="button" *ngIf="settings.canCreate"
+                        (click)="startAdd()" [disabled]="selected.length > 0 || anyEditing">
+                    Add
+                </button>
+            </div>
+        </div>
+        
+        <ngx-datatable #datatable
+                       class="bootstrap"
+                       [loadingIndicator]="loading"    
+                       [rows]="rows"
+                       [columns]="columns"
+                       [columnMode]="ColumnMode.force"
+                       headerHeight="auto"
+                       [footerHeight]="50"
+                       rowHeight="auto"
+                       [externalPaging]="true"
+                       [count]="totalCount"
+                       [offset]="pageIndex"
+                       [limit]="pageSize"
+                       [sorts]="sorts"
+                       [scrollbarH]="true"
+                       [selected]="selected"
+                       [selectionType]="SelectionType.checkbox"
+                       [selectAllRowsOnPage]="false"
+                       (select)="onSelect($event)"            
+                       (sort)="onSortChanged($event)"
+                       (page)="onPageChanged($event)">
+        </ngx-datatable>
+
+        <ng-template #questionTitleHeader let-column="column">
+            <div [innerHTML]="column.name" class="fw-bold text-wrap">
+            </div>
+        </ng-template>
+
+        <ng-template #inputCell let-rowIndex="rowIndex" let-row="row" let-column="column" let-value="value">
+            <span *ngIf="!editing[rowIndex + '-' + column.prop]" [innerHTML]="value">
+            </span>
+            <input autofocus
+                   *ngIf="editing[rowIndex + '-' + column.prop]"
+                   [type]="column.inputType"
+                   [value]="value"
+                   (blur)="updateValue($event, column.prop, rowIndex)"
+            />            
+        </ng-template>
+
+        <ng-template #editActionHeader>
+            <span>
+                Actions
+            </span>
+        </ng-template>
+
+        <ng-template #editActionCell let-rowIndex="rowIndex">
+            <button class="btn btn-outline-primary icon-only" role="button" (click)="startEdit(rowIndex)"
+                    *ngIf="!backup[rowIndex]; else otherActionTmpl">
+                Edit
+            </button>
+            <ng-template #otherActionTmpl>
+                <button class="btn btn-outline-primary icon-only" role="button" (click)="confirmEditAsync(rowIndex)">
+                    Save
+                </button>
+                <button class="btn btn-outline-warning icon-only" role="button" (click)="cancelEdit(rowIndex)">
+                    Cancel
+                </button>
+            </ng-template>
+        </ng-template>
+
+    </div>
+</div>
