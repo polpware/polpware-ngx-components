@@ -1,129 +1,108 @@
 {
-  "compileOnSave": false,
-  "compilerOptions": {
-    "baseUrl": "./",
-    "downlevelIteration": true,
-    "importHelpers": true,
-    "module": "es2020",
-    "outDir": "./dist/out-tsc",
-    "sourceMap": true,
-    "declaration": false,
-    "moduleResolution": "node",
-    "experimentalDecorators": true,
-    "target": "es2015",
-    "typeRoots": [
-      "node_modules/@types"
-    ],
-    "types": [
-      "jasmine",
-      "node"
-    ],
-    "lib": [
-      "es2017",
-      "dom"
-    ],
-    "paths": {
-      "@polpware/ngx-mvc": [
-        "dist/polpware/ngx-mvc"
-      ],
-      "@polpware/ngx-mvc/*": [
-        "dist/polpware/ngx-mvc/*"
-      ],
-      "@polpware/ngx-spinner": [
-        "dist/polpware/ngx-spinner"
-      ],
-      "@polpware/ngx-spinner/*": [
-        "dist/polpware/ngx-spinner/*"
-      ],
-      "@polpware/ngx-noty": [
-        "dist/polpware/ngx-noty"
-      ],
-      "@polpware/ngx-noty/*": [
-        "dist/polpware/ngx-noty/*"
-      ],
-      "@polpware/ngx-events": [
-        "dist/polpware/ngx-events"
-      ],
-      "@polpware/ngx-events/*": [
-        "dist/polpware/ngx-events/*"
-      ],
-      "@polpware/ngx-pipes": [
-        "dist/polpware/ngx-pipes"
-      ],
-      "@polpware/ngx-pipes/*": [
-        "dist/polpware/ngx-pipes/*"
-      ],
-      "@polpware/ngx-i18n": [
-        "dist/polpware/ngx-i18n"
-      ],
-      "@polpware/ngx-i18n/*": [
-        "dist/polpware/ngx-i18n/*"
-      ],
-      "@polpware/ngx-img-loader": [
-        "dist/polpware/ngx-img-loader"
-      ],
-      "@polpware/ngx-img-loader/*": [
-        "dist/polpware/ngx-img-loader/*"
-      ],
-      "@polpware/ngx-rxjs": [
-        "dist/polpware/ngx-rxjs"
-      ],
-      "@polpware/ngx-rxjs/*": [
-        "dist/polpware/ngx-rxjs/*"
-      ],
-      "@polpware/ngx-model": [
-        "dist/polpware/ngx-model"
-      ],
-      "@polpware/ngx-model/*": [
-        "dist/polpware/ngx-model/*"
-      ],
-      "@polpware/ngx-net-crud": [
-        "dist/polpware/ngx-net-crud"
-      ],
-      "@polpware/ngx-net-crud/*": [
-        "dist/polpware/ngx-net-crud/*"
-      ],
-      "@polpware/ngx-directives": [
-        "dist/polpware/ngx-directives"
-      ],
-      "@polpware/ngx-directives/*": [
-        "dist/polpware/ngx-directives/*"
-      ],
-      "@polpware/ngx-logger": [
-        "./dist/polpware/ngx-logger"
-      ],
-      "@polpware/ngx-logger/*": [
-        "./dist/polpware/ngx-logger/*"
-      ],
-      "@polpware/ngx-wizard": [
-        "dist/polpware/ngx-wizard"
-      ],
-      "@polpware/ngx-wizard/*": [
-        "dist/polpware/ngx-wizard/*"
-      ],
-      "@polpware/ngx-reactive-table": [
-        "dist/polpware/ngx-reactive-table/polpware-ngx-reactive-table",
-        "dist/polpware/ngx-reactive-table"
-      ],
-      "@polpware/ngx-gadgets": [
-        "dist/polpware/ngx-gadgets/polpware-ngx-gadgets",
-        "dist/polpware/ngx-gadgets"
-      ],
-      "@polpware/ngx-alert": [
-        "dist/polpware/ngx-alert/polpware-ngx-alert",
-        "dist/polpware/ngx-alert"
-      ],
-      "@polpware/ngx-i18n-store": [
-        "dist/polpware/ngx-i18n-store/polpware-ngx-i18n-store",
-        "dist/polpware/ngx-i18n-store"
-      ]
+    "compileOnSave": false,
+    "compilerOptions": {
+        "baseUrl": "./",
+        "downlevelIteration": true,
+        "importHelpers": true,
+        "module": "es2020",
+        "outDir": "./dist/out-tsc",
+        "sourceMap": true,
+        "declaration": false,
+        "moduleResolution": "node",
+        "experimentalDecorators": true,
+        "target": "es5",
+        "typeRoots": [
+            "node_modules/@types"
+        ],
+        "lib": [
+            "es2018",          
+            "dom"
+        ],
+        "paths": {
+            "@polpware/ngx-mvc": [
+                "./dist/polpware/ngx-mvc"
+            ],
+            "@polpware/ngx-spinner": [
+                "./dist/polpware/ngx-spinner"
+            ],
+            "@polpware/ngx-noty": [
+                "./dist/polpware/ngx-noty"
+            ],
+            "@polpware/ngx-events": [
+                "./dist/polpware/ngx-events"
+            ],
+            "@polpware/ngx-pipes": [
+                "./dist/polpware/ngx-pipes"
+            ],
+            "@polpware/ngx-i18n": [
+                "./dist/polpware/ngx-i18n"
+            ],
+            "@polpware/ngx-img-loader": [
+                "./dist/polpware/ngx-img-loader"
+            ],
+            "@polpware/ngx-rxjs": [
+                "./dist/polpware/ngx-rxjs"
+            ],
+            "@polpware/ngx-model": [
+                "./dist/polpware/ngx-model"
+            ],
+            "@polpware/ngx-net-crud": [
+                "./dist/polpware/ngx-net-crud"
+            ],
+            "@polpware/ngx-directives": [
+                "./dist/polpware/ngx-directives"
+            ],
+            "@polpware/ngx-logger": [
+                "./dist/polpware/ngx-logger"
+            ],
+            "@polpware/ngx-wizard": [
+                "./dist/polpware/ngx-wizard"
+            ],
+            "@polpware/ngx-reactive-table": [
+                "./dist/polpware/ngx-reactive-table"
+            ],
+            "@polpware/ngx-gadgets": [
+                "./dist/polpware/ngx-gadgets"
+            ],
+            "@polpware/ngx-alert": [
+                "./dist/polpware/ngx-alert"
+            ],
+            "@polpware/ngx-i18n-store": [
+                "./dist/polpware/ngx-i18n-store"
+            ],
+            "jquery": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "locache": [
+                "./node_modules/locache/build/locache.js"
+            ],
+            "meld": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "when": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "backbone": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "backbone-paginator": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "underscore": [
+                "./node_modules/underscore/underscore.js"
+            ],
+            "constraintjs": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "data-flow": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "state-machine": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ],
+            "bottle": [
+                "./node_modules/@polpware/fe-dependencies/dummy.js"
+            ]
+        }
     }
-  },
-  "include": [
-    "src/lib/**/*",
-    "projects/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
 }
