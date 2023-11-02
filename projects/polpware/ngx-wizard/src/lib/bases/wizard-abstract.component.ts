@@ -64,7 +64,7 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
         });
     }
 
-    protected visible(...numbers: number[]) {
+    visible(...numbers: number[]) {
 
         let flag = false;
         for (let i = 0; i < this.maxDim; i++) {
