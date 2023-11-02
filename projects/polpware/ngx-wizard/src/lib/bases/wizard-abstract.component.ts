@@ -64,7 +64,7 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
         });
     }
 
-    visible(...numbers: number[]) {
+    protected visible(...numbers: number[]) {
 
         let flag = false;
         for (let i = 0; i < this.maxDim; i++) {
@@ -105,8 +105,8 @@ export abstract class WizardAbstractComponent implements IHasWizardFeature {
     }
 
     prevStep() {
-        if (this.forwardNavigator.prevStep) {
-            this.forwardNavigator.prevStep();
+        if (this.navigator.prevStep) {
+            this.navigator.prevStep();
         } else {
             this.prevStepInternal();
         }
