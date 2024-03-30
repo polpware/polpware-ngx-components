@@ -160,7 +160,7 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
 
     // Default implementation
     public onNewItemsReady(items: Array<any>): Array<any> {
-        pushArray(this.items, items);
+        this.items = [...this.items, ...items];
         return items;
     }
 
@@ -168,7 +168,7 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
     onItemsReady() {
         const viewData = this.asWritableListMediator.viewLevelData();
         // Get the data from the view level data 
-        this.items = viewData.models.slice(0);
+        this.items = [...viewData.models.slice(0)];
     }
 
     // Note that it is up to the caller to decide how to use the
