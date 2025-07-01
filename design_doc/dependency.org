@@ -1,0 +1,92 @@
+#+TITLE: Dependencies 
+#+AUTHOR:    Polpware
+#+EMAIL:     polpware@gmail.com
+#+DATE:      \today
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS:
+#+LATEX_HEADER: \usepackage{graphics}
+#+LATEX_HEADER: \usepackage{sectsty,textcase}
+#+LATEX_HEADER: \usepackage{algorithm}
+#+LATEX_HEADER: \usepackage{algorithmic}
+#+LATEX_HEADER: \usepackage{syntax}
+#+LATEX_HEADER: \usepackage{amsmath}
+#+LATEX_HEADER: \usepackage{amsthm}
+#+LATEX_HEADER_EXTRA:
+#+DESCRIPTION:
+#+KEYWORDS:
+#+SUBTITLE:
+#+LATEX_COMPILER: pdflatex
+
+* External Dependency
+
+** All Libraries
+
+| Library                             | Pure JavaScript | Family         |
+|-------------------------------------+-----------------+----------------|
+| @fortawesome/angular-fontawesome    |                 | @fortawesome   |
+| @fortawesome/fontawesome-svg-core   |                 |                |
+| @fortawesome/free-regular-svg-icons |                 |                |
+| @fortawesome/free-solid-svg-icons   |                 |                |
+| @ngrx/store                         |                 | @ngrx          |
+| @ngrx/store-devtools                |                 |                |
+| @polpware/fe-data                   |                 | @polpware/fe-* |
+| @polpware/fe-dependencies           |                 |                |
+| @polpware/fe-utilities              |                 |                |
+| @swimlane/ngx-datatable             |                 | @swimlane      |
+| moment                              | Yes             |                |
+| ngx-spinner                         |                 |                |
+| ngx-toastr                          |                 |                |
+| polpware-tinymce-tailor             | Yes             |                |
+
+** Angular Libaries
+
+| Family                           |
++----------------------------------|
+| @fortawesome/*  |
+| @ngrx/*         |
+| @polpware/fe-*  |
+| @polpware/ngx-* |
+| @swimlane/*     |
+| ngx-spinner     |
+| ngx-toastr      |
+
+
+#+BEGIN_SRC dot :file images/external-dependency.png   
+  digraph G {
+    n1 [shape=box; label="fortawesome"];
+    n2 [shape=box; label="@polpware/ngx-*"];
+    n3 [shape=box; label="@polpware/fe-*"]; 
+    n4 [shape=box; label="@ngrx"];
+    n5 [shape=box; label="@tinymce"];
+    n6 [shape=box; label="@tinymce"];    
+    n1 -> n2;
+    n1 -> n3;
+    n1 -> n4;
+    n2 -> n4;
+    n5 -> n2;
+    n5 -> n3;    
+    n5 -> n4;
+    n2 -> n3;
+  }
+#+END_SRC   
+
+* Internal Dependency
+
+#+BEGIN_SRC dot :file images/internal-dependency.png   
+  digraph G {
+    n1 [shape=box; label="FormPortal"];
+    n2 [shape=box; label="FormLang"];
+    n3 [shape=box; label="FormWork"]; 
+    n4 [shape=box; label="FormSubmission"];
+    n5 [shape=box; label="FormEvents"];
+    n1 -> n2;
+    n1 -> n3;
+    n1 -> n4;
+    n2 -> n4;
+    n5 -> n2;
+    n5 -> n3;    
+    n5 -> n4;
+    n2 -> n3;
+  }
+#+END_SRC   
+
