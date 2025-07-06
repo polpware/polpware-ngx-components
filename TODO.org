@@ -1,0 +1,27 @@
+* TODO Update Angular
+  - [ ] New branch
+    - git branch ...
+  - [ ] Angular Update
+    -  ng update ...
+  - [ ] Update project-level package dependencies
+    - fml.angular.update-deps -e develop ...
+  - [ ] Update custom libraries manually
+  - [ ] dos2unix package.json
+  - [ ] Update library-level package dependencies
+    - fml.angular.update-deps -e product ...
+  - [ ] Update custom libraries manually
+  - [ ] dos2unix package.json    
+  - [ ] yarn install
+    
+* TODO Release 
+  - [ ] bump-version
+  - [ ] npm run bump
+  - [ ] make prepare-ngx...
+  - [ ] npm run build
+  - [ ] npm run test
+  - [ ] npm run test-lib
+  - [ ] npm run lib
+  - [ ] make copy
+  - [ ] make push
+  
+  
