@@ -12,6 +12,12 @@ prepare-ngx13:
 	echo "Make sure that we are the ngx13 branch"
 	cd $(DeployTarget) && git checkout ngx13 && git pull
 
+prepare-ngx14:
+	@echo "--> Ensuring branch 'ngx14' exists and is tracking the remote..."
+	cd $(DeployTarget) && \
+	(git checkout ngx14 || (git checkout -b ngx14 && git push -u origin ngx14)) && \
+	git pull
+
 build:
 	echo "Build ..."
 	ng build $(BuildTarget)
