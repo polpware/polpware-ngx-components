@@ -1,4 +1,4 @@
-{
+﻿{
     "name": "@polpware/ngx-mvc",
     "version": "14.0.0",
     "dependencies": {
@@ -8,6 +8,6 @@
         "@angular/common": "^14.0.0",
         "@angular/core": "^14.0.0",
         "@polpware/fe-mvc": "^14.0.0",
-        "@polpware/ngx-noty": "^13.0.0"
+        "@polpware/ngx-noty": "^14.0.0"
     }
 }
