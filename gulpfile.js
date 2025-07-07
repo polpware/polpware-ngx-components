@@ -1,24 +1,48 @@
-var gulp = require("gulp");
-var typedoc = require("gulp-typedoc");
-gulp.task("doc", function() {
-    return gulp
-        .src(["src/**/*.ts"])
-        .pipe(typedoc({
-            name: "Principleware ngx components",            
-            out: "docs/",            
-            
-            module: "commonjs",
-            target: "es5",
+const { src, dest, parallel } = require('gulp');
+const bumpversion = require('gulp-bump');
 
-            experimentalDecorators: true,
-            excludePrivate: true,
-            excludeExternals: true,
+// `fs` is used instead of require to prevent caching in watch (require caches)
+const fs = require('fs');
 
-            "lib": [
-                "lib.dom.d.ts",
-                "lib.es2015.d.ts",                
-                "lib.es2016.d.ts"
-            ]
-            
+function getVersion() {
+    return fs.readFileSync('./VERSION', 'utf8', function(err, data) {
+        return data;
+    });
+};
+
+function bump() {
+
+    const newVer = getVersion().trim();
+
+// bump versions on package/bower/manifest
+    return src([
+        './package.json',
+        './projects/polpware/fe-mvc/package.json',
+'./projects/polpware/ngx-directives/package.json',
+'./projects/polpware/ngx-events/package.json',
+'./projects/polpware/ngx-gadgets/package.json',
+'./projects/polpware/ngx-i18n/package.json',
+'./projects/polpware/ngx-i18n-store/package.json',
+'./projects/polpware/ngx-img-loader/package.json',
+'./projects/polpware/ngx-logger/package.json',
+'./projects/polpware/ngx-model/package.json',
+'./projects/polpware/ngx-mvc/package.json',
+'./projects/polpware/ngx-net-crud/package.json',
+'./projects/polpware/ngx-noty/package.json',
+'./projects/polpware/ngx-pipes/package.json',
+'./projects/polpware/ngx-reactive-table/package.json',
+'./projects/polpware/ngx-rxjs/package.json',
+'./projects/polpware/ngx-spinner/package.json',
+'./projects/polpware/ngx-wizard/package.json'
+        
+    ])
+        .pipe(bumpversion({
+            version: newVer
+        }))
+        .pipe(dest(function(x) {
+            return x.base;
         }));
-});
+}
+
+exports.bump = bump;
+exports.default = bump;
