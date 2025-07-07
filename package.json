@@ -5,11 +5,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build --configuration production",
+    "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "ngx-model": "ng build @polpware/model"
+    "bump": "gulp bump"      
   },
   "private": true,
   "dependencies": {
