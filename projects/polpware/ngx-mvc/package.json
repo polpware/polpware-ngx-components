@@ -1,13 +1,13 @@
-{
+﻿{
     "name": "@polpware/ngx-mvc",
     "version": "13.0.1",
     "dependencies": {
       "tslib": "^2.0.0"
     },
     "peerDependencies": {
-        "@angular/common": "^13.0.0",
-        "@angular/core": "^13.0.0",
-        "@polpware/fe-mvc": "^13.0.0",
+        "@angular/common": "^14.0.0",
+        "@angular/core": "^14.0.0",
+        "@polpware/fe-mvc": "^14.0.0",
         "@polpware/ngx-noty": "^13.0.0"
     }
 }
