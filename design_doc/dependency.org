@@ -73,20 +73,54 @@
 * Internal Dependency
 
 #+BEGIN_SRC dot :file images/internal-dependency.png   
-  digraph G {
-    n1 [shape=box; label="FormPortal"];
-    n2 [shape=box; label="FormLang"];
-    n3 [shape=box; label="FormWork"]; 
-    n4 [shape=box; label="FormSubmission"];
-    n5 [shape=box; label="FormEvents"];
-    n1 -> n2;
-    n1 -> n3;
-    n1 -> n4;
-    n2 -> n4;
-    n5 -> n2;
-    n5 -> n3;    
-    n5 -> n4;
-    n2 -> n3;
-  }
+   digraph G {
+  ngx-alert;
+  ngx-directives;
+  ngx-events;
+  ngx-gadgets;
+  ngx-i18n;
+  ngx-i18n-store;
+  ngx-img-loader;
+  ngx-logger;
+  ngx-model;
+  ngx-mvc;
+  ngx-net-crud;
+  ngx-noty;
+  ngx-pipes;
+  ngx-reactive-table;
+  ngx-rxjs;
+  ngx-spinner;
+  ngx-wizard;
+
+      ngx-mvc -> ngx-noty;
+
+      ngx-net-crud -> ngx-rxjs;
+      ngx-net-crud -> ngx-events;
+      ngx-net-crud -> ngx-spinner;
+      ngx-net-crud -> ngx-model;
+
+      ngx-spinner -> ngx-logger;
+
+      ngx-reactive-table -> ngx-noty;
+   }
 #+END_SRC   
 
+
+* TODO Update Order 
+  - [ ] ngx-alert;       
+  - [ ] ngx-directives;  
+  - [ ] ngx-events;      
+  - [ ] ngx-gadgets;     
+  - [ ] ngx-i18n;        
+  - [ ] ngx-i18n-store;  
+  - [ ] ngx-logger;      
+  - [ ] ngx-spinner;     
+  - [ ] ngx-noty;        
+  - [ ] ngx-pipes;       
+  - [ ] ngx-rxjs;        
+  - [ ] ngx-img-loader;  
+  - [ ] ngx-wizard;      
+  - [ ] ngx-model;       
+  - [ ] ngx-reactive-table;
+  - [ ] ngx-mvc;         
+  - [ ] ngx-net-crud;    
