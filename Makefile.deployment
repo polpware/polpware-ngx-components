@@ -1,9 +1,5 @@
 # deployment
 
-# BuildDist := ./dist
-# BuildDoc := ./docs
-# DeployTarget := ./deployment/polpware-fe-mvc
-
 prepare-current:
 	@echo "Make sure that we are the master branch"
 	cd $(DeployTarget) && git checkout master && git pull
