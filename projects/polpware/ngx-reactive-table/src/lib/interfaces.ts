@@ -1,5 +1,5 @@
 import { TemplateRef } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { INgxNoty } from '@polpware/ngx-noty';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
 
@@ -137,7 +137,7 @@ export interface ITableWithOperationsBase<T extends IRowDataType> extends IReact
 
 export interface ISearchCapabiltyBuilder {
     // Search control input
-    searchControl: FormControl;
+    searchControl: UntypedFormControl;
 
     //
     // This property tracks if there is any keyword 

@@ -548,6 +548,5 @@
         }
       }
     }
-  },
-  "defaultProject": "ngx-components-app"
+  }
 }

@@ -1,5 +1,5 @@
 import { ElementRef, EventEmitter, Input, Output, ViewChild, Directive } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { ICollectionItem } from '@polpware/fe-data';
 import { INgxNoty } from '@polpware/ngx-noty';
 import { Subscription } from 'rxjs';
@@ -65,7 +65,7 @@ export abstract class DefListBaseComponent<T extends ICollectionItem> extends De
     // 
     public keywordInEffectState: boolean;
     // Search control input
-    public searchControl: FormControl;
+    public searchControl: UntypedFormControl;
 
     //
     // This property tracks if there is any keyword 
@@ -92,7 +92,7 @@ export abstract class DefListBaseComponent<T extends ICollectionItem> extends De
         super(listSettings);
         // By default, search is enabled
         this.searchEnabled = true;
-        this.searchControl = new FormControl('');
+        this.searchControl = new UntypedFormControl('');
     }
 
     // Compute the total number of records from the underlying mediator

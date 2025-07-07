@@ -1,4 +1,4 @@
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { INgxNoty } from '@polpware/ngx-noty';
 import { SelectionType } from '@swimlane/ngx-datatable';
 import { IRowDataType, ISearchCapabiltyBuilder, ITableDataChangeEvent, ITableWithOperationsBase, noopPromise } from '../interfaces';
@@ -67,7 +67,7 @@ export abstract class NgxDatatableLocalDataWithInlineSearch<T extends IRowDataTy
     abstract noty: INgxNoty;
 
     // Support for local filters
-    abstract searchControl: FormControl;
+    abstract searchControl: UntypedFormControl;
     anyFutureKeyword: string;
 
 
