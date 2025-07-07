@@ -1,7 +1,0 @@
-/*
- * Public API Surface of ngx-mvc
- */
-
-export * from './lib/ngx-mvc.service';
-export * from './lib/ngx-mvc.component';
-export * from './lib/ngx-mvc.module';
