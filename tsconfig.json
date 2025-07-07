@@ -20,55 +20,55 @@
         ],
         "paths": {
             "@polpware/ngx-mvc": [
-                "./dist/polpware/ngx-mvc"
+                "projects/polpware/ngx-mvc/src/public-api.ts"
             ],
             "@polpware/ngx-spinner": [
-                "./dist/polpware/ngx-spinner"
+                "projects/polpware/ngx-spinner/src/public-api.ts"
             ],
             "@polpware/ngx-noty": [
-                "./dist/polpware/ngx-noty"
+                "projects/polpware/ngx-noty/src/public-api.ts"
             ],
             "@polpware/ngx-events": [
-                "./dist/polpware/ngx-events"
+                "projects/polpware/ngx-events/src/public-api.ts"
             ],
             "@polpware/ngx-pipes": [
-                "./dist/polpware/ngx-pipes"
+                "projects/polpware/ngx-pipes/src/public-api.ts"
             ],
             "@polpware/ngx-i18n": [
-                "./dist/polpware/ngx-i18n"
+                "projects/polpware/ngx-i18n/src/public-api.ts"
             ],
             "@polpware/ngx-img-loader": [
-                "./dist/polpware/ngx-img-loader"
+                "projects/polpware/ngx-img-loader/src/public-api.ts"
             ],
             "@polpware/ngx-rxjs": [
-                "./dist/polpware/ngx-rxjs"
+                "projects/polpware/ngx-rxjs/src/public-api.ts"
             ],
             "@polpware/ngx-model": [
-                "./dist/polpware/ngx-model"
+                "projects/polpware/ngx-model/src/public-api.ts"
             ],
             "@polpware/ngx-net-crud": [
-                "./dist/polpware/ngx-net-crud"
+                "projects/polpware/ngx-net-crud/src/public-api.ts"
             ],
             "@polpware/ngx-directives": [
-                "./dist/polpware/ngx-directives"
+                "projects/polpware/ngx-directive/src/public-api.ts"
             ],
             "@polpware/ngx-logger": [
-                "./dist/polpware/ngx-logger"
+                "projects/polpware/ngx-logger/src/public-api.ts"
             ],
             "@polpware/ngx-wizard": [
-                "./dist/polpware/ngx-wizard"
+                "projects/polpware/ngx-wizard/src/public-api.ts"
             ],
             "@polpware/ngx-reactive-table": [
-                "./dist/polpware/ngx-reactive-table"
+                "projects/polpware/ngx-reactive-table/src/public-api.ts"
             ],
             "@polpware/ngx-gadgets": [
-                "./dist/polpware/ngx-gadgets"
+                "projects/polpware/ngx-gadgets/src/public-api.ts"
             ],
             "@polpware/ngx-alert": [
-                "./dist/polpware/ngx-alert"
+                "projects/polpware/ngx-alert/src/public-api.ts"
             ],
             "@polpware/ngx-i18n-store": [
-                "./dist/polpware/ngx-i18n-store"
+                "projects/polpware/ngx-i18n-store/src/public-api.ts"
             ],
             "jquery": [
                 "./node_modules/@polpware/fe-dependencies/dummy.js"
