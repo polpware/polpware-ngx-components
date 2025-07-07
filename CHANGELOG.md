@@ -1,3 +1,284 @@
+## 14.0.0 (July 07, 2025)
+  - Update package.json in projects
+  - Install packages
+  - Update custom packages
+  - Update packages for Angular 14
+  - Update to Angular 14
+  - Fixed packages
+  - Update toolchain
+  - Add todo
+  - Dependency
+  - dependency
+  - Published ngx-mvc
+  - Attempted to fix some bugs related with value semantics
+  - Update submodules
+  - Visible has to be public
+  - Improve ngx-wizard: Disabling the use of visible. Fixing the use of prevStep
+  - Updated dep
+  - Bumped the version of the host app
+  - Bumped version of the ngx reactive table
+  - Added the test for reactive table
+  - Fix the host app: cannot start the host app
+  - Extend ngx-spinner
+  - k
+  - Bump version
+  - New pipes for triming the end/start of a string
+  - Fix the interface of spinner
+  - New feature for spinner provider
+  - Fix the bug on the spinner placeholder behavior
+  - Provide a placeholder service in spinner
+  - Update api
+  - Update ngx-spinner to remove the dependency on ngx-spinner
+  - Fix an issue on using ngx-i18n
+  - k
+  - Style for language switch
+  - k
+  - Fix broken style for language switch (by default bootstrap 5)
+  - Publish ngx-wizard
+  - Bump the version of ngx-wizard
+  - Publish ngx-reactive-table
+  - Fix a bug of ngx-reactive-table
+  - Bump the version of reactive-table
+  - Publish ngx-pipes
+  - Fix test for ngx-pipes
+  - Bump the version of ngx-pipes
+  - Publish ngx-net-crud
+  - Publish ngx-spinner
+  - Fix the test for ngx-spinner
+  - Bump the version of ngx-spinner
+  - Publish ngx-rxjs
+  - Fix the test for ngx-rxjs
+  - Clean up
+  - Remove unnecessary packages
+  - bump the version of ngx-rxjs
+  - Install missing packages
+  - Fix the test for ngx-net-crud
+  - Bump the version of ngx-net-crud
+  - Publish ngx-mvc
+  - Fix the test for ngx-mvc
+  - Bump the version of ngx-mvc
+  - Publish ngx-noty
+  - Fix the test for ngx-noty
+  - Bump the version of ngx-noty
+  - Publish ngx-model
+  - Fix the test for ngx-model
+  - Bump the version of ngx-model
+  - Publish ngx-logger
+  - Bump ngx-logger version
+  - Publish ngx-img-loader
+  - Bump image loader version
+  - k
+  - Fix ngx-i18n
+  - Fix ngx-i18n tests
+  - Bump the version of ngx-18n
+  - k
+  - Merge remote-tracking branch 'origin/master' into ngx13
+  - missed file
+  - Bump the version of ngx-i18n-store
+  - Publish ngx-gadgets
+  - Bump the version of ngx-gadgets
+  - k
+  - Fix the test file for ngx-events
+  - Bump ngx-events
+  - k
+  - Fix tests for ngx-directives
+  - Bump ngx-directives
+  - makefile
+  - Bump the version for ngx-alert
+  - Toolchain
+  - Update packages
+  - Update packages
+  - Add back packages
+  - Upgrade to Angular 13
+  - Upgrade to Angular 12
+  - Upgrade to Angular 11
+  - Upgrade to angular 10
+  - k
+  - yarn files
+  - Switch to yarn v3
+  - Remove some dependencies to prepare for upgrading
+  - k
+  - Minor
+  - k
+  - Update i18n to allow for inheritance
+  - k
+  - Fix a bug for hyperTrans
+  - k
+  - Submodule
+  - Submodule added
+  - Script
+  - Improve translator
+  - Introduce i18n store
+  - i18n store
+  - k
+  - Upgrade ngx-i18n
+  - Interfaces
+  - Default translator
+  - k
+  - submodule
+  - Tool script
+  - Script for building ngx-alert
+  - New library: ngx-alert
+  - k
+  - bump version
+  - Decouple search from table in ngx reactive table
+  - k
+  - Introduce some common interface
+  - k
+  - Bump version
+  - Extend html input type
+  - k
+  - Fix bugs on inline editing
+  - Fix a bug
+  - k
+  - Fix a bug: Some select event may trigger onSelect in the table
+  - k
+  - Enhance reactive table
+  - k
+  - Fix a bug on selected; use value semantics
+  - k
+  - Fix a bug on wizard
+  - Fix dependencies
+  - k
+  - minor
+  - k
+  - Minor
+  - k
+  - fix bugs
+  - search
+  - Extend reactive table with filters
+  - k
+  - Bump reactive table version
+  - Generalize the way of publishing changes in reactive table
+  - k
+  - Extend table with noty
+  - k
+  - Extend navigator with prevStep
+  - k
+  - Bump reactive
+  - Extend reactive table with the capability of emiting the changes to outside
+  - k
+  - Fix potential bug
+  - k
+  - Fix bugs
+  - k
+  - Fix bugs
+  - k
+  - Fix select type
+  - k
+  - Fix selection Type
+  - k
+  - Update package
+  - Update public api
+  - table operations
+  - k
+  - k
+  - Attempt to fix spinner
+  - k
+  - k
+  - Possible fix bugs
+  - k
+  - Fix spinner
+  - k
+  - Fix spinner bugs
+  - k
+  - Refine spinner
+  - k
+  - Extend spinner with async method
+  - k
+  - submodule for gadgets
+  - Fix references
+  - fix bugs
+  - Fix public api
+  - Build for ngx-gadgets
+  - Introduce ngx-gadgets
+  - Introduce fontawesome
+  - k
+  - Update package
+  - Extend mvc with def-list-base
+  - k
+  - deployment
+  - ngx reactive table
+  - Introduce ngx-datatable
+  - Introduce ngx-reactive table
+  - k
+  - Bump version of ngx-directive
+  - Extend rest windows height to fix possible use on modal
+  - k
+  - Bump ngx-spinner
+  - Replace logger impl with logger provider
+  - k
+  - New feature in ngx-logger: logger provider
+  - k
+  - bump version
+  - Fix a bug on spinner
+  - Bump spinner
+  - Introduce logger in spinner
+  - Published spinner
+  - Bump version
+  - Expose service
+  - Generalize spinner service impl
+  - k
+  - packages
+  - k
+  - Bump ngx-model
+  - Redeisgn ngx-noty to not depend on ngx-toastr
+  - k
+  - Bump ngx-wizard version
+  - Fix a bug on next step
+  - k
+  - Deployment for ngx-wizard
+  - ngx wizard script
+  - wizard impl
+  - Introduce ngx-wizard
+  - k
+  - Update ngx-mvc version
+  - Fix ngx-mvc dependencies
+  - k
+  - Turn the ngx-logger impl into a non-root provider
+  - Set up deployement git repo for ngx-logger
+  - Set up deploy script for ngx-logger
+  - Introduce an generic logger
+  - k
+  - Fix minor bug on rest-window-height
+  - k
+  - Improve rest window height
+  - CI/CD
+  - Submodule added
+  - k
+  - Rest window height directive
+  - Clean up
+  - New lib for ngx-directives
+  - k
+  - Bump spinner version
+  - Clean up
+  - Clean up spinner
+  - k
+  - Fix a bug on rxjs
+  - k
+  - Bump rxjs version
+  - k
+  - Bump spinner version
+  - Fix a bug: A named spinner was not turned off.
+  - k
+  - Bump spinner
+  - Fix a bug on spinner: We could not get the current state of the spinner
+  - Bump ngx-mvc to 9.0
+  - k
+  - bump ngx-spinner version to 9.0
+  - Merge branch 'master' of https://bitbucket.org/polpware/polpware-ngx-components into master
+  - Missed file
+  - k
+  - Bump ngx-events to 9.0.1
+  - Change the service to be injecteable with root, to save any configuration
+  - k
+  - New publish
+  - Bump ng-event version
+  - k
+  - Fix bugs on building pipes
+  - safe dom pipe
+  - Bump version for ngx-pipe
+
 ## 9.0.0 (September 10, 2020)
 
 
