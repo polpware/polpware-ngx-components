@@ -1,11 +1,11 @@
-{
+﻿{
     "name": "@polpware/ngx-gadgets",
     "version": "14.0.0",
     "peerDependencies": {
-        "@angular/common": "^14.0.0",
-        "@angular/core": "^14.0.0",
+        "@angular/common": "^15.0.0",
+        "@angular/core": "^15.0.0",
         "@angular/forms": "^13.0.0",
-        "@fortawesome/angular-fontawesome": "~0.11.x",
+        "@fortawesome/angular-fontawesome": "~0.12.x",
         "@fortawesome/fontawesome-svg-core": "~6.7.2",
         "@fortawesome/free-regular-svg-icons": "~6.7.2",
         "@fortawesome/free-solid-svg-icons": "~6.7.2"

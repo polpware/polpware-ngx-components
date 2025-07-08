@@ -1,17 +1,17 @@
-{
+﻿{
     "name": "@polpware/ngx-net-crud",
     "version": "14.0.0",
     "dependencies": {
         "tslib": "^2.0.0"
     },
     "peerDependencies": {
-        "@angular/common": "^14.0.0",
-        "@angular/core": "^14.0.0",
+        "@angular/common": "^15.0.0",
+        "@angular/core": "^15.0.0",
         "@polpware/fe-data": "^13.0.0",      
-        "@polpware/fe-utilities": "^14.0.0",
-        "@polpware/ngx-rxjs": "^14.0.0",
-        "@polpware/ngx-events": "^14.0.0",
-        "@polpware/ngx-spinner": "^14.0.0",
-        "@polpware/ngx-model": "^14.0.0"                        
+        "@polpware/fe-utilities": "^15.0.0",
+        "@polpware/ngx-rxjs": "^15.0.0",
+        "@polpware/ngx-events": "^15.0.0",
+        "@polpware/ngx-spinner": "^15.0.0",
+        "@polpware/ngx-model": "^15.0.0"                        
     }
 }
