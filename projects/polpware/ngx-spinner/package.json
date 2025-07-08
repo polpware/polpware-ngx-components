@@ -5,8 +5,8 @@
       "tslib": "^2.0.0"
     },
     "peerDependencies": {
-        "@angular/common": "^15.0.0",
-        "@angular/core": "^15.0.0",
-        "@polpware/ngx-logger": "^15.0.0"
+        "@angular/common": "^16.0.0",
+        "@angular/core": "^16.0.0",
+        "@polpware/ngx-logger": "^16.0.0"
     }
 }
