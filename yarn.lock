@@ -1993,15 +1993,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fortawesome/angular-fontawesome@npm:~0.11.x":
-  version: 0.11.1
-  resolution: "@fortawesome/angular-fontawesome@npm:0.11.1"
+"@fortawesome/angular-fontawesome@npm:~0.12.x":
+  version: 0.12.1
+  resolution: "@fortawesome/angular-fontawesome@npm:0.12.1"
   dependencies:
-    tslib: ^2.4.0
+    tslib: ^2.4.1
   peerDependencies:
-    "@angular/core": ^14.0.0
+    "@angular/core": ^15.0.0
     "@fortawesome/fontawesome-svg-core": ~1.2.27 || ~1.3.0-beta2 || ^6.1.0
-  checksum: d127b1660a1357401679030dc5be3dbf4fa3f32e35735ced3784584c67ce9bfedce59027508b428eeb4388382d4472e42356ee88c78a8c964d055b6be3868c5f
+  checksum: 45417d35af9c35c11700fa7fcb9e0c3d3f4c772fd0ac7511b0512856c8adf9f65f9aeec1113464a2181d6b59f13f379da27cbca346e90c854a7075bfa9d2eb67
   languageName: node
   linkType: hard
 
@@ -2173,27 +2173,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ngrx/store-devtools@npm:^14.0.0":
-  version: 14.3.3
-  resolution: "@ngrx/store-devtools@npm:14.3.3"
+"@ngrx/store-devtools@npm:^15.0.0":
+  version: 15.4.0
+  resolution: "@ngrx/store-devtools@npm:15.4.0"
   dependencies:
     tslib: ^2.0.0
   peerDependencies:
-    "@ngrx/store": 14.3.3
+    "@ngrx/store": 15.4.0
     rxjs: ^6.5.3 || ^7.5.0
-  checksum: 0cceab4e8ae33be45af64a0092f124ed67749160589a81086bf3ffae1ac7b49927f23bf77a0b2b6a33bc3ab3a8d6bc9d8f7dca90e5cc8faefa051e8c7329884a
+  checksum: cce09394386de064a7c2bfd02792b38888da231567f4ff4584cc0920a33f2a6b3055db6ea543b78b1113ff844e628976dc8f92d90fdfcb22fcf2839dfbc1585d
   languageName: node
   linkType: hard
 
-"@ngrx/store@npm:^14.0.0":
-  version: 14.3.3
-  resolution: "@ngrx/store@npm:14.3.3"
+"@ngrx/store@npm:^15.0.0":
+  version: 15.4.0
+  resolution: "@ngrx/store@npm:15.4.0"
   dependencies:
     tslib: ^2.0.0
   peerDependencies:
-    "@angular/core": ^14.0.0
+    "@angular/core": ^15.0.0
     rxjs: ^6.5.3 || ^7.5.0
-  checksum: 0920d753896b90630a979f0e25adfd412f7105ef3e8665711939199dfae37d6436a0805deca43d03db454085027ebe1e69892c157865cc332526f1b181881a25
+  checksum: 444ab9c3da0f69fda6c09a92d50de5b828b3dce221abb4167aecbac3a120102ccbd64d3060c173b0db21b29632b850646a4d9d977a15c65d45a244f2352b3c5e
   languageName: node
   linkType: hard
 
@@ -2494,20 +2494,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx14":
-  version: 14.0.0
-  resolution: "@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#commit=429f43947b54ecf10e8868577afbe87f44219631"
+"@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx15":
+  version: 15.0.0
+  resolution: "@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#commit=14430f239edec8ba0e9bcf15605d26b15497fbde"
   dependencies:
     tslib: ^2.0.0
   peerDependencies:
-    "@angular/common": ^13.0.0
-    "@angular/core": ^13.0.0
-    "@ngrx/store": ^14.0.0
-    "@ngrx/store-devtools": ^14.0.0
+    "@angular/common": ^15.0.0
+    "@angular/core": ^15.0.0
+    "@ngrx/store": ^15.0.0
+    "@ngrx/store-devtools": ^15.0.0
     "@polpware/fe-dependencies": ^1.6.0
-    "@polpware/fe-utilities": ^14.0.0
+    "@polpware/fe-utilities": ^15.0.0
     polpware-tinymce-tailor: ^4.7.0
-  checksum: a2e61cd7c5b9e6a6c60221184c9e1c39bee7d24273b61259eb1ad7dd31ced8e3d6fbd8bb9e96fbda2b77a5865c5ebb49da5868232a84577fb938a6a34abd7b2b
+  checksum: 2b2538832827c1b10da86c5e9cf97e262ecf1388ae06aab3fb1f9b92943cee4c4e848754cb6ce980aca8453c3789a68418d9dea173d82e1b5518e393b0fdf75f
   languageName: node
   linkType: hard
 
@@ -2532,7 +2532,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@polpware/fe-mvc@https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx14":
+"@polpware/fe-mvc@https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx15":
   version: 15.0.0
   resolution: "@polpware/fe-mvc@https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#commit=630f6cc16b6f81838e512b6987f521983717896f"
   dependencies:
@@ -2545,16 +2545,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@polpware/fe-utilities@https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx14":
-  version: 14.0.0
-  resolution: "@polpware/fe-utilities@https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#commit=ff83dcdd34442702bb44a1145a5a86325750d2eb"
+"@polpware/fe-utilities@https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx15":
+  version: 15.0.0
+  resolution: "@polpware/fe-utilities@https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#commit=fb158115f1b821082ab66a61f90b2182bd95f097"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/common": ^14.0.0
-    "@angular/core": ^14.0.0
+    "@angular/common": ^15.0.0
+    "@angular/core": ^15.0.0
     moment: ^2.0.0
-  checksum: ed285ffa51a2b9944a837a8aa68c7ff8a318ebb51f3115da937f8c3b10d232bd155f05274050abc3bb31c6fd42c25e70eafdc4d25207d109e32d90c10fc6918b
+  checksum: 73e32623be135a7b3f156da56429341c58748f09a637f668aa9b10323907d54c9d9e2183b09daf8b64319dfa4addaf53df54a65ee3b897715993952a4c086d52
   languageName: node
   linkType: hard
 
@@ -2574,16 +2574,16 @@ __metadata:
     "@angular/platform-browser": ^15.2.10
     "@angular/platform-browser-dynamic": ^15.2.10
     "@angular/router": ^15.2.10
-    "@fortawesome/angular-fontawesome": ~0.11.x
+    "@fortawesome/angular-fontawesome": ~0.12.x
     "@fortawesome/fontawesome-svg-core": ~6.7.2
     "@fortawesome/free-regular-svg-icons": ~6.7.2
     "@fortawesome/free-solid-svg-icons": ~6.7.2
-    "@ngrx/store": ^14.0.0
-    "@ngrx/store-devtools": ^14.0.0
-    "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx14"
+    "@ngrx/store": ^15.0.0
+    "@ngrx/store-devtools": ^15.0.0
+    "@polpware/fe-data": "https://github.com/polpware-frontend-modules/polpware-fe-data.git#ngx15"
     "@polpware/fe-dependencies": "https://github.com/polpware-frontend-modules/polpware-fe-dependencies.git"
-    "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx14"
-    "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx14"
+    "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx15"
+    "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx15"
     "@swimlane/ngx-datatable": ^20.1.0
     "@types/jasmine": ~5.1.8
     "@types/node": ^12.11.1
@@ -2603,8 +2603,8 @@ __metadata:
     karma-jasmine-html-reporter: ~2.1.0
     moment: ^2.29.3
     ng-packagr: ^15.2.2
-    ngx-spinner: ^14.0.0
-    ngx-toastr: ^15.0.0
+    ngx-spinner: ^15.0.1
+    ngx-toastr: ^16.0.0
     polpware-tinymce-tailor: "https://github.com/polpware-frontend-modules/polpware-tinymce-tailor.git"
     protractor: ~7.0.0
     rxjs: ^6.6.3
@@ -8724,28 +8724,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ngx-spinner@npm:^14.0.0":
-  version: 14.0.0
-  resolution: "ngx-spinner@npm:14.0.0"
+"ngx-spinner@npm:^15.0.1":
+  version: 15.0.1
+  resolution: "ngx-spinner@npm:15.0.1"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
-    "@angular/common": ^14.0.0
-    "@angular/core": ^14.0.0
-  checksum: a173f5dc9741b1e849d7724f3aeb67a4a93d8f88147b128015c68a6071b98aefe0adbf0d2d2ad11433a99f14a83ed46327f828dca8f4fc6a2aecdcba057beef2
+    "@angular/common": ^15.0.0
+    "@angular/core": ^15.0.0
+  checksum: bbae4e257e870bb3d8a906e51272a1ea125509c1796bbdda625bb712e03acf960319060c728a6d90c9ef9ac343b0958bcfc749716f6b8206b42ec17ebe80db1f
   languageName: node
   linkType: hard
 
-"ngx-toastr@npm:^15.0.0":
-  version: 15.2.2
-  resolution: "ngx-toastr@npm:15.2.2"
+"ngx-toastr@npm:^16.0.0":
+  version: 16.2.0
+  resolution: "ngx-toastr@npm:16.2.0"
   dependencies:
     tslib: ^2.3.0
   peerDependencies:
     "@angular/common": ">=14.0.0-0"
     "@angular/core": ">=14.0.0-0"
     "@angular/platform-browser": ">=14.0.0-0"
-  checksum: f691d54f436cdd5cc10a1da2e162fcd0ea0e424f986bc395965018bc7c6977c652ea679d509a74e80fa48a9ab789cc5a23403ed586b453ca7f7f176a9baeda49
+  checksum: 3ba49f91cc6481fcc8b14e81aac5ea75a827e880f3e3beb5f494c41832a91e610bee5a0112475527cd336c3ea83c0bc5711d29fca4db363d38f2930af8d5fedd
   languageName: node
   linkType: hard
 
@@ -11492,7 +11492,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tslib@npm:^2.0.0, tslib@npm:^2.1.0, tslib@npm:^2.3.0, tslib@npm:^2.4.0":
+"tslib@npm:^2.0.0, tslib@npm:^2.1.0, tslib@npm:^2.3.0, tslib@npm:^2.4.1":
   version: 2.8.1
   resolution: "tslib@npm:2.8.1"
   checksum: e4aba30e632b8c8902b47587fd13345e2827fa639e7c3121074d5ee0880723282411a8838f830b55100cbe4517672f84a2472667d355b81e8af165a55dc6203a
