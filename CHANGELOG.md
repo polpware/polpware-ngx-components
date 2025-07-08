@@ -1,3 +1,13 @@
+## 16.0.0 (July 08, 2025)
+  - Install libs
+  - Update custom libs
+  - Update dependencies for Angular 16
+  - Update to Angular 16
+  - Publish version 15
+  - Prepare scripts
+  - Fix tests
+  - Bump version
+
 ## 15.0.0 (July 08, 2025)
   - Install libs
   - Fix custom libs
