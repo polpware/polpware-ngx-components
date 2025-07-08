@@ -1,3 +1,32 @@
+## 15.0.0 (July 08, 2025)
+  - Install libs
+  - Fix custom libs
+  - Fix file formats
+  - Update dependencies for Angular 15
+  - Update for Angular 15
+  - Publish Version 14
+  - Deploy tool
+  - Publish ngx-directives Version 14
+  - Publish ngx-alert Version 14
+  - fix file formats
+  - k
+  - update order
+  - Fix settings
+  - Fix settings
+  - Fix the paths in TypeScript settings for different scenarios
+  - Fix library entry files
+  - Rename public_api for conventions
+  - Rename public_api for convention
+  - Simplify toolchain
+  - Improve toolchain
+  - Fixed test
+  - Updated packages
+  - Dependency
+  - Update deployment script
+  - Bump to Version 14
+  - Update toolchain
+  - Update toolchain
+
 ## 14.0.0 (July 07, 2025)
   - Update package.json in projects
   - Install packages
