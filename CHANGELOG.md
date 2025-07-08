@@ -1,3 +1,12 @@
+## 17.0.0 (July 08, 2025)
+  - Install libs
+  - Update custom libs
+  - Update dependencies for Angular 17
+  - Update to Angular 17
+  - Publish Version 16
+  - Prepare sctipts
+  - Bump to Version 16
+
 ## 16.0.0 (July 08, 2025)
   - Install libs
   - Update custom libs
