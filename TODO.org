@@ -25,20 +25,20 @@
   - [ ] make push
   
 * TODO Update Order 
-  - [ ] ngx-alert;       
-  - [ ] ngx-directives;  
-  - [ ] ngx-events;      
-  - [ ] ngx-gadgets;     
-  - [ ] ngx-i18n;        
-  - [ ] ngx-i18n-store;  
-  - [ ] ngx-logger;      
-  - [ ] ngx-spinner;     
-  - [ ] ngx-noty;        
-  - [ ] ngx-pipes;       
-  - [ ] ngx-rxjs;        
-  - [ ] ngx-img-loader;  
-  - [ ] ngx-wizard;      
-  - [ ] ngx-model;       
-  - [ ] ngx-reactive-table;
-  - [ ] ngx-mvc;         
-  - [ ] ngx-net-crud;    
+  - [ ] ngx-alert       
+  - [ ] ngx-directives  
+  - [ ] ngx-events      
+  - [ ] ngx-gadgets     
+  - [ ] ngx-i18n        
+  - [ ] ngx-i18n-store  
+  - [ ] ngx-logger      
+  - [ ] ngx-spinner     
+  - [ ] ngx-noty        
+  - [ ] ngx-pipes       
+  - [ ] ngx-rxjs        
+  - [ ] ngx-img-loader  
+  - [ ] ngx-wizard      
+  - [ ] ngx-model       
+  - [ ] ngx-reactive-table
+  - [ ] ngx-mvc         
+  - [ ] ngx-net-crud    
