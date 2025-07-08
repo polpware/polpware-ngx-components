@@ -5,13 +5,13 @@
         "tslib": "^2.0.0"
     },
     "peerDependencies": {
-        "@angular/common": "^16.0.0",
-        "@angular/core": "^16.0.0",
+        "@angular/common": "^17.0.0",
+        "@angular/core": "^17.0.0",
         "@polpware/fe-data": "^13.0.0",      
-        "@polpware/fe-utilities": "^16.0.0",
-        "@polpware/ngx-rxjs": "^16.0.0",
-        "@polpware/ngx-events": "^16.0.0",
-        "@polpware/ngx-spinner": "^16.0.0",
-        "@polpware/ngx-model": "^16.0.0"                        
+        "@polpware/fe-utilities": "^17.0.0",
+        "@polpware/ngx-rxjs": "^17.0.0",
+        "@polpware/ngx-events": "^17.0.0",
+        "@polpware/ngx-spinner": "^17.0.0",
+        "@polpware/ngx-model": "^17.0.0"                        
     }
 }

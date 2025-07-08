@@ -2,10 +2,10 @@
     "name": "@polpware/ngx-reactive-table",
     "version": "16.0.0",
     "peerDependencies": {
-        "@angular/common": "^16.0.0",
-        "@angular/core": "^16.0.0",
+        "@angular/common": "^17.0.0",
+        "@angular/core": "^17.0.0",
         "@swimlane/ngx-datatable": "^20.1.0",
-        "@polpware/ngx-noty": "^16.0.0"        
+        "@polpware/ngx-noty": "^17.0.0"        
     },
     "dependencies": {
       "tslib": "^2.0.0"
