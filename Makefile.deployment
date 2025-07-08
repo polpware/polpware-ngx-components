@@ -26,6 +26,12 @@ prepare-ngx16:
 	(git checkout ngx16 || (git checkout -b ngx16 && git push -u origin ngx16)) && \
 	git pull
 
+prepare-ngx17:
+	@echo "--> Ensuring branch 'ngx17' exists and is tracking the remote..."
+	cd $(DeployTarget) && \
+	(git checkout ngx17 || (git checkout -b ngx17 && git push -u origin ngx17)) && \
+	git pull
+
 test:
 	@echo "Test ..."
 	ng test $(BuildTarget)
