@@ -1,3 +1,29 @@
+## 14.0.1 (July 13, 2025)
+  - Fix deps
+  - Publish Version 14 for ngx-alert
+  - Publish Version 14
+  - Deploy tool
+  - Publish ngx-directives Version 14
+  - Publish ngx-alert Version 14
+  - fix file formats
+  - k
+  - update order
+  - Fix settings
+  - Fix settings
+  - Fix the paths in TypeScript settings for different scenarios
+  - Fix library entry files
+  - Rename public_api for conventions
+  - Rename public_api for convention
+  - Simplify toolchain
+  - Improve toolchain
+  - Fixed test
+  - Updated packages
+  - Dependency
+  - Update deployment script
+  - Bump to Version 14
+  - Update toolchain
+  - Update toolchain
+
 ## 14.0.0 (July 07, 2025)
   - Update package.json in projects
   - Install packages
