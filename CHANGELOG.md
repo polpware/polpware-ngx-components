@@ -1,3 +1,8 @@
+## 17.0.1 (July 14, 2025)
+  - Publish Version 17
+  - Prepare scripts
+  - Bump to Version 17
+
 ## 17.0.0 (July 08, 2025)
   - Install libs
   - Update custom libs
