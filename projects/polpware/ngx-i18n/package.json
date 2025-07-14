@@ -1,10 +1,10 @@
 {
     "name": "@polpware/ngx-i18n",
-    "version": "17.0.0",
+    "version": "17.0.1",
     "dependencies": {
       "tslib": "^2.0.0"
-      
-    },    
+
+    },
     "peerDependencies": {
         "@angular/common": "^17.0.0",
         "@angular/core": "^17.0.0"

@@ -17,6 +17,7 @@ function bump() {
 // bump versions on package/bower/manifest
     return src([
         './package.json',
+'./projects/polpware/ngx-alert/package.json',        
 './projects/polpware/ngx-directives/package.json',
 './projects/polpware/ngx-events/package.json',
 './projects/polpware/ngx-gadgets/package.json',
