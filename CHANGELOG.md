@@ -1,3 +1,9 @@
+## 16.0.1 (July 14, 2025)
+  - Fix deps
+  - Publish Version 16
+  - Prepare sctipts
+  - Bump to Version 16
+
 ## 16.0.0 (July 08, 2025)
   - Install libs
   - Update custom libs
