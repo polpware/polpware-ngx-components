@@ -1,3 +1,10 @@
+## 15.0.1 (July 14, 2025)
+  - Fix deps
+  - Publish version 15
+  - Prepare scripts
+  - Fix tests
+  - Bump version
+
 ## 15.0.0 (July 08, 2025)
   - Install libs
   - Fix custom libs
