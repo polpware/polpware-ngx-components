@@ -1,6 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'shortenFullpath' })
+@Pipe({
+    name: 'shortenFullpath',
+    standalone: false
+})
 export class ShortenFullpathPipe implements PipeTransform {
 
     private shortJustName(value: string, left: number, right: number): string {

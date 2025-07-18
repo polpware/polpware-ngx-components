@@ -16,7 +16,8 @@ function findAncestorByClass(el, cls: string) {
  * 
  */
 @Directive({
-    selector: '[polpRestWindowHeight]'
+    selector: '[polpRestWindowHeight]',
+    standalone: false
 })
 export class RestWindowHeightDirective implements AfterViewInit {
 

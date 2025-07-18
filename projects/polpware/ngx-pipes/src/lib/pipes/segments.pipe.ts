@@ -8,7 +8,10 @@ import { Pipe, PipeTransform } from '@angular/core';
  *   {{ '\test\tt' |  segments:'\\' }}
  *   formats to: ['test', 'tt']
 */
-@Pipe({ name: 'segments' })
+@Pipe({
+    name: 'segments',
+    standalone: false
+})
 export class SegmentsPipe implements PipeTransform {
 
     transform(path: string, separator: string = '\\'): Array<{ value: string, id: number, lastId: number }> {

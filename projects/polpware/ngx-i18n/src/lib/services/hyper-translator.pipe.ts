@@ -6,6 +6,8 @@ import { NgxTranslatorImplService } from './ngx-translator-impl.service';
 @Pipe({
     name: 'hyperTrans',
     pure: false // required to update the value when the promise is resolved
+    ,
+    standalone: false
 })
 export class HyperTranslatePipe extends HyperTranslatePipeBase {
 

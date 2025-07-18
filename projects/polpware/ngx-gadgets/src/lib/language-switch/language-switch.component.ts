@@ -4,7 +4,8 @@ import { faGlobe } from '@fortawesome/free-solid-svg-icons';
 @Component({
     selector: 'polp-gadget-language-switch',
     templateUrl: './language-switch.component.html',
-    styleUrls: ['./language-switch.component.scss']
+    styleUrls: ['./language-switch.component.scss'],
+    standalone: false
 })
 export class LanguageSwitchComponent implements OnInit, OnChanges {
 

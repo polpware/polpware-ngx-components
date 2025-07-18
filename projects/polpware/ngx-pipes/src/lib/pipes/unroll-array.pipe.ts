@@ -10,7 +10,10 @@ interface IUnrollResult {
     last: any;
 }
 
-@Pipe({ name: 'unrollArray' })
+@Pipe({
+    name: 'unrollArray',
+    standalone: false
+})
 export class UnrollArrayPipe implements PipeTransform {
 
     transform(value: Array<any>): IUnrollResult {

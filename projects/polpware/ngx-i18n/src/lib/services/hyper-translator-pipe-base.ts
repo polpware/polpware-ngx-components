@@ -5,7 +5,8 @@ import { equals, isDefined } from './utils';
 
 // TODO: Add Angular decorator.
 @Pipe({
-    name: "hyperTransBase"
+    name: "hyperTransBase",
+    standalone: false
 })
 export abstract class HyperTranslatePipeBase implements PipeTransform, OnDestroy {
     value: string = '';

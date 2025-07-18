@@ -1,6 +1,9 @@
 import { PipeTransform, Pipe } from '@angular/core';
 
-@Pipe({ name: 'unzipObject' })
+@Pipe({
+    name: 'unzipObject',
+    standalone: false
+})
 export class UnzipObjectPipe implements PipeTransform {
     transform(value: Object, ...args: string[]): any[] {
         const keys = [];

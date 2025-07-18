@@ -1,6 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'parentDir' })
+@Pipe({
+    name: 'parentDir',
+    standalone: false
+})
 export class ParentDirPipe implements PipeTransform {
 
     // Remove the last part of a path.

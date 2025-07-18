@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'trimEnd'
+    name: 'trimEnd',
+    standalone: false
 })
 export class TrimEndPipe implements PipeTransform {
 

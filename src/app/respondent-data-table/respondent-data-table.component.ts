@@ -46,7 +46,8 @@ async function createNewRecordAsync(input?: any) {
 @Component({
     selector: 'app-respondent-data-table',
     templateUrl: './respondent-data-table.component.html',
-    styleUrls: ['./respondent-data-table.component.css']
+    styleUrls: ['./respondent-data-table.component.css'],
+    standalone: false
 })
 @supportOperationsDecorator
 export class RespondentDataTableComponent extends NgxDatatableExternalDataWithOperations<IFlattenSubmissionData>
