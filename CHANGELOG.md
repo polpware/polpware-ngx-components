@@ -1,3 +1,14 @@
+## 18.0.0 (July 18, 2025)
+  - Configure eslint by removing tslint
+  - Install libs
+  - Update custom libs
+  - Update deps
+  - Update to Angular 18
+  - k
+  - Update toolchain
+  - Publish Version 17.0.1
+  - Bump to Version 17.0.1
+
 ## 17.0.1 (July 14, 2025)
   - Publish Version 17
   - Prepare scripts
