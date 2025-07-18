@@ -2,10 +2,10 @@
     "name": "@polpware/ngx-i18n-store",
     "version": "18.0.0",
     "peerDependencies": {
-        "@angular/common": "^18.0.0",
-        "@angular/core": "^18.0.0",
-        "@polpware/fe-data": "^18.0.0",
-        "@polpware/fe-utilities": "^18.0.0"
+        "@angular/common": "^19.0.0",
+        "@angular/core": "^19.0.0",
+        "@polpware/fe-data": "^19.0.0",
+        "@polpware/fe-utilities": "^19.0.0"
     },
     "dependencies": {
       "tslib": "^2.0.0"

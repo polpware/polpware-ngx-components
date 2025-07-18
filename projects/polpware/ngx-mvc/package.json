@@ -5,9 +5,9 @@
       "tslib": "^2.0.0"
     },
     "peerDependencies": {
-        "@angular/common": "^18.0.0",
-        "@angular/core": "^18.0.0",
-        "@polpware/fe-mvc": "^18.0.0",
-        "@polpware/ngx-noty": "^18.0.0"
+        "@angular/common": "^19.0.0",
+        "@angular/core": "^19.0.0",
+        "@polpware/fe-mvc": "^19.0.0",
+        "@polpware/ngx-noty": "^19.0.0"
     }
 }
