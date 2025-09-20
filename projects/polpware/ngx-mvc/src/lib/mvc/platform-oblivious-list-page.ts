@@ -15,8 +15,6 @@
 
 // By default, we do not listen to any change ..
 
-import * as hInterface from '@polpware/fe-dependencies';
-
 import { IViewInstance } from '@polpware/fe-mvc';
 
 import { IListMediatorPublic } from '@polpware/fe-mvc';
@@ -27,8 +25,6 @@ import {
     IRefreshingIndicator,
     ILoadingMoreIndicator
 } from '../interfaces/indicators.interface';
-
-const _ = hInterface.underscore;
 
 export abstract class PlatformObliviousListPage
     implements IMediatorCompatiblePage,

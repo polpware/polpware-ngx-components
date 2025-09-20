@@ -1,9 +1,9 @@
-import * as dependencies from '@polpware/fe-dependencies';
+import { legacyLibs } from '@polpware/amd-bridge';
 import { pushArray } from '@polpware/fe-utilities';
 
 import { IViewInstance } from '@polpware/fe-mvc';
 
-const _ = dependencies.underscore;
+const _ = legacyLibs._;
 const noop = _.noop;
 
 export function adaptAngularToController(context): IViewInstance {
