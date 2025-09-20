@@ -1,3 +1,10 @@
+## 19.1.0 (September 20, 2025)
+  - Replace the use of AMD modules with the use of their corresponding ES Modules
+  - Install packages
+  - Switch to ESModules
+  - Publish Version 19
+  - Bump to Version 19
+
 ## 19.0.0 (July 18, 2025)
   - Install libs
   - Update custom libs
