@@ -25,11 +25,11 @@
         "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx19",
         "@polpware/tinymce-tailor": "https://github.com/polpware-frontend-modules/polpware-tinymce-util.git#esm",
         "@swimlane/ngx-datatable": "^21.1.0",
+        "date-fns": "^4.1.0",
         "moment": "^2.29.3",
         "ngx-spinner": "^19.0.0",
         "ngx-toastr": "^19.0.0",
-        "tslib": "^2.3.0",
-        "date-fns": "^4.1.0"              
+        "tslib": "^2.3.0"
     },
     "devDependencies": {
         "@angular-devkit/build-angular": "^19.2.15",

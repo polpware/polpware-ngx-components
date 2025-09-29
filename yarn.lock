@@ -3386,6 +3386,7 @@ __metadata:
     "@types/when": ^2.4.41
     angular-eslint: ^19.0.0
     core-js: ^3.6.5
+    date-fns: ^4.1.0
     eslint: ^9.0.0
     gulp: ^5.0.1
     gulp-bump: ^3.2.0
@@ -5930,6 +5931,13 @@ __metadata:
   dependencies:
     assert-plus: ^1.0.0
   checksum: 3634c249570f7f34e3d34f866c93f866c5b417f0dd616275decae08147dcdf8fccfaa5947380ccfb0473998ea3a8057c0b4cd90c875740ee685d0624b2983598
+  languageName: node
+  linkType: hard
+
+"date-fns@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "date-fns@npm:4.1.0"
+  checksum: fb681b242cccabed45494468f64282a7d375ea970e0adbcc5dcc92dcb7aba49b2081c2c9739d41bf71ce89ed68dd73bebfe06ca35129490704775d091895710b
   languageName: node
   linkType: hard
 
