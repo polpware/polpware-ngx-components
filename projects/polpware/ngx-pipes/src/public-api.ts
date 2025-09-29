@@ -13,3 +13,6 @@ export * from "./lib/pipes/trim-start.pipe";
 export * from "./lib/pipes/trim-end.pipe";
 export * from "./lib/ngx-pipes.module";
 
+export * from "./lib/date/am-from-utc.pipe";
+export * from "./lib/date/am-local.pipe";
+export * from "./lib/date/am-time-ago.pipe";
