@@ -1,3 +1,8 @@
+## 19.2.0 (September 29, 2025)
+  - Add new functions: date pipes
+  - Publish ES Modules
+  - Bump version
+
 ## 19.1.0 (September 20, 2025)
   - Replace the use of AMD modules with the use of their corresponding ES Modules
   - Install packages
