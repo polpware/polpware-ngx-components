@@ -1,6 +1,6 @@
 {
     "name": "@polpware/ngx-components-app",
-    "version": "19.2.0",
+    "version": "19.3.0",
     "license": "MIT",
     "scripts": {
         "ng": "ng",

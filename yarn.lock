@@ -3290,8 +3290,8 @@ __metadata:
   linkType: hard
 
 "@polpware/amd-bridge@https://github.com/polpware-frontend-modules/polpware-amd-bridge.git":
-  version: 2.0.0
-  resolution: "@polpware/amd-bridge@https://github.com/polpware-frontend-modules/polpware-amd-bridge.git#commit=003da586c208222ac213ec2cb053f3081097dbbf"
+  version: 2.5.0
+  resolution: "@polpware/amd-bridge@https://github.com/polpware-frontend-modules/polpware-amd-bridge.git#commit=e275813e8d885ad45edcee26b62f3f22a0543ed5"
   dependencies:
     backbone: ^1.4.0
     backbone.paginator: ^2.0.8
@@ -3301,14 +3301,13 @@ __metadata:
     locache: "https://github.com/polpware/locache.git"
     meld: ^1.3.2
     model-js: ^0.2.5
-    when: ^3.7.8
-  checksum: a490b05d2373c7ff432d4d98e2b3c676a6e6e918b8ebdcd9ed056108e4e4b7eb2e6687ccc2100e6d9245de1d6996ef83b635fc4b44434a2ce29a84ad8665b3b9
+  checksum: e420fc405831a4894b6d3343a8835f08a69d6b84c7a0b07f8869ee27a20a2f27c515547f5b16df5eabb7d82c962ee96403c5ca288159770bb2907eabac5b63f6
   languageName: node
   linkType: hard
 
 "@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#esm":
-  version: 19.1.0
-  resolution: "@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#commit=76fbbeea9a28b04901c7d15a3f3325a9ccfdcd65"
+  version: 19.4.0
+  resolution: "@polpware/fe-data@https://github.com/polpware-frontend-modules/polpware-fe-data.git#commit=383650927e7ff0b9028b58a80a743d34b985c986"
   dependencies:
     tslib: ^2.0.0
   peerDependencies:
@@ -3318,8 +3317,8 @@ __metadata:
     "@ngrx/store-devtools": ^19.0.0
     "@polpware/amd-bridge": ^2.0.0
     "@polpware/fe-utilities": ^19.0.0
-    "@polpware/tinymce-tailor": ^0.1
-  checksum: b4699f6af870040b4d7e3a5b00806e0d12bf920db0d3d28f17972e529028088e76e70c29b30a28d230dd02d7d1c259f646cd7321622c05afb97ef98d15c47c65
+    "@polpware/tinymce-tailor": ~0.x.0
+  checksum: 9dd769f7ebe3ce47e41a1b5cc5397b74d4145a18fea2af0a1c99c827a090af4e9a002dfb1abcf69f1f3b55dd5643d6499d94f600c82debfb5d5cb93b5d50fb8f
   languageName: node
   linkType: hard
 
@@ -13312,13 +13311,6 @@ __metadata:
   version: 0.1.4
   resolution: "websocket-extensions@npm:0.1.4"
   checksum: 5976835e68a86afcd64c7a9762ed85f2f27d48c488c707e67ba85e717b90fa066b98ab33c744d64255c9622d349eedecf728e65a5f921da71b58d0e9591b9038
-  languageName: node
-  linkType: hard
-
-"when@npm:^3.7.8":
-  version: 3.7.8
-  resolution: "when@npm:3.7.8"
-  checksum: 1f7a3d4a125c61108c51a58b7e42350d290f0595c42fb864a38d403101b40ede28d29068c9f7a8c3e4e0128f2050f7cc68c7e82b3a39a9156f6929fc69bf42fb
   languageName: node
   linkType: hard
 
