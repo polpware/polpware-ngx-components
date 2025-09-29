@@ -1,3 +1,7 @@
+## 19.3.0 (September 29, 2025)
+  - Update typescript configuration
+  - Bump version
+
 ## 19.2.0 (September 29, 2025)
   - Add new functions: date pipes
   - Publish ES Modules
