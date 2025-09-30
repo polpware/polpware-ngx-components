@@ -1,3 +1,8 @@
+## 19.4.0 (September 29, 2025)
+  - Add date pipes
+  - Publish new version
+  - Bump version
+
 ## 19.3.0 (September 29, 2025)
   - Update typescript configuration
   - Bump version
