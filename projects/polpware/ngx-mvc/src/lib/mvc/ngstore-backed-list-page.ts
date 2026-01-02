@@ -74,7 +74,7 @@ export abstract class NgStoreBackedListPage<T extends ICollectionItem>
     }
 
     // Override
-    protected buildMediator(dataProvider: any): PromiseLike<void> {
+    protected buildMediator(dataProvider: any): Promise<void> {
 
         const ctorOptions: IListMediatorCtorOptions = {
             ...this.mediatorCtorOptions,
