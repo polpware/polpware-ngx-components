@@ -1,3 +1,8 @@
+## 19.5.0 (January 02, 2026)
+  - Enhance ngx-mvc for using uniform promises
+  - Publish new version
+  - Bump version
+
 ## 19.4.0 (September 29, 2025)
   - Add date pipes
   - Publish new version
