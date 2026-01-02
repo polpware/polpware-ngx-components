@@ -112,7 +112,7 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
 
             if (!mediator) { // Not in cache
 
-                this.buildMediator(...args).then(() => {
+                return this.buildMediator(...args).then(() => {
                     // set up in the cache
                     this.writeMediatorIntoCache(cacheKey, this.asWritableListMediator);
 
@@ -127,11 +127,12 @@ export abstract class BackboneBackedListPage<T extends ICollectionItem>
 
                 // Case 2:
                 this.postUseCachedMediator(...args);
+                return Promise.resolve();
             }
 
         } else {
 
-            this.buildMediator(...args).then(() => {
+            return this.buildMediator(...args).then(() => {
 
                 // Case 3: 
                 this.postUseFreshMediator(false, ...args);
