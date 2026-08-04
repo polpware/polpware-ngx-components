@@ -1,9 +1,11 @@
 <div class="form-inline">
-    <fa-icon [icon]="faGlobe" class="me-1"></fa-icon>
-    <select class="form-control"
-            [ngClass]="{'form-control-sm': isSmallSize, 'form-control-lg': isLargeSize}"
-            [(ngModel)]="langValue"
-            (change)="change($event)">
-        <option *ngFor="let l of langOptions" value="{{l.value}}">{{l.text}}</option>    
-    </select>
+  <fa-icon [icon]="faGlobe" class="me-1"></fa-icon>
+  <select class="form-control"
+    [ngClass]="{'form-control-sm': isSmallSize, 'form-control-lg': isLargeSize}"
+    [(ngModel)]="langValue"
+    (change)="change($event)">
+    @for (l of langOptions; track l) {
+      <option value="{{l.value}}">{{l.text}}</option>
+    }
+  </select>
 </div>
