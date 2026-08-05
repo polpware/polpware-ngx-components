@@ -1,6 +1,7 @@
 import { Injectable, NgZone } from '@angular/core';
 
-import * as externalInterface from '@polpware/fe-dependencies';
+import { legacyLibs } from '@polpware/amd-bridge';
+
 import { replace } from '@polpware/fe-utilities';
 
 import { loadJsonUriP } from '@polpware/fe-data';
@@ -8,13 +9,10 @@ import { I18n } from '@polpware/fe-data';
 import { ResourceLoader } from '@polpware/fe-data';
 
 import {
-    ISlidingExpireCache
-} from '@polpware/fe-data';
-import {
     SlidingExpirationCache
 } from '@polpware/fe-data';
 
-const _ = externalInterface.underscore;
+const _ = legacyLibs._;
 
 interface ILangOptionEntry {
     code: string;

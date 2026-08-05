@@ -52,39 +52,6 @@
             ],
             "@polpware/ngx-i18n-store": [
                 "dist/polpware/ngx-i18n-store"
-            ],
-            "jquery": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "locache": [
-                "node_modules/locache/build/locache.js"
-            ],
-            "meld": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "when": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "backbone": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "backbone-paginator": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "underscore": [
-                "node_modules/underscore/underscore.js"
-            ],
-            "constraintjs": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "data-flow": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "state-machine": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
-            ],
-            "bottle": [
-                "node_modules/@polpware/fe-dependencies/dummy.js"
             ]
         }
     }
