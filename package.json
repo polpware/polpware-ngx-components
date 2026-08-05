@@ -24,6 +24,7 @@
     "@polpware/fe-mvc": "https://github.com/polpware-frontend-modules/polpware-fe-mvc.git#ngx21",
     "@polpware/fe-utilities": "https://github.com/polpware-frontend-modules/polpware-fe-utilities.git#ngx21",
     "@swimlane/ngx-datatable": "^25.0.0",
+    "date-fns": "^4.1.0",
     "moment": "^2.29.3",
     "ngx-spinner": "^21.0.0",
     "ngx-toastr": "^20.0.0",
