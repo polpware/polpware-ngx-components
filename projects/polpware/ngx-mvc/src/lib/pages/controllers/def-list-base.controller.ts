@@ -58,7 +58,7 @@ export abstract class DefListBaseController<T extends ICollectionItem> extends B
      * @param keyword The parameter is passed all the way from the
      * onDocumentReady method.
      */
-    protected buildMediator(keyword: string): PromiseLike<void> {
+    protected buildMediator(keyword: string): Promise<void> {
 
         const backendService = this.getBackendService();
         const backendProvider = backendService.backendProvider;

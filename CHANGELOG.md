@@ -1,3 +1,29 @@
+## 19.5.0 (January 02, 2026)
+  - Enhance ngx-mvc for using uniform promises
+  - Publish new version
+  - Bump version
+
+## 19.4.0 (September 29, 2025)
+  - Add date pipes
+  - Publish new version
+  - Bump version
+
+## 19.3.0 (September 29, 2025)
+  - Update typescript configuration
+  - Bump version
+
+## 19.2.0 (September 29, 2025)
+  - Add new functions: date pipes
+  - Publish ES Modules
+  - Bump version
+
+## 19.1.0 (September 20, 2025)
+  - Replace the use of AMD modules with the use of their corresponding ES Modules
+  - Install packages
+  - Switch to ESModules
+  - Publish Version 19
+  - Bump to Version 19
+
 ## 19.0.0 (July 18, 2025)
   - Install libs
   - Update custom libs

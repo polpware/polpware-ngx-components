@@ -30,7 +30,7 @@ export abstract class FullFeatureListPage
         this.afterMediatorOff();
     }
 
-    protected abstract ensureDataProvider(...args: Array<any>): void;
+    protected abstract ensureDataProvider(...args: Array<any>): Promise<void>;
     protected abstract afterMediatorOn(): void;
     protected abstract afterMediatorOff(): void;
 
@@ -40,8 +40,8 @@ export abstract class FullFeatureListPage
     protected abstract removeOnCacheExpireHandler(key: string): void;
 
     // May be not needed. 
-    protected onDataProviderReady(dataProvider: any): void {
-        this.buildMediator(dataProvider).then(() => {
+    protected onDataProviderReady(dataProvider: any) {
+        return this.buildMediator(dataProvider).then(() => {
             this.turnOnMediator(false);
             this.afterMediatorOn();
         });
